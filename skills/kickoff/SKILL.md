@@ -13,12 +13,15 @@ three candidates. The convention being read: issues are the backlog; an open mil
 present, names the current focus. Where the repo's AGENTS.md or CLAUDE.md points
 at an in-repo list of open work (a roadmap section, a TODO doc), that list is
 backlog too: read its open items once and rank them in tiers 2 and 4 beside the
-issues, by the same rules. All three are optional signals — a repo using none
-still gets an answer from the tiers that apply.
+issues, by the same rules.
+
+Count only what GitHub records or an item states outright, never what you
+infer. A dependency between issues is GitHub's blocked-by relation — the
+`blocks:` column in tier 2's query — not a `#n` in prose; on an in-repo list,
+an item the list says is blocked on another. "Related" or "see" never counts. A
+risk (tiers 1 and 2) counts only where an item names it.
 
 ## Tier 1 — blocked or bleeding
-
-Objective problems that stall everything else; no judgment calls here.
 
 ```sh
 default=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
@@ -36,8 +39,7 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length
 - **Dated failures** — an issue or backlog item stating that something fails
   at a date or limit with nothing to stop it: a certificate renewed only by
   hand, a version nearing end of life, a filling quota. Run tier 2's query and
-  read the backlog now (tier 2 reuses both). Count only risks an item states,
-  never ones you infer. Check the date read-only where reachable (certificate:
+  read the backlog now (tier 2 reuses both). Check the date read-only where reachable (certificate:
   `echo | openssl s_client -connect <host>:443 -servername <host> 2>/dev/null | openssl x509 -noout -enddate`).
   Past or within 30 days: candidate here. Later: tier 4. Uncheckable: tier 2,
   and the report gives the command to check it. *(Untested — the 30-day window
@@ -46,8 +48,7 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length
   changes requested, red checks, or green-and-unmerged. Bot dependency bumps
   are not PRs waiting on you: one or two open bumps are no candidate at any
   tier, whatever their checks say. Only 3 or more open become one tier-1
-  candidate — "run `/merge-dependabot`" — so the pile is cleared before it
-  reaches Dependabot's open-PR limit and updates stop arriving.
+  candidate: "run `/merge-dependabot`".
 
 Severity order when several hit: red default-branch CI, then security alerts,
 then dated failures, then stalled PRs. Recommend the worst and stop.
@@ -60,16 +61,10 @@ gh issue list --state open --limit 200 --json number,title,labels,milestone,crea
 ```
 
 Never add `body` to that call. Fetch bodies only for suspected defects and risks, via
-`gh issue view <n> --json body`. The `blocks:` column counts the issues GitHub
-records as blocked by this one, and it is the only dependency tiers 3 and 4
-count between issues: a `#n` in an issue's prose is not a blocker, whatever the
-prose says. Items on an in-repo list have no such column; among them, an item
-the list says outright is blocked on another counts as blocked by it. "Related"
-or "see" does not count.
+`gh issue view <n> --json body`.
 
 A defect is an issue describing broken shipped behavior. Where the repo's label
-set has a `bug` label (`gh label list --json name -q '.[].name'`), that label is
-the maintainer's own verdict: an issue without it is not a defect here, however
+set has a `bug` label (`gh label list --json name -q '.[].name'`), an issue without it is not a defect here, however
 its text reads. Only where the repo has no `bug` label is it inferred from the
 text (crash, error, wrong result, "worked before"). The gate for this tier: **a
 real user hits it in normal use**. Cosmetic glitches, papercuts with a
@@ -79,8 +74,7 @@ unsure, so does the issue: the milestone wins ties.
 
 A latent risk enters this tier too, `bug` label or not: an item stating that a
 failure would lose what cannot be recreated (no backup or off-site copy, unique
-data on one disk), or a dated failure tier 1 could not check. As there, count
-only what the item states. *(Untested — whether latent risks crowd out real
+data on one disk), or a dated failure tier 1 could not check. *(Untested — whether latent risks crowd out real
 defects; confirm on a repo with both.)* Rank defects and latent risks together
 by blast radius — for a risk, what would be lost — then age.
 
@@ -105,20 +99,18 @@ bodies, not just their titles.
 Everything left, including the defects that failed the tier-2 gate. Rank:
 unblocks other issues, then items stating they worsen while waiting (a dated
 failure past tier 1's window, growing drift), then defect over idea, then older
-first. Age is the last tie-break, never urgency. Recommend the top.
+first. Recommend the top.
 
 ## Tier 5 — nothing to do
 
 Say so plainly. If the backlog is sizeable but produced no candidate you would
-defend, that is a legibility problem, not a ranking problem — suggest `/groom`
+defend, suggest `/groom`
 and stop. Never invent work to have a recommendation.
 
 ## Report
 
 One line first: **start with X because Y (tier N)**. Then at most two
-runners-up, one line each, so I can veto without a re-run. Then stop: do not
-begin the work, do not open or edit issues, do not post anywhere — wait for my
-pick.
+runners-up, one line each. Then stop: do not begin the work — wait for my pick.
 
 ---
 
