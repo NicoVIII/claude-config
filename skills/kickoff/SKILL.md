@@ -10,10 +10,11 @@ Scope is the repo you are `cd`'d into. Work the tiers in order and stop at the
 first that yields a candidate — read a lower tier only when everything above
 came up empty, or to fill the runners-up when the winning tier has fewer than
 three candidates. The convention being read: issues are the backlog; an open milestone, where
-present, names the current focus. Where the repo's AGENTS.md or CLAUDE.md points
-at an in-repo list of open work (a roadmap section, a TODO doc), that list is
-backlog too: read its open items once and rank them in tiers 2 and 4 beside the
-issues, by the same rules.
+present, names the current focus. An in-repo list of open work is
+backlog too — any roadmap, TODO or backlog section in the repo's tracked
+Markdown (`git grep -niE '^#+ .*(roadmap|todo|backlog)' -- '*.md'`), whether or
+not an agent doc points at it: read its open items once and rank them in tiers
+2 and 4 beside the issues, by the same rules.
 
 Count only what GitHub records or an item states outright, never what you
 infer. A dependency between issues is GitHub's blocked-by relation — the

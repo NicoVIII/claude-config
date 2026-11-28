@@ -24,3 +24,5 @@
 2026-11-20 · Administration · 1015 words · fix big: in-repo list items count a dependency the list states outright ("blocked on"); issues still count only recorded relations
 2026-11-28 · Administration · 1240 words · fix big: cost of delay ranks: dated failures (cert expiry, EOL, quota) in tier 1 when within 30 days, latent irreversible loss (no backup/redundancy) in tier 2 without a bug label, worsens-while-waiting above age in tier 4; only stated risks count
 2026-11-28 · Administration · 1130 words · compacted: merged the stated-not-inferred rules (dependencies, risks) into one opening paragraph; cut justifying clauses and the read-only restatement in Report
+2026-11-28 · Administration · 1130 words · retro minor: in-repo backlog gated on an AGENTS.md pointer (2026-11-20 fix) skipped base-info §10 after AGENTS.md was rewritten rules-only; outcome held, #89 still tier 2
+2026-11-28 · Administration · 1142 words · fix big: in-repo backlog found by a git grep for roadmap/TODO/backlog headings, not gated on an AGENTS.md/CLAUDE.md pointer
