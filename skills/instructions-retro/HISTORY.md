@@ -11,3 +11,4 @@
 2026-11-15 · claude-config · 1113 words · fix small: Untested mark on skipped standards: seen now, but none with harm, so the open question is the first Ignored one
 2026-11-28 · Administration · 1113 words · retro minor: skipped github.md did no harm and again had no log outcome (2nd sighting); deferred first sighting: an undecided rule has no evidence kind
 2026-11-28 · Administration · 1046 words · fix big: unread harmless standard logs as skipped, feeding the Up move; helped-note Untested mark dropped; promoted to Usable, footer removed
+2026-11-28 · Administration · 1101 words · fix big: Up move checks skipped/Ignored counts first and proposes standards-as-Agent-Skills (+ hook for harmful skips) over an import (no retro: design discussion after the #81 retros)
