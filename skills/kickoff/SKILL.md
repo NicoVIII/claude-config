@@ -33,6 +33,15 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length
   green is history, not a blocker.
 - **Security alerts** — a 403/404 from the alerts endpoint means no access or
   not enabled: say so in the report and move on, never treat it as zero.
+- **Dated failures** — an issue or backlog item stating that something fails
+  at a date or limit with nothing to stop it: a certificate renewed only by
+  hand, a version nearing end of life, a filling quota. Run tier 2's query and
+  read the backlog now (tier 2 reuses both). Count only risks an item states,
+  never ones you infer. Check the date read-only where reachable (certificate:
+  `echo | openssl s_client -connect <host>:443 -servername <host> 2>/dev/null | openssl x509 -noout -enddate`).
+  Past or within 30 days: candidate here. Later: tier 4. Uncheckable: tier 2,
+  and the report gives the command to check it. *(Untested — the 30-day window
+  is a guess; confirm on the first run that checks a date.)*
 - **PRs waiting on you** — review requested from you, or your own PR with
   changes requested, red checks, or green-and-unmerged. Bot dependency bumps
   are not PRs waiting on you: one or two open bumps are no candidate at any
@@ -41,7 +50,7 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length
   reaches Dependabot's open-PR limit and updates stop arriving.
 
 Severity order when several hit: red default-branch CI, then security alerts,
-then stalled PRs. Recommend the worst and stop.
+then dated failures, then stalled PRs. Recommend the worst and stop.
 
 ## Tier 2 — keep the lights on
 
@@ -50,7 +59,7 @@ gh issue list --state open --limit 200 --json number,title,labels,milestone,crea
   --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\(.blocking.totalCount)\t\(.title)"'
 ```
 
-Never add `body` to that call. Fetch bodies only for suspected defects, via
+Never add `body` to that call. Fetch bodies only for suspected defects and risks, via
 `gh issue view <n> --json body`. The `blocks:` column counts the issues GitHub
 records as blocked by this one, and it is the only dependency tiers 3 and 4
 count between issues: a `#n` in an issue's prose is not a blocker, whatever the
@@ -66,8 +75,14 @@ text (crash, error, wrong result, "worked before"). The gate for this tier: **a
 real user hits it in normal use**. Cosmetic glitches, papercuts with a
 workaround, and error paths the user only reaches once something else has
 failed drop to tier 4, wrong state left behind or not — and when genuinely
-unsure, so does the issue: the milestone wins ties. Within the tier, rank by
-blast radius, then age.
+unsure, so does the issue: the milestone wins ties.
+
+A latent risk enters this tier too, `bug` label or not: an item stating that a
+failure would lose what cannot be recreated (no backup or off-site copy, unique
+data on one disk), or a dated failure tier 1 could not check. As there, count
+only what the item states. *(Untested — whether latent risks crowd out real
+defects; confirm on a repo with both.)* Rank defects and latent risks together
+by blast radius — for a risk, what would be lost — then age.
 
 ## Tier 3 — declared focus
 
@@ -88,8 +103,9 @@ bodies, not just their titles.
 ## Tier 4 — ranked backlog
 
 Everything left, including the defects that failed the tier-2 gate. Rank:
-unblocks other issues, then defect over idea, then older first. Recommend the
-top.
+unblocks other issues, then items stating they worsen while waiting (a dated
+failure past tier 1's window, growing drift), then defect over idea, then older
+first. Age is the last tie-break, never urgency. Recommend the top.
 
 ## Tier 5 — nothing to do
 

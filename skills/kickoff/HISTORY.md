@@ -22,3 +22,4 @@
 2026-11-20 · Administration · 981 words · fix big: an in-repo backlog that AGENTS.md/CLAUDE.md points at ranks in tiers 2 and 4 beside issues; footer restored after major retro
 2026-11-20 · Administration · 981 words · retro minor: tier 4 ignored the roadmap's own "blocked on" link (Forgejo on OIDC), ranking OIDC by age alone; deferred: undated in-repo backlog items under age ranking, tier-4 same-age tie-break
 2026-11-20 · Administration · 1015 words · fix big: in-repo list items count a dependency the list states outright ("blocked on"); issues still count only recorded relations
+2026-11-28 · Administration · 1240 words · fix big: cost of delay ranks: dated failures (cert expiry, EOL, quota) in tier 1 when within 30 days, latent irreversible loss (no backup/redundancy) in tier 2 without a bug label, worsens-while-waiting above age in tier 4; only stated risks count
