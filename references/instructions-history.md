@@ -12,3 +12,6 @@ Append-only log written by `/instructions-retro`: one line per finding about a s
 - 2026-11-28 · Administration · CLAUDE.md · deferred · "be critical" rule ignored: issue's own docsify recommendation relayed without weighing it
 - 2026-11-28 · Administration · CLAUDE.md · helped · question-answered-with-question rule held off switching renderer
 - 2026-11-28 · Administration · AGENTS.md · helped · service checklist covered all wiring places for the guide stack
+- 2026-11-28 · Administration · standards/commit-messages.md · deferred · area prefix that is also a CC type (docs:) not settled by the rule; written, then amended
+- 2026-11-28 · Administration · CLAUDE.md · helped · worktree merge step (ExitWorktree keep, then merge) ran cleanly for #81
+- 2026-11-28 · Administration · CLAUDE.md · helped · branch-naming rule caught EnterWorktree's worktree-<slug> default; renamed to 81-entry-points
