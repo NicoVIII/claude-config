@@ -49,7 +49,8 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length
   changes requested, red checks, or green-and-unmerged. Bot dependency bumps
   are not PRs waiting on you: one or two open bumps are no candidate at any
   tier, whatever their checks say. Only 3 or more open become one tier-1
-  candidate: "run `/merge-dependabot`".
+  candidate: land them with the bump skill this session lists for the repo,
+  a project skill over `/merge-dependabot`.
 
 Severity order when several hit: red default-branch CI, then security alerts,
 then dated failures, then stalled PRs. Recommend the worst and stop.
@@ -112,7 +113,3 @@ and stop. Never invent work to have a recommendation.
 
 One line first: **start with X because Y (tier N)**. Then at most two
 runners-up, one line each. Then stop: do not begin the work — wait for my pick.
-
----
-
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.

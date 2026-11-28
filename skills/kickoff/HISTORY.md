@@ -26,3 +26,5 @@
 2026-11-28 · Administration · 1130 words · compacted: merged the stated-not-inferred rules (dependencies, risks) into one opening paragraph; cut justifying clauses and the read-only restatement in Report
 2026-11-28 · Administration · 1130 words · retro minor: in-repo backlog gated on an AGENTS.md pointer (2026-11-20 fix) skipped base-info §10 after AGENTS.md was rewritten rules-only; outcome held, #89 still tier 2
 2026-11-28 · Administration · 1142 words · fix big: in-repo backlog found by a git grep for roadmap/TODO/backlog headings, not gated on an AGENTS.md/CLAUDE.md pointer
+2026-11-28 · Administration · 1142 words · retro minor: tier-1 bump pile named /merge-dependabot though the repo has its own deploy-bump skill (worked around); deferred: landed-but-open check scoped to tier-3 milestone issues (#89 merged, unmilestoned, still open)
+2026-11-28 · Administration · 1081 words · fix big: tier-1 bump pile lands via the bump skill the session lists for the repo, a project skill over /merge-dependabot; footer removed at Usable
