@@ -7,3 +7,8 @@ Append-only log written by `/instructions-retro`: one line per finding about a s
 - 2026-10-23 · scripts · CLAUDE.md · deferred · merge rule silent when user's uncommitted edits block switching to default branch (worked around via branch -f fast-forward)
 - 2026-11-12 · .claude · — · clean · opinion on the bash/F# seam, then feature-probe ported to F#; no correction, conflict, harm or ignored rule
 - 2026-11-15 · .claude · memory/handoffs-as-issues.md · fixed · sweep-issue rule let items that wait on an event into an issue; rule moved to standards/github.md
+- 2026-11-28 · Administration · CLAUDE.md · fixed · merge rule silent when a worktree session blocks git on the main checkout (2nd sighting); ExitWorktree step added, other blockers surfaced, memory note removed
+- 2026-11-28 · Administration · docs/base-info.md · fixed · Zensical detail duplicated issue #110; cut to a pointer
+- 2026-11-28 · Administration · CLAUDE.md · deferred · "be critical" rule ignored: issue's own docsify recommendation relayed without weighing it
+- 2026-11-28 · Administration · CLAUDE.md · helped · question-answered-with-question rule held off switching renderer
+- 2026-11-28 · Administration · AGENTS.md · helped · service checklist covered all wiring places for the guide stack
