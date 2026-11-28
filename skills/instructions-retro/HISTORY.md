@@ -9,3 +9,5 @@
 2026-11-15 · claude-config · 1116 words · fix small: step 3 moves a rule up as well as down: a standard Ignored while its work comes up in most sessions gets imported in place of its line (no retro: #18 sweep)
 2026-11-15 · claude-config · 1116 words · retro minor: first run against skipped standards: neither did harm, so the Untested mark named a confirming event that came without confirming. Deferred first sighting: an unread standard that did no harm has no log outcome
 2026-11-15 · claude-config · 1113 words · fix small: Untested mark on skipped standards: seen now, but none with harm, so the open question is the first Ignored one
+2026-11-28 · Administration · 1113 words · retro minor: skipped github.md did no harm and again had no log outcome (2nd sighting); deferred first sighting: an undecided rule has no evidence kind
+2026-11-28 · Administration · 1046 words · fix big: unread harmless standard logs as skipped, feeding the Up move; helped-note Untested mark dropped; promoted to Usable, footer removed

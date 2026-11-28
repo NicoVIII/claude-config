@@ -15,7 +15,7 @@ Before collecting evidence, ask whether this repo's instruction files are in sco
 - `~/.claude/references/*.md` and `~/.claude/standards/*.md` that the session actually read
 - memory: `MEMORY.md` in the project's memory directory and any memory recalled during the session
 
-Only text that was in context counts. A rule the session never loaded cannot have steered it — don't review files the run never saw. A standard is the one case where never loading is itself evidence: when its line in `CLAUDE.md` named work the session did and the file was not read, that is an **Ignored** finding against the line, not against the standard. *(Untested — skipped standards have been seen, but none yet with an outcome that suffered; the first such finding shows whether the line or the standard takes it.)*
+Only text that was in context counts. A rule the session never loaded cannot have steered it — don't review files the run never saw. A standard is the one case where never loading is itself evidence: when its line in `CLAUDE.md` named work the session did and the file was not read, that is an **Ignored** finding against the line, not against the standard. An unread standard whose outcome did not suffer is no finding: log it as `skipped`, since that count is what the Up move in Propose reads. *(Untested — skipped standards have been seen, but none yet with an outcome that suffered; the first such finding shows whether the line or the standard takes it.)*
 
 ## Collect evidence
 
@@ -26,7 +26,7 @@ Walk the transcript and record only these four kinds, each tied to the exact rul
 3. **Followed into harm** — the agent obeyed a rule and the outcome was worse than ignoring it would have been.
 4. **Ignored** — a rule clearly applied, the agent did not follow it, and the outcome suffered.
 
-Also note a rule that visibly *prevented* a mistake the transcript shows the agent about to make — it vouches for that rule against a later removal. *(Untested — assumes such moments are recognisable in a transcript; drop this if runs never find one.)*
+Also note a rule that visibly *prevented* a mistake the transcript shows the agent about to make — it vouches for that rule against a later removal.
 
 Anything else — a rule that might have influenced a choice, generic good practice the run happened to follow — is speculation. Leave it out, or mark it speculative and propose no edit.
 
@@ -62,7 +62,7 @@ Ask which edits to apply in plain prose and take a free-form pick ("all", "1 and
 Append one line per finding to the sighting log — applied, declined, or deferred — plus one `clean` line for a run with no findings, so the log also shows how often the skill runs:
 
 ```
-- 2026-10-23 · <repo> · <source file> · <fixed|declined|deferred|helped|clean> · <mechanism in a few words>
+- 2026-10-23 · <repo> · <source file> · <fixed|declined|deferred|helped|skipped|clean> · <mechanism in a few words>
 ```
 
 `<repo>` is the basename of `git rev-parse --show-toplevel` in the session's working directory. The log is append-only: fix an uncommitted line in place, and leave committed lines as they are.
@@ -75,7 +75,3 @@ Then make the edits and commit each repo separately:
 - A project repo — its own commit, under its own checks and commit conventions. Never push.
 
 After editing `~/.claude/CLAUDE.md`, run `~/.claude/bin/claude-md-growth.sh`. When it reports the file over the trigger, suggest `/claude-md-compact` as a separate pass.
-
----
-
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
