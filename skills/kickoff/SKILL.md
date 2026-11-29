@@ -93,15 +93,19 @@ and the report names which part of that promise the recommendation serves.
 Rank by how much each issue unblocks: its `blocks:` count, whether the blocked
 issues are in the milestone or not, minus any whose work has already landed —
 a milestone issue whose commits are in `git log` is done but unclosed, so say
-so. Break ties on blast radius, then age, as in tier 2; read the contenders'
+so. Break ties on blast radius, then tier 4's cost of delay, then age; read the contenders'
 bodies, not just their titles.
 
 ## Tier 4 — ranked backlog
 
 Everything left, including the defects that failed the tier-2 gate. Rank:
-unblocks other issues, then items stating they worsen while waiting (a dated
-failure past tier 1's window, growing drift), then defect over idea, then older
-first. Recommend the top.
+unblocks other issues, then cost of delay — items stating they worsen while
+waiting (a dated failure past tier 1's window, drift that new work copies) or
+that their value accrues only from the day they ship (history, metrics,
+backups: nothing to backfill) — then defect over idea, then older first.
+"Cleaner" or "more consistent" alone is no cost of delay. Recommend the top.
+*(Untested — whether accrual and drift crowd out tier-4 defects; confirm on
+the first run they decide.)*
 
 ## Tier 5 — nothing to do
 

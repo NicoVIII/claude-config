@@ -28,3 +28,4 @@
 2026-11-28 · Administration · 1142 words · fix big: in-repo backlog found by a git grep for roadmap/TODO/backlog headings, not gated on an AGENTS.md/CLAUDE.md pointer
 2026-11-28 · Administration · 1142 words · retro minor: tier-1 bump pile named /merge-dependabot though the repo has its own deploy-bump skill (worked around); deferred: landed-but-open check scoped to tier-3 milestone issues (#89 merged, unmilestoned, still open)
 2026-11-28 · Administration · 1081 words · fix big: tier-1 bump pile lands via the bump skill the session lists for the repo, a project skill over /merge-dependabot; footer removed at Usable
+2026-11-29 · claude-config · 1135 words · fix big: tier 4 cost of delay adds value accruing only from ship day and drift that new work copies; tier 3 tie-break uses it between blast radius and age
