@@ -15,3 +15,5 @@ Append-only log written by `/instructions-retro`: one line per finding about a s
 - 2026-11-28 · Administration · standards/commit-messages.md · deferred · area prefix that is also a CC type (docs:) not settled by the rule; written, then amended
 - 2026-11-28 · Administration · CLAUDE.md · helped · worktree merge step (ExitWorktree keep, then merge) ran cleanly for #81
 - 2026-11-28 · Administration · CLAUDE.md · helped · branch-naming rule caught EnterWorktree's worktree-<slug> default; renamed to 81-entry-points
+- 2026-11-29 · scripts · standards/repo-setup.md · skipped · devcontainer pin bump done without reading it; lock refresh it requires was moot (option-only change)
+- 2026-11-29 · scripts · — · clean · assessment and handoff outside the skill run followed CLAUDE.md, AGENTS.md and README without friction
