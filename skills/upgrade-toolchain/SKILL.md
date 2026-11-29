@@ -5,7 +5,7 @@ description: Upgrade a hand-pinned toolchain version — compiler, language SDK,
 
 Move one tool's pinned version across every site that pins it, in one commit, verified.
 
-Scope: one repo, one tool. Not library/package bumps — `merge-dependabot` sweeps those, `verify-bump` lands the risky ones. Not initial devcontainer setup — that's `add-devcontainer`. Never pushes.
+Scope: one repo, one tool. Not library/package bumps — `merge-dependabot` sweeps those, `verify-bump` lands the risky ones — except a library whose target release requires the new toolchain version (a platform or SDK that states a minimum compiler): it moves with the toolchain, in the same commit, and gets the same pin search and changelog check. Not initial devcontainer setup — that's `add-devcontainer`. Never pushes.
 
 ## Find every pin
 
@@ -50,7 +50,7 @@ Stop if a breaking change requires editing project code — report and let me de
 
 ## Rebuild, don't sideload
 
-Ask me to rebuild the devcontainer, then wait. Never download a tarball or unpack a binary to verify faster.
+A rebuild can end this session. First commit the edited pins on the branch as a `WIP:` handoff whose message lists the versions, what is already checked, and the Verify and Commit steps left. Then ask me to rebuild the devcontainer, and wait. Never download a tarball or unpack a binary to verify faster.
 
 Confirm it took: `<tool> --version`.
 
@@ -63,7 +63,7 @@ Confirm it took: `<tool> --version`.
 
 ## Commit
 
-One commit: every pin site plus formatter churn. If a missed pin surfaces after the commit was pushed, follow-up commit, not amend.
+One commit: every pin site plus formatter churn. Replace the WIP handoff commit with it. Its message names each breaking change the target version's changelog lists and why it does or doesn't affect this repo, or says the changelog lists none. Write that from the changelog you read in Check the changelog, never from the green suite. If a missed pin surfaces after the commit was pushed, follow-up commit, not amend.
 
 Don't propose consolidating pin sites away — a repo shipping an image needs at least two by design.
 
