@@ -7,9 +7,10 @@ Audit one repository, the one you are in, against the structural standards, and 
 
 ## Scope
 
-- **Audited:** `repo-setup.md`, the *Entry points* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only. These are what a look at the repo can settle.
+- **Audited:** `repo-setup.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only. These are what a look at the repo can settle.
 - **Not audited:** `code-style.md`, `architecture.md`, `testing.md`, `server-backend.md`, the remaining sections of `documentation.md` and `github.md`. They judge code or prose, and that belongs in reviews. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line. Looking at the repo can't settle those.
+- **A rule under an *experiment* heading is audited like any other.** Applying it is how the experiment gets its evidence. The issue for its gap says the rule is on trial and links the issue named in the heading.
 
 **Only the GitHub settings, of one or all my repos:** run `~/.claude/skills/audit-standards/scripts/repo-settings.sh`, with `--all` for every repo, report the gaps, and stop. The steps below don't apply. `--fix` follows the rule in step 6.
 
