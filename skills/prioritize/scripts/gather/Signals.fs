@@ -29,7 +29,7 @@ let private pulls (repo: string) =
               "--limit"
               string Gh.limit
               "--json"
-              "number,title,author,statusCheckRollup,updatedAt" ]
+              "number,title,author,statusCheckRollup,updatedAt,body" ]
         |> Gh.guardTruncation $"{repo} PRs"
 
     let attention =
@@ -47,7 +47,7 @@ let private pulls (repo: string) =
                       date = day pull.updatedAt
                       title = clip titleWidth pull.title })
 
-    List.length rows, attention
+    rows, attention
 
 /// Only an issue someone else opened can put me on the hook, and who spoke last
 /// needs the thread — updatedAt does not show it, since a label edit bumps that
@@ -106,10 +106,10 @@ let private ci (repo: string) (branch: Wire.BranchRef option) =
               "workflowName,conclusion" ]
         |> Ci.ofRuns
 
-/// Severities rather than a bare count: one critical outranks a pile of lows. A
-/// 403 carrying "Dependabot alerts are disabled" is that repo's setting. gh
-/// appends a boilerplate hint about admin:repo_hook scope to any 403 — noise,
-/// disproved by the other repos in the same run answering with data.
+/// The open alerts, or None where they are disabled. A 403 carrying
+/// "Dependabot alerts are disabled" is that repo's setting. gh appends a
+/// boilerplate hint about admin:repo_hook scope to any 403 — noise, disproved
+/// by the other repos in the same run answering with data.
 ///
 /// `gh api` returns one page — 30 alerts by default — and says nothing about
 /// the rest, so every page is followed. `--slurp` is what makes the pages one
@@ -118,31 +118,29 @@ let private ci (repo: string) (branch: Wire.BranchRef option) =
 let private alerts (repo: string) =
     let path = $"repos/{repo}/dependabot/alerts?state=open&per_page=100"
 
-    match
-        Gh.decodeTolerating<Wire.Alert list list> "Dependabot alerts are disabled" [ "api"; "--paginate"; "--slurp"; path ]
-        |> Option.map List.concat
-    with
-    | None -> Disabled
-    | Some [] -> Clean
-    | Some rows ->
-        rows
-        |> List.countBy (fun alert -> Severity.parse alert.securityAdvisory.severity)
-        |> List.sortBy (fun (severity, _) -> Severity.rank severity, Severity.name severity)
-        |> Counts
+    Gh.decodeTolerating<Wire.Alert list list> "Dependabot alerts are disabled" [ "api"; "--paginate"; "--slurp"; path ]
+    |> Option.map List.concat
 
 let gatherRepo (me: string) (repo: Wire.Repo) =
     let fullName = $"{repo.owner.login}/{repo.name}"
-    let pullCount, pullAttention = pulls fullName
+    let pullRows, pullAttention = pulls fullName
     let issueCount, issueAttention = issues me fullName
+    let alertRows = alerts fullName
+
+    let alertAttention =
+        alertRows
+        |> Option.bind (Alerts.attention fullName pullRows)
+        |> Option.map (fun item -> { item with title = clip titleWidth item.title })
+        |> Option.toList
 
     { row =
         { repo = fullName
-          pulls = pullCount
+          pulls = List.length pullRows
           issues = issueCount
           ci = ci fullName repo.defaultBranchRef
-          alerts = alerts fullName
+          alerts = alertRows |> Option.map Alerts.counts |> Option.defaultValue Disabled
           pushed = day repo.pushedAt }
-      attention = pullAttention @ issueAttention }
+      attention = pullAttention @ issueAttention @ alertAttention }
 
 /// `gh repo list` only enumerates repos I own, so a review request in someone
 /// else's or an org's repo never reaches gatherRepo. Weight 1 by definition.

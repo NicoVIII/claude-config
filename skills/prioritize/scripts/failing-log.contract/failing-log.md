@@ -12,14 +12,34 @@ $ mkdir stub && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && export P
 
 ## A red check
 
-Only the lines naming an error or a failure survive, in log order, without the
-timestamp and without the step column where gh could not resolve it. The run id
-comes out of the failing check's link.
+The lines naming an error or a failure survive, with the lines leading up to
+each, in log order, without the timestamp and without the step column where gh
+could not resolve it. The run id comes out of the failing check's link.
 
 ```scrut
 $ CLI_STUB="$TESTDIR/red" "$TESTDIR/../failing-log.sh" me-user/alpha 12
+build	Restoring packages
 build	src/App.fs(3,5): error FS0039: The value is not defined
 test	Run tests	2 tests FAILED
+build	##[error]Process completed with exit code 1.
+```
+
+## A cause that never says error
+
+The tool's own cause says neither "error" nor "failed"; only the generic
+summary after it does. The lead-in carries the cause along.
+
+```scrut
+$ CLI_STUB="$TESTDIR/pnpm" "$TESTDIR/../failing-log.sh" me-user/alpha 12
+build	Scope: all 2 workspace projects
+build	 ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with <ROOT>/tests/package.json
+build	
+build	  Failure reason:
+build	  specifiers in the lockfile don't match specifiers in package.json:
+build	* 1 dependencies are mismatched:
+build	  - vitest (lockfile: ^3.2.6, manifest: ^4.1.11)
+build	
+build	Execution failed!
 build	##[error]Process completed with exit code 1.
 ```
 

@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <Compile Include="CiTests.fs" />
+    <Compile Include="AlertsTests.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

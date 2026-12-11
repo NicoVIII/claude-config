@@ -72,6 +72,10 @@ type Kind =
     | Review
     | IssueThread of turn: Turn * replies: int
     | PullRequest of PrState
+    /// A repo's high or critical alerts, and the open PR whose title names one
+    /// of their packages — so whether a fix is already waiting is in the
+    /// digest, not a hand-rolled query.
+    | SecurityAlert of fixingPr: int option
 
 /// One line of the ATTENTION block: something a human has to weigh, as opposed
 /// to something that only needs counting.

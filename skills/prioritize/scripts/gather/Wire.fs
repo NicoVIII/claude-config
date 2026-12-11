@@ -36,7 +36,8 @@ type Pull =
       title: string
       author: Author
       updatedAt: string
-      statusCheckRollup: Check list option }
+      statusCheckRollup: Check list option
+      body: string }
 
 type Issue = { number: int; author: Author }
 
@@ -54,9 +55,16 @@ type Run =
 
 type Advisory = { severity: string }
 
+type Package = { name: string }
+
+type Dependency = { package: Package }
+
 type Alert =
     { [<JsonPropertyName "security_advisory">]
-      securityAdvisory: Advisory }
+      securityAdvisory: Advisory
+      dependency: Dependency
+      [<JsonPropertyName "created_at">]
+      createdAt: string }
 
 type RepoName = { nameWithOwner: string }
 

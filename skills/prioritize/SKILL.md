@@ -9,7 +9,7 @@ Help me decide what to work on next across my GitHub repositories.
 
 Run `~/.claude/skills/prioritize/scripts/gather.sh`. ~10s, plus a few seconds the first time it builds.
 
-It prints one row per non-archived, non-fork repo I own — open PR count, open issue count, default-branch CI, alert severities, last push — then an ATTENTION block holding only what needs a judgement call: PRs failing CI, human-authored PRs, issues opened by someone else (with who spoke last), and PRs awaiting my review in repos I don't own. The counts are complete; the ATTENTION block is the shortlist's raw material.
+It prints one row per non-archived, non-fork repo I own — open PR count, open issue count, default-branch CI, alert severities, last push — then an ATTENTION block holding only what needs a judgement call: PRs failing CI, human-authored PRs, issues opened by someone else (with who spoke last), repos with high or critical security alerts (their packages, and `FIXING-PR #n` when an open PR's title or Dependabot's per-package `Updates` line names one — else `NO-FIX-PR`), and PRs awaiting my review in repos I don't own. The counts are complete; the ATTENTION block is the shortlist's raw material.
 
 If it fails, fix the cause — don't fall back to hand-rolled `gh` queries, since the point is that every run covers the same ground.
 
@@ -40,7 +40,3 @@ When neither weight produces a candidate, don't stretch the digest into a rankin
 When two candidates genuinely compete for the top and the trade-off is mine to make (e.g. review debt vs. a broken build), ask via AskUserQuestion instead of assuming a ranking.
 
 Stop at the ranking. Do not offer to start fixing anything and do not begin work in any repo — I take the shortlist and open the target repository myself.
-
----
-
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.

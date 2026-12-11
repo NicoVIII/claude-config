@@ -12,7 +12,10 @@ $ mkdir stub && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && export P
 
 Bot PRs drop out unless failing, a running check is not a failure, an
 empty-string conclusion reads as in-progress, alerts from every page are
-counted by severity, and a disabled feature is a value rather than an error.
+counted by severity, high and critical ones raise a row naming their packages
+and the open PR that bumps one — by its title, or for a grouped bump by
+Dependabot's "Updates" line in its body — and a disabled feature is a value rather than
+an error.
 
 ```scrut
 $ CLI_STUB="$TESTDIR/digest" "$TESTDIR/../gather.sh"
@@ -26,6 +29,7 @@ issue  me-user/alpha#22   stranger        MINE-LAST 2 replies   2026-08-01  I an
 issue  me-user/alpha#21   stranger        UNANSWERED 0 replies  2026-09-01  Nobody answered this
 pr     me-user/alpha#13   contributor     human                 2026-10-15  A human change whose title is long enough that the digest has t…
 pr     me-user/alpha#12   app/dependabot  FAILING-CI            2026-10-21  Bump red
+alert  me-user/alpha      critical        FIXING-PR #11         2026-08-17  nanoid, vite, red
 ```
 
 ## A field gh no longer sends aborts the run

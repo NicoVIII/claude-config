@@ -33,6 +33,7 @@ let private kindText =
     | Review -> "review"
     | IssueThread _ -> "issue"
     | PullRequest _ -> "pr"
+    | SecurityAlert _ -> "alert"
 
 let private stateText =
     function
@@ -40,12 +41,15 @@ let private stateText =
     | IssueThread(turn, replies) -> $"{turnText turn} {replies} replies"
     | PullRequest FailingCi -> "FAILING-CI"
     | PullRequest HumanAuthored -> "human"
+    | SecurityAlert(Some pr) -> $"FIXING-PR #{pr}"
+    | SecurityAlert None -> "NO-FIX-PR"
 
 let private kindRank =
     function
     | Review -> 0
     | IssueThread _ -> 1
     | PullRequest _ -> 2
+    | SecurityAlert _ -> 3
 
 let private pad (width: int) (text: string) = text.PadRight width
 let private padLeft (width: int) (text: string) = text.PadLeft width
