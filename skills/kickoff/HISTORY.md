@@ -29,3 +29,5 @@
 2026-11-28 · Administration · 1142 words · retro minor: tier-1 bump pile named /merge-dependabot though the repo has its own deploy-bump skill (worked around); deferred: landed-but-open check scoped to tier-3 milestone issues (#89 merged, unmilestoned, still open)
 2026-11-28 · Administration · 1081 words · fix big: tier-1 bump pile lands via the bump skill the session lists for the repo, a project skill over /merge-dependabot; footer removed at Usable
 2026-11-29 · claude-config · 1135 words · fix big: tier 4 cost of delay adds value accruing only from ship day and drift that new work copies; tier 3 tie-break uses it between blast radius and age
+2026-12-11 · SimpleOptics · 1135 words · retro minor: alert query returned only a count, forcing a second call for severity/package/patch to name the alert; deferred: repo dormancy and unrecorded toolchain staleness (user asked, outcome held), alerts fixed by an open bump PR ranked as separate candidates
+2026-12-11 · SimpleOptics · 1140 words · fix small: tier-1 alert query projects severity, package, manifest and patched version instead of a count

@@ -29,7 +29,8 @@ default=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
 gh run list --branch "$default" --limit 10 --json workflowName,conclusion,createdAt,url
 gh pr list --state open --json number,title,author,isDraft,reviewDecision,statusCheckRollup,updatedAt \
   --jq '.[] | {number,title,author:.author.login,isDraft,reviewDecision,updatedAt,checks:([.statusCheckRollup[].conclusion]|unique)}'
-gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq length
+gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" \
+  --jq '.[] | "\(.security_advisory.severity)\t\(.dependency.package.name)\t\(.dependency.manifest_path)\t\(.security_vulnerability.first_patched_version.identifier // "-")"'
 ```
 
 - **Red CI** — judge the latest *completed* run per workflow (an empty
