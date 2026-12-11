@@ -40,7 +40,7 @@ What holds only under a condition lives in `~/.claude/standards/`, one file per 
 - `library.md` — publishing a package others depend on: upgrading its toolchain, changing its target platforms or dependency versions, or cutting a release.
 - `server-backend.md` — designing, changing, or reviewing a server backend: its contexts, use cases, API contract, database schema, or migrations.
 - `github.md` — filing, refining, labelling, or closing an issue, grooming a backlog, or scoping a milestone.
-- `documentation.md` — deciding where knowledge gets written down, or writing or reviewing a README, CONTRIBUTING.md, AGENTS.md, decision record, or developer doc.
+- `documentation.md` — deciding where knowledge gets written down, or writing or reviewing a README, CONTRIBUTING.md, AGENTS.md, changelog entry, decision record, or developer doc.
 
 ## Documentation
 
