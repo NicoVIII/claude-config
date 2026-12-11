@@ -38,7 +38,7 @@ How each edit is written:
 
 - Put it in the file where its rule lives: the reviewed SKILL.md only when no other skill or task would need the rule, otherwise its general home (CLAUDE.md, a reference file, the repo's docs).
 - The replacement instructs its executor, at the generality of the skill's scope; what justifies it, and the reviewed run's own tools, versions and commands, go in the commit message.
-- Before writing a patch, check the friction's history in `HISTORY.md` and the git log of the skill's directory, then take the rung of `~/.claude/references/prose-ladder.md` that fits — read it unless its text is already verbatim in this session, and never from memory. Name the stronger rungs you ruled out, and why, inside the finding; rungs 3–5 are whole-skill moves no single finding proposes, so rule on them once for the skill rather than per finding.
+- Before writing a patch, check the friction's history in `HISTORY.md` and the git log of the skill's directory, then take the rung of `~/.claude/references/prose-ladder.md` that fits — read it unless its text is already verbatim in this session, and never from memory. When the rule at fault, or the one missing, belongs in a standing instruction — `CLAUDE.md`, an `AGENTS.md`, a standard, a file in `references/`, or memory — also grep `~/.claude/references/instructions-history.md` for its file and mechanism: a match there is an earlier sighting like one in `HISTORY.md`. Name the stronger rungs you ruled out, and why, inside the finding; rungs 3–5 are whole-skill moves no single finding proposes, so rule on them once for the skill rather than per finding.
 - Repeated friction from one mechanism is evidence against the mechanism, not its phrasing — reach past rewording for the ladder's remove and move-out rungs.
 
 Which come first, and which wait:
@@ -60,5 +60,13 @@ Log the reviewed run as two entries, one before the edits and one after — ever
 With that entry written, assess maturity: `~/.claude/bin/skill-refiner.sh <skill> maturity` rates the skill from its `HISTORY.md` and names the README edit that follows. Make the edit it names; where no table lists the skill it states the footer the rating calls for instead — check the SKILL.md matches.
 
 **After the edits**, record what they did: `log fix small '<one line>'` or `log fix big '<one line>'`, once in the log of each skill whose `SKILL.md` they changed — the reviewed skill and any other the edits landed in, each graded on its own text. A skill that did not run gets the fix entry alone, with no retro entry, its clause naming the retro it came from. Big means the runs before this edit no longer vouch for the skill — a mechanism replaced, a step added or removed, a contract changed; small means the procedure is intact and only its wording moved. Between the two — a step's command swapped, a destination added, a rule's scope widened — ask whether a correct run under the old text would already have done what the new text says. If it would, the edit only made that explicit: `small`. If it would not, earlier runs never exercised the new decision: `big`. Still unsure, take `big`. A big fix ends the 🛡️ Battle-tested streak and a major retro the 🟢 Usable one; a small fix ends neither. A run that needed no edits logs no fix.
+
+**For each finding whose rule belongs in a standing instruction** — applied, declined, or deferred — also append one line to `~/.claude/references/instructions-history.md`, so that `/instructions-retro` and later retros of other skills count the sighting:
+
+```
+- <YYYY-MM-DD> · <session repo> · <source file> · <fixed|declined|deferred> · <mechanism in a few words> (/<reviewed skill>)
+```
+
+Commit it in `~/.claude`, with the skill edits when they land there too. A finding against the skill's own text gets no line.
 
 The `log fix` entry reports accretion — pass its lines on without acting on them; acting on the ratio is `/skill-compact`'s separate pass.

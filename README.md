@@ -124,7 +124,9 @@ flowchart LR
 a skill, run `/instructions-retro` to review how `CLAUDE.md`, `references/`,
 memory, and optionally the project's own instruction files steered it; its
 findings accumulate in `references/instructions-history.md`. `standards/`
-files a session read are reviewed the same way.
+files a session read are reviewed the same way. `/skill-retro` logs there too
+when a skill run's friction traces to one of these files, so a weakness seen
+once by each still counts as seen twice.
 
 Run `/claude-md-compact` when `~/.claude/bin/claude-md-growth.sh` reports
 `CLAUDE.md` over its trigger; `/instructions-retro` runs that check whenever it

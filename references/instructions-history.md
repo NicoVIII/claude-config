@@ -1,6 +1,6 @@
 # Instruction sightings
 
-Append-only log written by `/instructions-retro`: one line per finding about a standing instruction (CLAUDE.md, AGENTS.md, `references/`, memory), so a rule-adding edit can wait for a second sighting of the same mechanism. Format and outcomes are defined in [`skills/instructions-retro/SKILL.md`](../skills/instructions-retro/SKILL.md).
+Append-only log written by `/instructions-retro`, and by `/skill-retro` when a skill run's friction traces to a standing instruction: one line per finding about a standing instruction (CLAUDE.md, AGENTS.md, `standards/`, `references/`, memory), so a rule-adding edit can wait for a second sighting of the same mechanism. Format and outcomes are defined in [`skills/instructions-retro/SKILL.md`](../skills/instructions-retro/SKILL.md).
 
 - 2026-10-23 · scripts · CLAUDE.md · helped · asking surfaced toolchain choice (new vs old Roc compiler) agent would have defaulted wrong
 - 2026-10-23 · scripts · CLAUDE.md · helped · question-answered-with-question rule held off implementing; user then added scope
