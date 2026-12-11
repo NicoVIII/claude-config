@@ -17,6 +17,7 @@ fork it and make it yours.
 | [`groom`](skills/groom/SKILL.md) | Clear the dead and duplicated issues out of one repo's backlog. | Opus | 🟢 Usable |
 | [`scope-milestone`](skills/scope-milestone/SKILL.md) | Say what the next milestone promises, and which issues it needs. | Opus | 🟢 Usable |
 | [`file-issue`](skills/file-issue/SKILL.md) | File an issue someone could start cold, or refine a rough one to that bar. | Opus | 🟢 Usable |
+| [`audit-standards`](skills/audit-standards/SKILL.md) | File issues where a repo falls short of the standards. | Opus | 🚧 WIP |
 
 ### Repo setup & toolchain
 
@@ -81,6 +82,7 @@ flowchart LR
   - no milestone, or one whose promise has drifted → `/scope-milestone`, which
     gives `/kickoff` its tier-3 focus; it grooms nothing itself, so run
     `/groom` first when it says the backlog can't carry a promise
+  - a repo that predates a standard, or one that changed since → `/audit-standards`
   - choosing what to start on → `/kickoff`
   - issues that come out of the work → `/file-issue`, which also refines a
     rough one
