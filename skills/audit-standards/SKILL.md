@@ -47,7 +47,7 @@ A required check's name is in the ruleset's `required_status_checks[].context`. 
 
 ## 4. Judge
 
-Go standard by standard and rule by rule. Settle the condition first: a rule whose condition the repo doesn't meet is *n/a*. Examples: branch protection for a private repo or one below 1.0; the devcontainer-in-CI job where there is no devcontainer yet. Each rule comes out as one of:
+Go standard by standard and rule by rule. Settle the condition first: a rule whose condition the repo doesn't meet is *n/a*. Examples: branch protection for a private repo; required pull requests below 1.0; the devcontainer-in-CI job where there is no devcontainer yet. Each rule comes out as one of:
 
 - **conforms**
 - **gap**
