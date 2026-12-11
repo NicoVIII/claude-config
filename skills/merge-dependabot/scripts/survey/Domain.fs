@@ -37,9 +37,9 @@ type Bump =
       /// body holds no release-notes or changelog URL.
       home: string option }
 
-/// GitHub's `mergeStateStatus`. Only Dirty decides anything on its own — it is
-/// the needs-rebase signal — but the rest are echoed rather than collapsed,
-/// because "why can't this merge" is the question the reader is asking.
+/// GitHub's `mergeStateStatus`. Only Dirty and Behind decide anything on their
+/// own — they are the needs-rebase signals — but the rest are echoed rather than
+/// collapsed, because "why can't this merge" is the question the reader is asking.
 type MergeState =
     | Clean
     | Dirty
