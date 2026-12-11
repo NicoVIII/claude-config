@@ -14,18 +14,20 @@ Personal — never copy them into project repos or force them on contributors. P
 
 - Commit proactively after each independently meaningful change — don't wait to be asked. The full check suite must pass before every commit.
 - When a follow-up refines the change just committed, amend that commit instead of stacking a new one — but only commits made this session, and only if `git branch -r --contains HEAD` is empty. A distinct capability or unrelated concern gets its own commit even in the same files; ambiguous mid-iteration cases default to amend. Adding paragraphs to a just-committed artifact is iteration, not a new concern.
-- Develop on a local branch, one per issue or unit of work, named `<issue-number>-<slug>` (`<slug>` when there's no issue). Merge it into the default branch yourself once the work is verified — `git merge --no-ff` with a message naming the issue — then delete the branch. From a worktree session, which cannot run git on the main checkout, `ExitWorktree` with `keep` first and merge there. Anything else that blocks the merge, tell me rather than working around it. This holds in every repo of mine, including ones you haven't seen: don't infer the workflow from history, and don't read Dependabot or Copilot PRs in the log as a PR workflow for my own work.
-- A branch with exactly one commit merges with plain `git merge` instead — it fast-forwards, so no merge commit restates the single commit below it, and falls back to a merge commit if the default branch moved meanwhile. Never `--ff-only`: that forces a rebase, putting the commit on a base its check run never saw. That commit's own subject carries the issue reference, since it may be all there is.
+- Develop on a local branch, one per issue or unit of work, named `<issue-number>-<slug>` (`<slug>` when there's no issue). Land it yourself once the work is verified, in one of two modes. The mode is whether the default branch's active rules include `pull_request` (`gh api repos/{owner}/{repo}/rules/branches/<default>`): don't infer it from history, and don't read Dependabot or Copilot PRs in the log as a PR workflow for my own work. Anything else that blocks landing, tell me rather than working around it.
+  - **Local merge** (no such rule): `git merge --no-ff` into the default branch with a message naming the issue, then delete the branch. From a worktree session, which cannot run git on the main checkout, `ExitWorktree` with `keep` first and merge there.
+  - **Pull request**: push the branch, open a PR whose body closes the issue and says what was verified, and merge it once its required checks pass, by the method below. Then delete the local branch.
+- In local-merge mode, a branch with exactly one commit merges with plain `git merge` instead — it fast-forwards, so no merge commit restates the single commit below it, and falls back to a merge commit if the default branch moved meanwhile. Never `--ff-only`: that forces a rebase, putting the commit on a base its check run never saw. That commit's own subject carries the issue reference, since it may be all there is.
 - Handoff and end-of-session WIP commit on the branch with a `WIP:` subject — the one exception to the check-suite rule. They must never reach the default branch: the branch merges only once it is green and the WIP commits are squashed or amended away.
 - Commit messages follow the standard imported here, so it is always loaded and stated nowhere else in this file: @standards/commit-messages.md
-- Never push unless a skill's step calls for it, and don't ask about pushing otherwise.
+- Never push unless a skill's step or pull-request landing calls for it, and don't ask about pushing otherwise.
 - Landing a PR: squash when it has one commit or only throwaway messages (bot text, fixups); otherwise rebase-merge so the commits survive. Don't infer the method from how past PRs landed.
 - A fresh git worktree lacks gitignored build inputs (dependencies, generated code): provision it the way the repo's setup does before building, or missing modules read as breakage.
 
 ## Issues
 
 - Finishing work that a tracked issue describes includes closing it — comment referencing the commit(s) and what was verified, don't leave it for me to notice and close. A partial fix says explicitly what's left and stays open.
-- Close when the work is merged into the default branch locally, not when it's pushed. Write issue comments as if the commits were already on the remote: I push shortly after, so a "still local" note is stale as soon as I do. Never ask whether to close.
+- Close when the work is merged into the default branch locally, not when it's pushed. In pull-request mode the PR body is that comment, and its merge closes the issue. Write issue comments as if the commits were already on the remote: I push shortly after, so a "still local" note is stale as soon as I do. Never ask whether to close.
 
 ## Standards
 
@@ -34,7 +36,7 @@ What holds only under a condition lives in `~/.claude/standards/`, one file per 
 - `code-style.md` — writing or reviewing any code, alongside whichever of the others applies.
 - `architecture.md` — designing, changing, or reviewing module structure, domain types, boundaries, or error handling.
 - `testing.md` — writing, placing, or reviewing tests, or verifying by hand that a change works.
-- `repo-setup.md` — creating a repository or changing its tooling: task runner, hooks, CI, devcontainer, dependency updates, releases.
+- `repo-setup.md` — creating a repository or changing its tooling: task runner, hooks, CI, devcontainer, dependency updates, releases, branch protection.
 - `server-backend.md` — designing, changing, or reviewing a server backend: its contexts, use cases, API contract, database schema, or migrations.
 - `github.md` — filing, refining, labelling, or closing an issue, grooming a backlog, or scoping a milestone.
 - `documentation.md` — deciding where knowledge gets written down, or writing or reviewing a README, CONTRIBUTING.md, AGENTS.md, decision record, or developer doc.
