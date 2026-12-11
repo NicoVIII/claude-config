@@ -5,3 +5,4 @@
 2026-11-08 · Andromeda-for-GOG · 537 words · fix big: verify now requires packaging and starting what the repo ships; pin search covers every version form; toolchain-recording lockfiles are regenerated
 2026-11-29 · scripts · 586 words · retro minor: unchecked changelog let an unverified "no breaking changes" into a just commit, caught before merge (2nd sighting); forced basic-cli bump outside scope (2nd); user had to ask for a handoff before the rebuild. Deferred: bundling tools that share one rebuild; repo-provided bump script vs hand edits
 2026-11-29 · scripts · 709 words · fix big: library bumps the toolchain forces now in scope; WIP handoff commit before the rebuild; commit message must state the changelog breaking changes
+2026-12-11 · claude-config · 781 words · fix small: supported range sorted apart from toolchain pins, read from library.md
