@@ -48,10 +48,9 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" \
   is a guess; confirm on the first run that checks a date.)*
 - **PRs waiting on you** — review requested from you, or your own PR with
   changes requested, red checks, or green-and-unmerged. Bot dependency bumps
-  are not PRs waiting on you: one or two open bumps are no candidate at any
-  tier, whatever their checks say. Only 3 or more open become one tier-1
-  candidate: land them with the bump skill this session lists for the repo,
-  a project skill over `/merge-dependabot`.
+  are not PRs waiting on you and never a tier-1 candidate, whatever their
+  checks say: a security alert they fix is already one above. Their pile
+  ranks in tier 2.
 
 Severity order when several hit: red default-branch CI, then security alerts,
 then dated failures, then stalled PRs. Recommend the worst and stop.
@@ -81,6 +80,11 @@ data on one disk), or a dated failure tier 1 could not check. *(Untested — whe
 defects; confirm on a repo with both.)* Rank defects and latent risks together
 by blast radius — for a risk, what would be lost — then age.
 
+Below all of them, a pile of 3 or more open bot dependency bumps is one
+candidate: land them with the bump skill this session lists for the repo, a
+project skill over `/merge-dependabot`. One or two open bumps are no candidate
+at any tier.
+
 ## Tier 3 — declared focus
 
 From the milestones on the issues above — that column is the whole set that
@@ -100,11 +104,13 @@ bodies, not just their titles.
 ## Tier 4 — ranked backlog
 
 Everything left, including the defects that failed the tier-2 gate. Rank:
-unblocks other issues, then cost of delay — items stating they worsen while
-waiting (a dated failure past tier 1's window, drift that new work copies) or
-that their value accrues only from the day they ship (history, metrics,
-backups: nothing to backfill) — then defect over idea, then older first.
-"Cleaner" or "more consistent" alone is no cost of delay. Recommend the top.
+cost of delay — items stating they worsen while waiting (a dated failure past
+tier 1's window, drift that new work copies) or that their value accrues only
+from the day they ship (history, metrics, backups: nothing to backfill) — then
+defect over idea, then older first. "Cleaner" or "more consistent" alone is no
+cost of delay. A blocker ranks at least as high as the best issue it blocks,
+never higher on its blocker count alone: unblocking says how much an issue
+enables, not whether that matters. Recommend the top.
 *(Untested — whether accrual and drift crowd out tier-4 defects; confirm on
 the first run they decide.)*
 
