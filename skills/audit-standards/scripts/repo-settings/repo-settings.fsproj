@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- A gap with no text or no verdict on fixing it must not compile. -->
+    <WarningsAsErrors>FS0025</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../lib/gh/gh.fsproj" />
+  </ItemGroup>
+
+  <!-- Compile order is the architecture: every file may reference only files
+       above it, so the dependency direction is checked by the compiler. -->
+  <ItemGroup>
+    <Compile Include="Wire.fs" />
+    <Compile Include="Domain.fs" />
+    <Compile Include="Judge.fs" />
+    <Compile Include="Facts.fs" />
+    <Compile Include="Fixes.fs" />
+    <Compile Include="Render.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+{
+  "nameWithOwner": "me/theirs",
+  "visibility": "PUBLIC",
+  "isFork": true,
+  "isArchived": false,
+  "defaultBranchRef": {
+    "name": "main"
+  },
+  "deleteBranchOnMerge": true
+}

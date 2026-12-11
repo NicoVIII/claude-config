@@ -91,6 +91,7 @@ contract: (require "scrut")
     scrut test skills/prioritize/scripts/gather.contract
     scrut test skills/prioritize/scripts/failing-log.contract
     scrut test skills/merge-dependabot/scripts/survey.contract
+    scrut test skills/audit-standards/scripts/repo-settings.contract
 
 # The single entry point lefthook and CI both call, so neither can drift from
 # the other. Add new checks here, never to the workflow.

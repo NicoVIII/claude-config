@@ -1,0 +1,53 @@
+/// Where a repository departs from the standard. Pure.
+module Judge
+
+open System.Text.RegularExpressions
+open Domain
+
+/// Pre-releases of 1.0 don't count, and neither do a monorepo's per-package
+/// tags (`scrut-v1.2.0`), which version a package and not the repository.
+let private stableTag = Regex @"^v?[1-9]\d*\.\d+(\.\d+)?$"
+
+/// `build (ubuntu-latest, 10.0.201)`: renamed by the next toolchain bump.
+let private version = Regex @"\d+\.\d+"
+
+let private protectionGaps branch =
+    match [ BlocksForcePush; BlocksDeletion ] |> List.except branch.rules with
+    | [] -> []
+    | _ when branch.rulesetCount = 0 -> [ Unprotected ]
+    | missing -> [ PartlyProtected missing ]
+
+let private checkNames branch =
+    branch.rules
+    |> List.collect (function
+        | RequiresChecks(_, names) -> names
+        | _ -> [])
+
+let private stableVersionGaps branch =
+    if not (branch.tags |> List.exists stableTag.IsMatch) then
+        []
+    else
+        let upToDate =
+            branch.rules
+            |> List.exists (function
+                | RequiresChecks(upToDate, _) -> upToDate
+                | _ -> false)
+
+        [ if not (List.contains RequiresPullRequest branch.rules) then
+              NoPullRequestRequired
+          if List.isEmpty (checkNames branch) then NoCheckRequired
+          elif not upToDate then ChecksMayBeOutdated ]
+
+let private branchGaps branch =
+    [ yield! protectionGaps branch
+      yield! branch.bypassable |> List.map Bypassable
+      yield! stableVersionGaps branch
+      yield! checkNames branch |> List.filter version.IsMatch |> List.map VersionInCheckName ]
+
+let gaps (repo: Repo) =
+    [ if not repo.deletesMergedBranches then
+          KeepsMergedBranches
+      match repo.branch with
+      | Public branch -> yield! branchGaps branch
+      | Private
+      | NoCommits -> () ]

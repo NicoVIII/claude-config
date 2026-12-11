@@ -1,0 +1,82 @@
+[
+  {
+    "nameWithOwner": "me/stable",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": true
+  },
+  {
+    "nameWithOwner": "me/bare",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": false
+  },
+  {
+    "nameWithOwner": "me/partial",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": true
+  },
+  {
+    "nameWithOwner": "me/unguarded",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": true
+  },
+  {
+    "nameWithOwner": "me/outdated",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": true
+  },
+  {
+    "nameWithOwner": "me/monorepo",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": true
+  },
+  {
+    "nameWithOwner": "me/hidden",
+    "visibility": "PRIVATE",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": false
+  },
+  {
+    "nameWithOwner": "me/empty",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": ""
+    },
+    "deleteBranchOnMerge": true
+  }
+]

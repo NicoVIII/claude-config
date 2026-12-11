@@ -77,7 +77,7 @@ The seam depends on what the helper reaches:
 | The helper reaches | Seam | Suites |
 | --- | --- | --- |
 | files and git | a throwaway root | `bin/skill-refiner.tests`, whose `Harness.fs` drives the built binary; `bin/claude-md-growth.contract`, whose script takes the config directory as its argument |
-| `gh` | `PATH`, with [`lib/cli-stub.sh`](lib/cli-stub.sh) symlinked as `gh` | the `gather`, `survey` and `failing-log` contract suites |
+| `gh` | `PATH`, with [`lib/cli-stub.sh`](lib/cli-stub.sh) symlinked as `gh` | the `gather`, `survey`, `failing-log` and `repo-settings` contract suites |
 | HTTP | the `HttpMessageHandler`, taken as an argument | `feature-probe.tests` |
 
 - **A contract suite is a `<tool>.contract/` directory beside the helper,** and

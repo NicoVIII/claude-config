@@ -1,0 +1,22 @@
+[
+  {
+    "nameWithOwner": "me/bare",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": false
+  },
+  {
+    "nameWithOwner": "me/partial",
+    "visibility": "PUBLIC",
+    "isFork": false,
+    "isArchived": false,
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "deleteBranchOnMerge": true
+  }
+]

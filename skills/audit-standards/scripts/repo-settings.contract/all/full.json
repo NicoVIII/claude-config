@@ -1,0 +1,28 @@
+[
+  {
+    "type": "deletion",
+    "ruleset_id": 1,
+    "strict": false,
+    "contexts": []
+  },
+  {
+    "type": "non_fast_forward",
+    "ruleset_id": 1,
+    "strict": false,
+    "contexts": []
+  },
+  {
+    "type": "pull_request",
+    "ruleset_id": 1,
+    "strict": false,
+    "contexts": []
+  },
+  {
+    "type": "required_status_checks",
+    "ruleset_id": 1,
+    "strict": true,
+    "contexts": [
+      "check"
+    ]
+  }
+]

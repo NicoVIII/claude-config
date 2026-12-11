@@ -82,7 +82,10 @@ flowchart LR
   - no milestone, or one whose promise has drifted → `/scope-milestone`, which
     gives `/kickoff` its tier-3 focus; it grooms nothing itself, so run
     `/groom` first when it says the backlog can't carry a promise
-  - a repo that predates a standard, or one that changed since → `/audit-standards`
+  - a repo that predates a standard, or one that changed since → `/audit-standards`;
+    for the GitHub settings of all your repos at once, its
+    [`repo-settings.sh --all`](skills/audit-standards/scripts/repo-settings.sh)
+    reports the gaps, and `--fix` closes the ones with a single right answer
   - choosing what to start on → `/kickoff`
   - issues that come out of the work → `/file-issue`, which also refines a
     rough one
@@ -168,9 +171,10 @@ checks out the new one.
 - Install what the skills shell out to: [`gh`](https://cli.github.com/),
   authenticated (`prioritize`, `merge-dependabot` and `verify-bump` are built on
   it), the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer
-  (`prioritize`'s gather step, `merge-dependabot`'s survey step and the shared
-  `bin/skill-refiner` are F# programs — the last makes it a prerequisite of the
-  skill-authoring workflow, not just of one skill), and `rg` (ripgrep).
+  (`prioritize`'s gather step, `merge-dependabot`'s survey step,
+  `audit-standards`' settings check and the shared `bin/skill-refiner` are F#
+  programs — the last makes it a prerequisite of the skill-authoring workflow,
+  not just of one skill), and `rg` (ripgrep).
 - Add your `settings.json` manually — it is gitignored and not tracked, because
   it holds machine preferences (`theme`, `tui`, `effortLevel`) that the
   `/config` menu rewrites. The permission allowlist is the one part worth

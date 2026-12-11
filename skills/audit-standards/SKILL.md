@@ -1,6 +1,6 @@
 ---
 name: audit-standards
-description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, or after a standard changed and older repos need to catch up.
+description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, to check or fix the GitHub settings of all my repos, or after a standard changed and older repos need to catch up.
 ---
 
 Audit one repository, the one you are in, against the structural standards, and turn the gaps into issues. Read-only until I approve; it fixes nothing. Fixing is ordinary work that starts from `/kickoff`.
@@ -10,6 +10,8 @@ Audit one repository, the one you are in, against the structural standards, and 
 - **Audited:** `repo-setup.md`, the *Entry points* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only. These are what a look at the repo can settle.
 - **Not audited:** `code-style.md`, `architecture.md`, `testing.md`, `server-backend.md`, the remaining sections of `documentation.md` and `github.md`. They judge code or prose, and that belongs in reviews. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line. Looking at the repo can't settle those.
+
+**Only the GitHub settings, of one or all my repos:** run `~/.claude/skills/audit-standards/scripts/repo-settings.sh`, with `--all` for every repo, report the gaps, and stop. The steps below don't apply. `--fix` follows the rule in step 6.
 
 ## 1. Which standards, which version
 
@@ -34,16 +36,12 @@ Collect before judging. Each verdict cites one of these, or a path:
 ```sh
 gh repo view --json visibility,defaultBranchRef,latestRelease
 git tag --sort=-v:refname | head -3
-gh api repos/{owner}/{repo}/rules/branches/<default>          # active rules, rulesets included
-gh api repos/{owner}/{repo}/rulesets --jq '.[] | {id,name}'   # then .../rulesets/<id> for checks and bypass_actors
-gh api repos/{owner}/{repo} --jq '{delete_branch_on_merge}'
+~/.claude/skills/audit-standards/scripts/repo-settings.sh     # default branch protection, deletion of merged branches
 gh label list --json name -q '.[].name'
 ls -a; ls .github/workflows .devcontainer docs docs/decisions 2>/dev/null
 ```
 
-`gh api …/branches/<default>/protection` answers 404 "Branch not protected" when only rulesets protect the branch. That says nothing about rulesets; the `rules/branches` call is the one that counts.
-
-A required check's name is in the ruleset's `required_status_checks[].context`. When it carries matrix values, such as tool versions, the check is renamed on every bump. That breaks *Default branch*'s stable-name rule.
+`repo-settings.sh` judges the *Default branch* rules itself, so take its gaps over. Left to you: declared deviations, whether the required check is the job that runs `just check`, and required approvals (`required_approving_review_count` in `gh api repos/{owner}/{repo}/rules/branches/<default>`). It reads "1.0" from tags like `v1.2.0`, not from per-package tags.
 
 ## 4. Judge
 
@@ -88,7 +86,7 @@ For each line, I may answer *file*, *skip*, or *not here*. *Not here* means the 
 
 - **issue / sweep**: for each approved concern, follow `/file-issue`'s *File* steps 3–6, one at a time. The type label is usually `foundation`. The body links the standard and section it closes the gap to, in the version from step 1: for `docs/standards/`, the file at its pinned commit; for `~/.claude/standards/`, its GitHub copy (`https://github.com/NicoVIII/standards/blob/main/<file>#<section>`).
 - **extend**: fold the missing part into that issue's body with `gh issue edit <n> --body-file`.
-- **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them.
+- **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them. For gaps marked `--fix`, that is `repo-settings.sh --fix`. It changes live settings and knows no declared deviations, so run it only once I have approved every fix it would make; `--all --fix` reaches my private repos too.
 - **record / not here**: add the lines to `AGENTS.md` in one commit, landed the way the repo lands work.
 
 Every issue body and comment ends with `🤖 Written by code assistant` on its own line.

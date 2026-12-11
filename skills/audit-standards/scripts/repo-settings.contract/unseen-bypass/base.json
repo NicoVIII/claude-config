@@ -1,0 +1,14 @@
+[
+  {
+    "type": "deletion",
+    "ruleset_id": 1,
+    "strict": false,
+    "contexts": []
+  },
+  {
+    "type": "non_fast_forward",
+    "ruleset_id": 1,
+    "strict": false,
+    "contexts": []
+  }
+]
