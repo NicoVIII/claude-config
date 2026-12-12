@@ -16,6 +16,7 @@ fork it and make it yours.
 | [`verify-bump`](skills/verify-bump/SKILL.md) | Land a dependency bump that green CI alone doesn't prove safe. | Opus | 🟢 Usable |
 | [`groom`](skills/groom/SKILL.md) | Clear the dead and duplicated issues out of one repo's backlog. | Opus | 🟢 Usable |
 | [`scope-milestone`](skills/scope-milestone/SKILL.md) | Say what the next milestone promises, and which issues it needs. | Opus | 🟢 Usable |
+| [`cut-release`](skills/cut-release/SKILL.md) | Decide whether a release is due and which version, then ship it and check what arrived. | Opus | 🚧 WIP |
 | [`file-issue`](skills/file-issue/SKILL.md) | File an issue someone could start cold, or refine a rough one to that bar. | Opus | 🟢 Usable |
 | [`audit-standards`](skills/audit-standards/SKILL.md) | File issues where a repo falls short of the standards. | Opus | 🟢 Usable |
 
@@ -73,6 +74,7 @@ flowchart LR
   I -. new issues .-> FI["/file-issue"]
   SM -. gaps .-> FI
   I -- landed --> P
+  I -- release due --> CR["/cut-release"]
 ```
 
 - Start with `/prioritize`, then `cd` into the repo it points at:
@@ -87,6 +89,8 @@ flowchart LR
     [`repo-settings.sh --all`](skills/audit-standards/scripts/repo-settings.sh)
     reports the gaps, and `--fix` closes the ones with a single right answer
   - choosing what to start on → `/kickoff`
+  - a finished milestone, or landed changes users don't have yet →
+    `/cut-release`
   - issues that come out of the work → `/file-issue`, which also refines a
     rough one
 - Doing the work is the one step no skill drives, deliberately: `/kickoff` and
