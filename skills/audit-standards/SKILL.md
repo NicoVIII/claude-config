@@ -23,7 +23,7 @@ Audit one repository, the one you are in, against the structural standards, and 
   git -C docs/standards diff --stat HEAD origin/main -- repo-setup.md documentation.md github.md
   ```
   Any change to an audited file makes moving the pin a finding of its own. *(Untested — no submodule-pinned repo audited yet; whether "any change" is too eager is unconfirmed.)*
-- Otherwise audit against `~/.claude/standards/`.
+- Otherwise audit against `~/.claude/standards/`, and say so in the report. Taking the standards in as a submodule is optional, so its absence is not a gap.
 - Read every audited file in full before judging anything.
 
 ## 2. Declared deviations
@@ -38,7 +38,7 @@ Collect before judging. Each verdict cites one of these, or a path:
 gh repo view --json visibility,defaultBranchRef,latestRelease
 git tag --sort=-v:refname | head -3
 ~/.claude/skills/audit-standards/scripts/repo-settings.sh     # default branch protection, deletion of merged branches, security settings
-gh label list --json name -q '.[].name'
+gh issue list --limit 200 --json number,title,labels -q '.[] | "#\(.number) \(.title) [\([.labels[].name] | join(","))]"'
 ls -a; ls .github/workflows .devcontainer docs docs/decisions 2>/dev/null
 ```
 
@@ -56,9 +56,9 @@ Go standard by standard and rule by rule. Settle the condition first: a rule who
 
 Then group the gaps into **concerns**: work someone would do in one go. Adopting the just + lefthook gate is one concern, even though it covers four rules. A concern is one of:
 
-- **trivial**: a repository setting or a one-line change. Per `github.md`, it is fixed, not filed.
+- **trivial**: a repository setting, or a change of a few lines with nothing left to decide. Per `github.md`, it is fixed, not filed.
 - **issue**: anything larger.
-- **sweep**: small gaps bundled into one sweep issue, or added to the open one (`gh issue list --search "sweep in:title"`).
+- **sweep**: gaps too small for an issue of their own but not trivial, bundled into one sweep issue, or added to the open one (`gh issue list --search "sweep in:title"`).
 
 For each issue-sized concern, search the open issues with two or three key terms, then once more with synonyms. When an open issue covers it, the concern becomes *extend #n* where that issue misses part of it, and is dropped where it doesn't.
 
@@ -81,7 +81,7 @@ declared (1) · n/a (4) · can't tell (1)
 conforms: 14 rules
 ```
 
-For each line, I may answer *file*, *skip*, or *not here*. *Not here* means the repo deliberately differs: draft the `AGENTS.md` line with my reason, so no later run files it again.
+For each line, I may answer *file* (*apply* for a trivial one), *skip*, or *not here*. *Not here* means the repo deliberately differs: draft the `AGENTS.md` line with my reason, so no later run files it again.
 
 ## 6. Apply
 
