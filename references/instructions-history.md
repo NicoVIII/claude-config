@@ -19,3 +19,4 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-11-29 · scripts · — · clean · assessment and handoff outside the skill run followed CLAUDE.md, AGENTS.md and README without friction
 - 2026-12-12 · SimpleOptics · standards/repo-setup.md · fixed · "pinned in devcontainer.json and nowhere else" read as forbidding package-manager tool manifests; now one place per version (/audit-standards)
 - 2026-12-12 · SimpleOptics · standards/README.md · fixed · submodule mount read as owed by every repository; now stated as optional (/audit-standards)
+- 2026-12-12 · SimpleOptics · standards/repo-setup.md · deferred · "every tool version" does not say whether a tool run on the fly (npx <tool>) counts (/audit-standards)

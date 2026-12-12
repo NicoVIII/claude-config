@@ -60,7 +60,7 @@ Then group the gaps into **concerns**: work someone would do in one go. Adopting
 - **issue**: anything larger.
 - **sweep**: gaps too small for an issue of their own but not trivial, bundled into one sweep issue, or added to the open one (`gh issue list --search "sweep in:title"`).
 
-For each issue-sized concern, search the open issues with two or three key terms, then once more with synonyms. When an open issue covers it, the concern becomes *extend #n* where that issue misses part of it, and is dropped where it doesn't.
+For each issue-sized concern, search the open issues with two or three key terms, then once more with synonyms. When an open issue covers it, the concern becomes *extend #n* where that issue misses part of it, and *covered by #n* where it doesn't: reported, with nothing to approve.
 
 ## 5. Propose
 
@@ -76,6 +76,8 @@ trivial (1)
   block force pushes on main — ruleset lacks non_fast_forward (repo-setup: Default branch)
 record (1)
   #30 closed not planned, no AGENTS.md line — propose: "No CHANGELOG: releases are notes-only, see #30"
+covered (1)
+  #15 no file declares the version (repo-setup: Releases)
 declared (1) · n/a (4) · can't tell (1)
   can't tell: whether CI's versions come from devcontainer.json — the workflow reads a .tool-versions file, unclear which wins
 conforms: 14 rules
@@ -95,7 +97,3 @@ Every issue body and comment ends with `🤖 Written by code assistant` on its o
 Stop when the approved groups are applied. Then list, without acting on them:
 - the proposals from outside the audited scope;
 - any rule whose wording made a verdict hard to reach. That is feedback for the standard itself.
-
----
-
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
