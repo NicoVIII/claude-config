@@ -8,3 +8,4 @@
 2026-10-01 · tcg-card-collector · 1133 words · fix big: rule 6: a major whose every major member is a formatter or linter a green CI step invokes falls through as CI runs it directly; dropped footer on reaching Usable
 2026-12-11 · SimpleOptics · 1172 words · retro minor: MERGE=behind had no rule, so #64 was offered as safe and GitHub refused the merge (base requires up-to-date branches); deferred first sighting: superseded-by compares only open PRs, so a bump the base branch already passed (#54 vitest) reads as needing a rebase instead of a close
 2026-12-11 · SimpleOptics · 1244 words · fix big: MERGE=behind is flagged needs-rebase after the major and policy rules, so neither verdict is hidden; a merge refused as out of date moves to the Unstick batch
+2026-12-12 · claude-config · 1276 words · fix small: a docs/standards bump is handed to audit-standards, never merged

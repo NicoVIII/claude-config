@@ -17,6 +17,8 @@ The one judgement it deliberately leaves to you, decided once for the whole repo
 
 ## Classify
 
+A bump of the `docs/standards` submodule is never classified or merged here: report it as `→ /audit-standards`. That pin moves only with an audit, and the audit's pin commit supersedes the PR.
+
 Per PR, in order — first match wins:
 
 1. `FILES=lock-only` → a stale refresh, not the bump the body advertises. Report it as one — `superseded-by` usually names its replacement — and don't merge.

@@ -18,4 +18,6 @@ A later `git submodule update`, or a pull with `--recurse-submodules`, detaches 
 
 Never push either one. Pushing `~/.claude` before the standards would publish a pin nobody else can fetch; `push.recurseSubmodules=check` (README, After cloning) makes that push refuse.
 
-A project that carries the standards at `docs/standards/` is never edited there: that copy is the version the project conforms to. Change the standard in `~/.claude/standards/`; the project takes it by moving its own pin.
+A project that carries the standards at `docs/standards/` is never edited there: that copy is the version the project conforms to. Change the standard in `~/.claude/standards/`; the project takes it when `/audit-standards` moves its pin, the only way that pin moves.
+
+The pin of `~/.claude` itself is the exception to that audit-only rule, which the standards README states. It moves with every edit (step 3) and records nothing about conformance, because `~/.claude` is where the standards are written, not a repository audited against them.

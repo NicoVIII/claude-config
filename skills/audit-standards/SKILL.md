@@ -1,6 +1,6 @@
 ---
 name: audit-standards
-description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, to check or fix the GitHub settings of all my repos, or after a standard changed and older repos need to catch up.
+description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, to check or fix the GitHub settings of all my repos, after a standard changed and older repos need to catch up, or when Dependabot proposes moving the standards submodule.
 ---
 
 Audit one repository, the one you are in, against the structural standards, and turn the gaps into issues. Read-only until I approve; it fixes nothing. Fixing is ordinary work that starts from `/kickoff`.
@@ -16,13 +16,16 @@ Audit one repository, the one you are in, against the structural standards, and 
 
 ## 1. Which standards, which version
 
-- Where `docs/standards/` exists, audit against it: it is the version the repo conforms to. Empty folder → `git submodule update --init docs/standards` first. Then check how far the pin is behind:
+- Where `docs/standards/` exists, its pin records the version this repo was last audited against, and only this skill moves it. Audit against the newest version, the one the pin will move to, not the pin itself. Empty folder → `git submodule update --init docs/standards` first. Then:
   ```sh
   git -C docs/standards fetch -q origin
-  git -C docs/standards rev-list --count HEAD..origin/main
-  git -C docs/standards diff --stat HEAD origin/main -- repo-setup.md documentation.md github.md
+  target=$(git -C docs/standards rev-parse origin/main)
+  git -C docs/standards log --oneline HEAD..$target
+  git -C docs/standards diff --stat HEAD $target
+  git -C docs/standards show $target:repo-setup.md   # likewise each file you read
   ```
-  Any change to an audited file makes moving the pin a finding of its own. *(Untested — no submodule-pinned repo audited yet; whether "any change" is too eager is unconfirmed.)*
+  When the log is empty, the pin is current: audit against it, and there is no pin move to propose. Otherwise note which changed files are outside the audited scope. The pin move brings them in unchecked, and step 5 names them.
+- An open Dependabot pull request bumping `docs/standards` is a reason for this run, not something to merge: the pin move in step 6 supersedes it. *(Untested: no Dependabot pull request for the submodule has been seen yet. Whether Dependabot closes it once the pin has moved past its version is unconfirmed.)*
 - Otherwise audit against `~/.claude/standards/`, and say so in the report. Taking the standards in as a submodule is optional, so its absence is not a gap.
 - Read every audited file in full before judging anything.
 
@@ -78,6 +81,8 @@ record (1)
   #30 closed not planned, no AGENTS.md line — propose: "No CHANGELOG: releases are notes-only, see #30"
 covered (1)
   #15 no file declares the version (repo-setup: Releases)
+pin (1)
+  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: code-style.md; supersedes Dependabot #41
 declared (1) · n/a (4) · can't tell (1)
   can't tell: whether CI's versions come from devcontainer.json — the workflow reads a .tool-versions file, unclear which wins
 conforms: 14 rules
@@ -87,10 +92,11 @@ For each line, I may answer *file* (*apply* for a trivial one), *skip*, or *not 
 
 ## 6. Apply
 
-- **issue / sweep**: for each approved concern, follow `/file-issue`'s *File* steps 3–6, one at a time. The type label is usually `foundation`. The body links the standard and section it closes the gap to, in the version from step 1: for `docs/standards/`, the file at its pinned commit; for `~/.claude/standards/`, its GitHub copy (`https://github.com/NicoVIII/standards/blob/main/<file>#<section>`).
+- **issue / sweep**: for each approved concern, follow `/file-issue`'s *File* steps 3–6, one at a time. The type label is usually `foundation`. The body links the standard and section it closes the gap to, in the version from step 1: for `docs/standards/`, the file at `$target`; for `~/.claude/standards/`, its GitHub copy (`https://github.com/NicoVIII/standards/blob/main/<file>#<section>`).
 - **extend**: fold the missing part into that issue's body with `gh issue edit <n> --body-file`.
 - **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them. For gaps marked `--fix`, that is `repo-settings.sh --fix`. It changes live settings and knows no declared deviations, so run it only once I have approved every fix it would make; `--all --fix` reaches my private repos too.
 - **record / not here**: add the lines to `AGENTS.md` in one commit, landed the way the repo lands work.
+- **pin**: run this last, after the issues are filed. Run `git -C docs/standards checkout -q $target` and commit `docs/standards` on its own, landed the way the repo lands work. The subject is `standards: audited against <short sha>`. The body lists the issues this run filed or extended, and the unaudited files the move brings in. That keeps `git log -- docs/standards` a record of the audits. Close the superseded Dependabot pull request with a comment naming that commit. If I skip the pin move, the pin stays where it is, but the filed issues still cite `$target`.
 
 Every issue body and comment ends with `🤖 Written by code assistant` on its own line.
 
