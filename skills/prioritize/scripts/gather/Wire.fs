@@ -39,7 +39,12 @@ type Pull =
       statusCheckRollup: Check list option
       body: string }
 
-type Issue = { number: int; author: Author }
+type Label = { name: string }
+
+type Issue =
+    { number: int
+      author: Author
+      labels: Label list }
 
 type Comment = { author: AuthorLogin }
 

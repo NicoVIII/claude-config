@@ -89,6 +89,38 @@ let private attentionBlock (items: Attention list) =
                 item.date
                 item.title
 
+let private foundationText =
+    function
+    | Scoped scope -> Scope.label scope
+    | Unscoped -> "unscoped"
+    | MultiScoped -> "multi-scope"
+
+/// Every scope prints, zero or not, so an unused one is visible; the
+/// multi-scope line only when some issue breaks the one-scope rule.
+let private foundationBlock (reports: Report list) =
+    printfn ""
+    printfn "FOUNDATION (open foundation issues by scope label)"
+
+    let spread =
+        reports
+        |> List.map (fun report -> report.row.repo, report.foundation)
+        |> Foundation.spread
+
+    if reports |> List.forall (fun report -> List.isEmpty report.foundation) then
+        printfn "none"
+    else
+        let labelWidth = spread |> List.map (fst >> foundationText >> String.length) |> List.max
+
+        for bucket, repos in spread do
+            let total = repos |> List.sumBy snd
+
+            match bucket, total with
+            | MultiScoped, 0 -> ()
+            | _, 0 -> printfn "%s  %s" (pad labelWidth (foundationText bucket)) (padLeft 3 "0")
+            | _ ->
+                let breakdown = repos |> List.map (fun (repo, count) -> $"{repo} {count}") |> String.concat ", "
+                printfn "%s  %s  %s" (pad labelWidth (foundationText bucket)) (padLeft 3 (string total)) breakdown
+
 let digest (reports: Report list) (reviews: Attention list) =
     let reports = reports |> List.sortBy (fun report -> report.row.repo.ToLowerInvariant())
 
@@ -101,3 +133,4 @@ let digest (reports: Report list) (reviews: Attention list) =
 
     repoTable reports
     attentionBlock attention
+    foundationBlock reports

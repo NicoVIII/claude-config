@@ -8,3 +8,4 @@
 2026-08-23 · claude-config · 518 words · fix small: Scope the description to cross-repo and read-only, so the new groom skill wins the single-repo backlog trigger
 2026-12-11 · claude-config · 619 words · retro minor: failing-log kept only the generic "Execution failed!" lines, so a pnpm lockfile blocker on a security PR read as "couldn't tell"; also unpatched: drill-down triggers miss a single failing PR whose ranking turns on its cause
 2026-12-11 · claude-config · 565 words · fix big: gather raises an ATTENTION row per repo with high/critical alerts, naming packages and any open PR that bumps one; failing-log keeps 8 lines of lead-in before each match so a cause without "error" survives
+2026-12-12 · claude-config · 656 words · fix big: gather adds a FOUNDATION block spreading open foundation issues across repos by scope label (standards#15); Present states it in one line, not a weight

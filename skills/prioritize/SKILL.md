@@ -9,7 +9,7 @@ Help me decide what to work on next across my GitHub repositories.
 
 Run `~/.claude/skills/prioritize/scripts/gather.sh`. ~10s, plus a few seconds the first time it builds.
 
-It prints one row per non-archived, non-fork repo I own — open PR count, open issue count, default-branch CI, alert severities, last push — then an ATTENTION block holding only what needs a judgement call: PRs failing CI, human-authored PRs, issues opened by someone else (with who spoke last), repos with high or critical security alerts (their packages, and `FIXING-PR #n` when an open PR's title or Dependabot's per-package `Updates` line names one — else `NO-FIX-PR`), and PRs awaiting my review in repos I don't own. The counts are complete; the ATTENTION block is the shortlist's raw material.
+It prints one row per non-archived, non-fork repo I own — open PR count, open issue count, default-branch CI, alert severities, last push — then an ATTENTION block holding only what needs a judgement call: PRs failing CI, human-authored PRs, issues opened by someone else (with who spoke last), repos with high or critical security alerts (their packages, and `FIXING-PR #n` when an open PR's title or Dependabot's per-package `Updates` line names one — else `NO-FIX-PR`), and PRs awaiting my review in repos I don't own. A FOUNDATION block last counts open `foundation` issues per scope label with the repos behind each — `unscoped` is foundation work with none, `multi-scope` (shown only when non-zero) with more than one. The counts are complete; the ATTENTION block is the shortlist's raw material.
 
 If it fails, fix the cause — don't fall back to hand-rolled `gh` queries, since the point is that every run covers the same ground.
 
@@ -30,6 +30,8 @@ Personal momentum and quick wins are tiebreakers, not drivers.
 ## Present
 
 A prioritized shortlist (at most 5), each with a one-line WHY: who is waiting or what is broken, and for how long. Then at most one line per remaining cluster of repos. No padding.
+
+Then one line stating the foundation spread from the FOUNDATION block — which scopes the open foundation work sits in and where, and how much is still unscoped. It is not a ranking weight. Untested: whether anyone uses the spread is what NicoVIII/standards#15 decides; drop this line if it does not earn its place.
 
 Bot-authored PRs (Dependabot etc.) are never weight 1 — cluster them ("8 green Dependabot bumps") unless one is failing CI or carries a security fix.
 

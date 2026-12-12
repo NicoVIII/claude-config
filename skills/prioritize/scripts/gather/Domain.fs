@@ -94,4 +94,40 @@ type Row =
       alerts: Alerts
       pushed: string }
 
-type Report = { row: Row; attention: Attention list }
+/// The scope labels standards' github.md gives a `foundation` issue. That rule
+/// is an experiment (NicoVIII/standards#15), so this follows the standard.
+/// `label` is the label's text, so like Severity the text belongs to the value.
+type Scope =
+    | Tooling
+    | Documentation
+    | CodeQuality
+    | Testing
+    | Security
+
+module Scope =
+    let label =
+        function
+        | Tooling -> "tooling"
+        | Documentation -> "documentation"
+        | CodeQuality -> "code-quality"
+        | Testing -> "testing"
+        | Security -> "security"
+
+    /// In the standard's order, which is the FOUNDATION block's. Nothing checks
+    /// that a new case is listed here; `label` above breaks, this does not.
+    let all = [ Tooling; Documentation; CodeQuality; Testing; Security ]
+
+/// Where an open `foundation` issue falls in the FOUNDATION block.
+type Foundation =
+    | Scoped of Scope
+    /// None of the scope labels — mostly a repo the labels have not reached
+    /// yet, so this count doubles as the rollout's progress.
+    | Unscoped
+    /// More than one, which the standard rules out.
+    | MultiScoped
+
+type Report =
+    { row: Row
+      attention: Attention list
+      /// One entry per open `foundation` issue.
+      foundation: Foundation list }
