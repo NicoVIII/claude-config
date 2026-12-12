@@ -46,12 +46,31 @@ let private defaultBranch (repo: string) (branch: string) =
         Gh.decode<Wire.Tag list> [ "api"; "--paginate"; $"repos/{repo}/tags?per_page=100" ]
         |> List.map (fun tag -> tag.name) }
 
+/// GitHub hides `security_and_analysis` from a reader without admin access,
+/// and sends none for a private repository without a paid plan. Without the
+/// guard every feature would read as switched off.
+let private securityFilter =
+    "(.security_and_analysis // error(\"security_and_analysis is hidden: admin access is needed\"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}"
+
+let private switchedOn (repo: string) endpoint =
+    (Gh.decode<Wire.Switch> [ "api"; $"repos/{repo}/{endpoint}" ]).enabled
+
+let private publicSecurity (repo: string) =
+    let security = Gh.decode<Wire.Security> [ "api"; $"repos/{repo}"; "--jq"; securityFilter ]
+
+    { privateReporting = switchedOn repo "private-vulnerability-reporting"
+      secretScanning = security.secret_scanning = "enabled"
+      pushProtection = security.push_protection = "enabled" }
+
 let read (wire: Wire.Repo) : Repo =
-    { name = wire.nameWithOwner
+    let repo = wire.nameWithOwner
+
+    { name = repo
       deletesMergedBranches = wire.deleteBranchOnMerge
-      branch =
+      securityUpdates = switchedOn repo "automated-security-fixes"
+      visibility =
         match wire.visibility, wire.defaultBranchRef with
-        | "PUBLIC", Some { name = branch } when branch <> "" -> Public(defaultBranch wire.nameWithOwner branch)
-        | "PUBLIC", _ -> NoCommits
+        | "PUBLIC", Some { name = branch } when branch <> "" -> Public(publicSecurity repo, Some(defaultBranch repo branch))
+        | "PUBLIC", _ -> Public(publicSecurity repo, None)
         | "PRIVATE", _ -> Private
-        | other, _ -> Gh.fail $"{wire.nameWithOwner} has the visibility {other}, which the standard has no rule for" }
+        | other, _ -> Gh.fail $"{repo} has the visibility {other}, which the standard has no rule for" }

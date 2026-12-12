@@ -36,7 +36,7 @@ What holds only under a condition lives in `~/.claude/standards/`, one file per 
 - `code-style.md` — writing or reviewing any code, alongside whichever of the others applies.
 - `architecture.md` — designing, changing, or reviewing module structure, domain types, boundaries, or error handling.
 - `testing.md` — writing, placing, or reviewing tests, or verifying by hand that a change works.
-- `repo-setup.md` — creating a repository or changing its tooling: task runner, hooks, CI, devcontainer, dependency updates, releases, branch protection.
+- `repo-setup.md` — creating a repository or changing its tooling: task runner, hooks, CI, devcontainer, dependency updates, releases, branch protection, security settings.
 - `library.md` — publishing a package others depend on: upgrading its toolchain, changing its target platforms or dependency versions, or cutting a release.
 - `server-backend.md` — designing, changing, or reviewing a server backend: its contexts, use cases, API contract, database schema, or migrations.
 - `github.md` — filing, refining, labelling, or closing an issue, grooming a backlog, or scoping a milestone.

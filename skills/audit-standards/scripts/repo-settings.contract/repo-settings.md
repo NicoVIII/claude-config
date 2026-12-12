@@ -13,16 +13,23 @@ $ mkdir stub state && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && ex
 
 Pull requests and an up-to-date check are asked for only after a stable 1.0
 tag: `monorepo` has a pre-release, a moving tag and a per-package tag. A private
-repository and one without commits are judged on branch deletion alone.
+repository is judged on branch deletion and security updates alone, one
+without commits on everything but its rulesets. A private repository's
+`security_and_analysis` lacks the features it is not offered.
 
 ```scrut
 $ CLI_STUB="$TESTDIR/all" "$TESTDIR/../repo-settings.sh" --all
 me/bare
   gap (--fix): merged branches are not deleted automatically
+  gap (--fix): Dependabot security updates are off
+  gap (--fix): private vulnerability reporting is off
+  gap (--fix): secret scanning is off
+  gap (--fix): push protection is off
   gap (--fix): default branch allows force pushes and deletion
 me/empty: ok (no commits: rulesets not checked)
-me/hidden (private: rulesets not checked)
+me/hidden (private: rulesets, private reporting and secret scanning not checked)
   gap (--fix): merged branches are not deleted automatically
+  gap (--fix): Dependabot security updates are off
 me/monorepo: ok
 me/outdated
   gap (by hand): required checks do not need an up-to-date branch
@@ -44,6 +51,10 @@ already has a ruleset is left alone.
 ```scrut
 $ CLI_STUB="$TESTDIR/fix" "$TESTDIR/../repo-settings.sh" --all --fix
 fixed: me/bare: merged branches are now deleted automatically
+fixed: me/bare: Dependabot alerts and security updates are now on
+fixed: me/bare: private vulnerability reporting is now on
+fixed: me/bare: secret scanning is now on
+fixed: me/bare: push protection is now on
 fixed: me/bare: added a ruleset against force pushes and deletion
 
 me/bare: ok

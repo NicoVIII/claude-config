@@ -16,16 +16,25 @@ type DefaultBranch =
       bypassable: string list
       tags: string list }
 
-type Branch =
+/// The settings GitHub offers only on a public repository, or on a paid plan.
+type PublicSecurity =
+    { privateReporting: bool
+      secretScanning: bool
+      pushProtection: bool }
+
+type Visibility =
     /// GitHub offers rulesets on a private repository only on a paid plan.
     | Private
-    | NoCommits
-    | Public of DefaultBranch
+    /// `None` in a repository without commits.
+    | Public of PublicSecurity * DefaultBranch option
 
 type Repo =
     { name: string
       deletesMergedBranches: bool
-      branch: Branch }
+      /// GitHub turns security updates off with the alerts they need, so this
+      /// being on means both are.
+      securityUpdates: bool
+      visibility: Visibility }
 
 type Gap =
     | KeepsMergedBranches
@@ -37,10 +46,20 @@ type Gap =
     | NoCheckRequired
     | ChecksMayBeOutdated
     | VersionInCheckName of check: string
+    | NoSecurityUpdates
+    | NoPrivateReporting
+    | NoSecretScanning
+    | NoPushProtection
 
+/// Push protection needs secret scanning, so EnableSecretScanning is applied
+/// first: fixes run in the order Judge lists the gaps.
 type Fix =
     | DeleteMergedBranches
     | AddRuleset
+    | EnableSecurityUpdates
+    | EnablePrivateReporting
+    | EnableSecretScanning
+    | EnablePushProtection
 
 /// Only what has one right answer in every repository. A required check needs
 /// the name of that repository's job, and a wrong one blocks every merge; an
@@ -49,6 +68,10 @@ let fixFor gap =
     match gap with
     | KeepsMergedBranches -> Some DeleteMergedBranches
     | Unprotected -> Some AddRuleset
+    | NoSecurityUpdates -> Some EnableSecurityUpdates
+    | NoPrivateReporting -> Some EnablePrivateReporting
+    | NoSecretScanning -> Some EnableSecretScanning
+    | NoPushProtection -> Some EnablePushProtection
     | PartlyProtected _
     | Bypassable _
     | NoPullRequestRequired

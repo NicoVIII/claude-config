@@ -44,10 +44,21 @@ let private branchGaps branch =
       yield! stableVersionGaps branch
       yield! checkNames branch |> List.filter version.IsMatch |> List.map VersionInCheckName ]
 
+let private publicSecurityGaps security =
+    [ if not security.privateReporting then
+          NoPrivateReporting
+      if not security.secretScanning then
+          NoSecretScanning
+      if not security.pushProtection then
+          NoPushProtection ]
+
 let gaps (repo: Repo) =
     [ if not repo.deletesMergedBranches then
           KeepsMergedBranches
-      match repo.branch with
-      | Public branch -> yield! branchGaps branch
-      | Private
-      | NoCommits -> () ]
+      if not repo.securityUpdates then
+          NoSecurityUpdates
+      match repo.visibility with
+      | Public(security, branch) ->
+          yield! publicSecurityGaps security
+          yield! branch |> Option.map branchGaps |> Option.defaultValue []
+      | Private -> () ]

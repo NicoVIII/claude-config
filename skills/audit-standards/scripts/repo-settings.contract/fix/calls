@@ -12,3 +12,17 @@ gh api --paginate repos/me/partial/tags?per_page=100	none.json
 gh api repos/me/partial/rulesets/1	ruleset.json
 gh api -X PATCH repos/me/bare -F delete_branch_on_merge=true	changed.json
 gh api -X POST repos/me/bare/rulesets -f name=Default -f target=branch -f enforcement=active -f conditions[ref_name][include][]=~DEFAULT_BRANCH -F conditions[ref_name][exclude][] -f rules[][type]=deletion -f rules[][type]=non_fast_forward	changed.json
+gh api repos/me/bare --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	insecure.json
+gh api repos/me/bare/automated-security-fixes	off.json
+gh api repos/me/bare/private-vulnerability-reporting	off.json
+gh api repos/me/bare --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/bare/automated-security-fixes	on.json
+gh api repos/me/bare/private-vulnerability-reporting	on.json
+gh api repos/me/partial --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/partial/automated-security-fixes	on.json
+gh api repos/me/partial/private-vulnerability-reporting	on.json
+gh api -X PUT repos/me/bare/vulnerability-alerts	no-content
+gh api -X PUT repos/me/bare/automated-security-fixes	no-content
+gh api -X PUT repos/me/bare/private-vulnerability-reporting	no-content
+gh api -X PATCH repos/me/bare -f security_and_analysis[secret_scanning][status]=enabled	changed.json
+gh api -X PATCH repos/me/bare -f security_and_analysis[secret_scanning_push_protection][status]=enabled	changed.json

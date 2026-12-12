@@ -4,3 +4,6 @@ gh api repos/me/bare/rulesets?per_page=100	none.json
 gh api --paginate repos/me/bare/tags?per_page=100	none.json
 gh api -X PATCH repos/me/bare -F delete_branch_on_merge=true	changed.json
 gh api -X POST repos/me/bare/rulesets -f name=Default -f target=branch -f enforcement=active -f conditions[ref_name][include][]=~DEFAULT_BRANCH -F conditions[ref_name][exclude][] -f rules[][type]=deletion -f rules[][type]=non_fast_forward	denied.exit1
+gh api repos/me/bare --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/bare/automated-security-fixes	on.json
+gh api repos/me/bare/private-vulnerability-reporting	on.json

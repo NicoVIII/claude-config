@@ -31,3 +31,11 @@ type Ruleset =
       bypass_actors: JsonElement list }
 
 type Tag = { name: string }
+
+/// `security_and_analysis` as Facts' `--jq` flattens it, one status per key.
+type Security =
+    { secret_scanning: string
+      push_protection: string }
+
+/// The answer of the endpoints that switch one feature on or off.
+type Switch = { enabled: bool }

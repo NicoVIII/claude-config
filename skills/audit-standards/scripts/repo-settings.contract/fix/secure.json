@@ -1,0 +1,4 @@
+{
+  "secret_scanning": "enabled",
+  "push_protection": "enabled"
+}

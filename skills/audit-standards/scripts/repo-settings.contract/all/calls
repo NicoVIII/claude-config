@@ -22,3 +22,25 @@ gh api repos/me/monorepo/rules/branches/main?per_page=100 --jq [.[]|{type,rulese
 gh api repos/me/monorepo/rulesets?per_page=100	one.json
 gh api --paginate repos/me/monorepo/tags?per_page=100	unreleased.json
 gh api repos/me/monorepo/rulesets/1	ruleset.json
+gh api repos/me/stable --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/stable/automated-security-fixes	on.json
+gh api repos/me/stable/private-vulnerability-reporting	on.json
+gh api repos/me/partial --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/partial/automated-security-fixes	on.json
+gh api repos/me/partial/private-vulnerability-reporting	on.json
+gh api repos/me/unguarded --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/unguarded/automated-security-fixes	on.json
+gh api repos/me/unguarded/private-vulnerability-reporting	on.json
+gh api repos/me/outdated --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/outdated/automated-security-fixes	on.json
+gh api repos/me/outdated/private-vulnerability-reporting	on.json
+gh api repos/me/monorepo --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/monorepo/automated-security-fixes	on.json
+gh api repos/me/monorepo/private-vulnerability-reporting	on.json
+gh api repos/me/empty --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/empty/automated-security-fixes	on.json
+gh api repos/me/empty/private-vulnerability-reporting	on.json
+gh api repos/me/bare --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	insecure.json
+gh api repos/me/bare/automated-security-fixes	off.json
+gh api repos/me/bare/private-vulnerability-reporting	off.json
+gh api repos/me/hidden/automated-security-fixes	off.json

@@ -3,3 +3,6 @@ gh api repos/me/bare/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id
 gh api repos/me/bare/rulesets?per_page=100	one.json
 gh api --paginate repos/me/bare/tags?per_page=100	none.json
 gh api repos/me/bare/rulesets/1	ruleset.json
+gh api repos/me/bare --jq (.security_and_analysis // error("security_and_analysis is hidden: admin access is needed"))|{secret_scanning:.secret_scanning.status,push_protection:.secret_scanning_push_protection.status}	secure.json
+gh api repos/me/bare/automated-security-fixes	on.json
+gh api repos/me/bare/private-vulnerability-reporting	on.json

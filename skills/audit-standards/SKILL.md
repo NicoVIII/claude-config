@@ -37,12 +37,12 @@ Collect before judging. Each verdict cites one of these, or a path:
 ```sh
 gh repo view --json visibility,defaultBranchRef,latestRelease
 git tag --sort=-v:refname | head -3
-~/.claude/skills/audit-standards/scripts/repo-settings.sh     # default branch protection, deletion of merged branches
+~/.claude/skills/audit-standards/scripts/repo-settings.sh     # default branch protection, deletion of merged branches, security settings
 gh label list --json name -q '.[].name'
 ls -a; ls .github/workflows .devcontainer docs docs/decisions 2>/dev/null
 ```
 
-`repo-settings.sh` judges the *Default branch* rules itself, so take its gaps over. Left to you: declared deviations, whether the required check is the job that runs `just check`, and required approvals (`required_approving_review_count` in `gh api repos/{owner}/{repo}/rules/branches/<default>`). It reads "1.0" from tags like `v1.2.0`, not from per-package tags.
+`repo-settings.sh` judges the *Default branch* and *Security* settings and Dependabot security updates itself, so take its gaps over. The `SECURITY.md` rule it leaves to you: a repository without one gets the shared policy. Left to you: declared deviations, whether the required check is the job that runs `just check`, and required approvals (`required_approving_review_count` in `gh api repos/{owner}/{repo}/rules/branches/<default>`). It reads "1.0" from tags like `v1.2.0`, not from per-package tags.
 
 ## 4. Judge
 

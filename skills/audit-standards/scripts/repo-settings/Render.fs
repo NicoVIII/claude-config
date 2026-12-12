@@ -23,20 +23,28 @@ let private gapText =
     | NoCheckRequired -> "released 1.0 or later, but no status check is required"
     | ChecksMayBeOutdated -> "required checks do not need an up-to-date branch"
     | VersionInCheckName check -> $"required check \"{check}\" seems to carry a tool version in its name"
+    | NoSecurityUpdates -> "Dependabot security updates are off"
+    | NoPrivateReporting -> "private vulnerability reporting is off"
+    | NoSecretScanning -> "secret scanning is off"
+    | NoPushProtection -> "push protection is off"
 
 let private fixText =
     function
     | DeleteMergedBranches -> "merged branches are now deleted automatically"
     | AddRuleset -> "added a ruleset against force pushes and deletion"
+    | EnableSecurityUpdates -> "Dependabot alerts and security updates are now on"
+    | EnablePrivateReporting -> "private vulnerability reporting is now on"
+    | EnableSecretScanning -> "secret scanning is now on"
+    | EnablePushProtection -> "push protection is now on"
 
 let fixApplied (repo: Repo) fix =
     printfn "fixed: %s: %s" repo.name (fixText fix)
 
 let private coverage repo =
-    match repo.branch with
-    | Public _ -> ""
-    | Private -> " (private: rulesets not checked)"
-    | NoCommits -> " (no commits: rulesets not checked)"
+    match repo.visibility with
+    | Public(_, Some _) -> ""
+    | Public(_, None) -> " (no commits: rulesets not checked)"
+    | Private -> " (private: rulesets, private reporting and secret scanning not checked)"
 
 let private gapLine gap =
     match fixFor gap with
