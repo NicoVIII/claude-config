@@ -19,3 +19,4 @@
 2026-12-12 · devcontainer-features · 1421 words · retro minor: trim note confirmed on #40 (refine kept scope); #16 misfiled as trim despite no done criterion. Deferred first sighting: trim chosen over body fix for a body with no done criterion
 2026-12-12 · devcontainer-features · 1397 words · fix small: trim Untested note dropped: refine trimmed a startable issue without reopening scope
 2026-12-12 · devcontainer-features · 1413 words · fix big: scope label of a foundation issue checked beside the type label, and created when the repo lacks it (standards#15)
+2026-12-12 · devcontainer-features · 1283 words · compacted: cut justifying clauses (ranking, cap, comment-under-body, trim origin, 1 KB history), the prioritize description, the age example and dependency test restated from github.md, and the bare not-yet-exercised list
