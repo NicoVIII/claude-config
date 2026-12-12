@@ -81,7 +81,7 @@ A feature install can fail on a network timeout without the feature being broken
 
 No workflow states a tool version of its own: CI reads them from `devcontainer.json`, in one of two shapes. Tools pinned through a package manager need nothing here, because the repo's own restore or install step brings them. Say which you chose and why.
 
-**Native jobs plus a container job — the default.** *(Untested — no repo runs this shape yet. The first run is its test: report what it took.)* Each job installs its tools with setup actions and passes them the versions read from `devcontainer.json`. One further job runs the check suite inside the container, triggered by changes under `.devcontainer/` and by a weekly schedule. It is what verifies a devcontainer update, and what notices an unpinned part breaking without a commit:
+**Native jobs plus a container job — the default.** Proven in [SimpleOptics](https://github.com/NicoVIII/SimpleOptics/tree/main/.github). Each job installs its tools with setup actions and passes them the versions read from `devcontainer.json`. One further job runs the check suite inside the container, triggered by changes under `.devcontainer/` and by a weekly schedule. It is what verifies a devcontainer update, and what notices an unpinned part breaking without a commit:
 
 ```yaml
 - uses: actions/checkout@v7
@@ -90,7 +90,22 @@ No workflow states a tool version of its own: CI reads them from `devcontainer.j
     runCmd: <the repo check command>
 ```
 
-Reading the versions is the unsolved part. The file is JSONC, and `jq` fails on the comments this skill has you write (`parse error: Invalid numeric literal`). `devcontainer read-configuration --workspace-folder .` prints the parsed configuration as plain JSON and is the candidate; it has not been run for this. Don't strip the comments with a pattern.
+Read the versions with a small script, `.github/scripts/feature-version.sh <feature> [<option>]`, where the option defaults to `version`. The file is JSONC and `jq` fails on comments, so the script drops whole-line comments first:
+
+```sh
+#!/bin/sh
+set -eu
+name="$1"
+option="${2:-version}"
+version=$(sed -E '/^[[:space:]]*\/\//d' .devcontainer/devcontainer.json |
+    jq -er --arg name "$name" --arg option "$option" \
+        '.features | to_entries[] | select(.key | test("/" + $name + "(:[^/]*)?$")) | .value[$option]')
+echo "$version"
+```
+
+Strip nothing but whole lines: a pattern that also cuts trailing comments cuts the `//` in URLs. So write every comment in `devcontainer.json` on a line of its own, and no trailing commas. Anything else fails the job visibly.
+
+Call the script from one composite action, `.github/actions/setup-toolchain/action.yml`, that every native job uses after its checkout. Its first step writes the versions to `$GITHUB_OUTPUT`, and the setup actions take them from there. Assign each version to a variable before echoing it, because a lookup that fails inside `echo "x=$(…)"` does not fail the step.
 
 **Everything inside the container.** Take this shape when a native install would be hand-rolled, which means a tool with no setup action that accepts a version (`shfmt`, `scrut`): downloading tools by hand in a workflow is the second install path this skill removes. The check job is then only the container step above, on every push and pull request. This shape is proven in two repos.
 
