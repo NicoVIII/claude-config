@@ -16,3 +16,4 @@
 2026-11-15 · claude-config · 830 words · fix small: Find candidates reads the growth trace ratio printed in place of HISTORY.md, which holds the same entries
 2026-11-22 · claude-config · 861 words · fix small: commit step: the hook, not just check, is what a ~/.claude commit owes
 2026-11-28 · Administration · 861 words · run
+2026-12-12 · devcontainer-features · 861 words · run
