@@ -37,12 +37,12 @@ Collect before judging. Each verdict cites one of these, or a path:
 ```sh
 gh repo view --json visibility,defaultBranchRef,latestRelease
 git tag --sort=-v:refname | head -3
-~/.claude/skills/audit-standards/scripts/repo-settings.sh     # default branch protection, deletion of merged branches, security settings
+~/.claude/skills/audit-standards/scripts/repo-settings.sh     # default branch protection, deletion of merged branches, description, security settings
 gh issue list --limit 200 --json number,title,labels -q '.[] | "#\(.number) \(.title) [\([.labels[].name] | join(","))]"'
 ls -a; ls .github/workflows .devcontainer docs docs/decisions 2>/dev/null
 ```
 
-`repo-settings.sh` judges the *Default branch* and *Security* settings and Dependabot security updates itself, so take its gaps over. The `SECURITY.md` rule it leaves to you: a repository without one gets the shared policy. Left to you: declared deviations, and whether the required check is the job that runs `just check`. It reads "1.0" from tags like `v1.2.0`, not from per-package tags.
+`repo-settings.sh` judges the *Default branch* and *Security* settings, Dependabot security updates, and whether a *Description* exists and avoids the filler openers, so take its gaps over. The `SECURITY.md` rule it leaves to you: a repository without one gets the shared policy. It also leaves to you whether the description matches the README's opening sentence and whether the website field is set where there is a site: `gh repo view --json description,homepageUrl`. Left to you: declared deviations, and whether the required check is the job that runs `just check`. It reads "1.0" from tags like `v1.2.0`, not from per-package tags.
 
 ## 4. Judge
 

@@ -4,7 +4,7 @@ module Facts
 open Domain
 
 let private repoFields =
-    "nameWithOwner,visibility,isFork,isArchived,defaultBranchRef,deleteBranchOnMerge"
+    "nameWithOwner,visibility,isFork,isArchived,description,defaultBranchRef,deleteBranchOnMerge"
 
 let currentRepo () =
     Gh.decode<Wire.Repo> [ "repo"; "view"; "--json"; repoFields ]
@@ -66,6 +66,7 @@ let read (wire: Wire.Repo) : Repo =
     let repo = wire.nameWithOwner
 
     { name = repo
+      description = wire.description
       deletesMergedBranches = wire.deleteBranchOnMerge
       securityUpdates = switchedOn repo "automated-security-fixes"
       visibility =

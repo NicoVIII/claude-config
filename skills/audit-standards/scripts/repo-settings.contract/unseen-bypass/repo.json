@@ -1,5 +1,6 @@
 {
   "nameWithOwner": "me/bare",
+  "description": "Shows what a repository looks like to the audit.",
   "visibility": "PUBLIC",
   "isFork": false,
   "isArchived": false,

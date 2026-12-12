@@ -11,6 +11,18 @@ let private stableTag = Regex @"^v?[1-9]\d*\.\d+(\.\d+)?$"
 /// `build (ubuntu-latest, 10.0.201)`: renamed by the next toolchain bump.
 let private version = Regex @"\d+\.\d+"
 
+let private fillers = [ "This project"; "This repository" ]
+
+let private descriptionGaps (description: string) =
+    let description = description.Trim()
+
+    if description = "" then
+        [ NoDescription ]
+    else
+        fillers
+        |> List.filter (fun filler -> description.StartsWith(filler, System.StringComparison.OrdinalIgnoreCase))
+        |> List.map FillerDescription
+
 let private protectionGaps branch =
     match [ BlocksForcePush; BlocksDeletion ] |> List.except branch.rules with
     | [] -> []
@@ -74,6 +86,7 @@ let private publicSecurityGaps security =
 let gaps (repo: Repo) =
     [ if not repo.deletesMergedBranches then
           KeepsMergedBranches
+      yield! descriptionGaps repo.description
       if not repo.securityUpdates then
           NoSecurityUpdates
       match repo.visibility with

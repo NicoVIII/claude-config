@@ -1,4 +1,4 @@
-gh repo list --source --no-archived --limit 200 --json nameWithOwner,visibility,isFork,isArchived,defaultBranchRef,deleteBranchOnMerge	repos.json
+gh repo list --source --no-archived --limit 200 --json nameWithOwner,visibility,isFork,isArchived,description,defaultBranchRef,deleteBranchOnMerge	repos.json
 gh api repos/me/stable/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	full.json
 gh api repos/me/stable/rulesets?per_page=100	one.json
 gh api --paginate repos/me/stable/tags?per_page=100	released.json

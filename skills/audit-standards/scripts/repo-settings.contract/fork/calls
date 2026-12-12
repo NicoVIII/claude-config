@@ -1,1 +1,1 @@
-gh repo view --json nameWithOwner,visibility,isFork,isArchived,defaultBranchRef,deleteBranchOnMerge	repo.json
+gh repo view --json nameWithOwner,visibility,isFork,isArchived,description,defaultBranchRef,deleteBranchOnMerge	repo.json

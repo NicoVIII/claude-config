@@ -1,5 +1,6 @@
 {
   "nameWithOwner": "me/theirs",
+  "description": "Shows what a repository looks like to the audit.",
   "visibility": "PUBLIC",
   "isFork": true,
   "isArchived": false,

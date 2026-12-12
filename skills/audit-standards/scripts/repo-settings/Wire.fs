@@ -11,6 +11,8 @@ type Repo =
       visibility: string
       isFork: bool
       isArchived: bool
+      /// Empty where the repository has none.
+      description: string
       defaultBranchRef: BranchRef option
       deleteBranchOnMerge: bool }
 

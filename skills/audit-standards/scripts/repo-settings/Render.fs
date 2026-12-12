@@ -14,6 +14,8 @@ let private ruleText =
 let private gapText =
     function
     | KeepsMergedBranches -> "merged branches are not deleted automatically"
+    | NoDescription -> "no description"
+    | FillerDescription opener -> $"description opens with \"{opener}\" instead of saying what the repository is"
     | Unprotected -> "default branch allows force pushes and deletion"
     | PartlyProtected missing ->
         let allowed = missing |> List.map ruleText |> String.concat " and "

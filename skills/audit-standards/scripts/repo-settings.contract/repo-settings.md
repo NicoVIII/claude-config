@@ -13,14 +13,15 @@ $ mkdir stub state && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && ex
 
 Pull requests and an up-to-date check are asked for only after a stable 1.0
 tag: `monorepo` has a pre-release, a moving tag and a per-package tag. A private
-repository is judged on branch deletion and security updates alone, one
-without commits on everything but its rulesets. A private repository's
+repository is judged on branch deletion, its description and security updates
+alone, one without commits on everything but its rulesets. A private repository's
 `security_and_analysis` lacks the features it is not offered.
 
 ```scrut
 $ CLI_STUB="$TESTDIR/all" "$TESTDIR/../repo-settings.sh" --all
 me/bare
   gap (--fix): merged branches are not deleted automatically
+  gap (by hand): no description
   gap (--fix): Dependabot security updates are off
   gap (--fix): private vulnerability reporting is off
   gap (--fix): secret scanning is off
@@ -29,6 +30,7 @@ me/bare
 me/empty: ok (no commits: rulesets not checked)
 me/hidden (private: rulesets, private reporting and secret scanning not checked)
   gap (--fix): merged branches are not deleted automatically
+  gap (by hand): description opens with "This project" instead of saying what the repository is
   gap (--fix): Dependabot security updates are off
 me/monorepo: ok
 me/outdated

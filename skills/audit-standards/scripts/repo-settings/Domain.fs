@@ -30,6 +30,8 @@ type Visibility =
 
 type Repo =
     { name: string
+      /// Empty where the repository has none.
+      description: string
       deletesMergedBranches: bool
       /// GitHub turns security updates off with the alerts they need, so this
       /// being on means both are.
@@ -38,6 +40,10 @@ type Repo =
 
 type Gap =
     | KeepsMergedBranches
+    | NoDescription
+    /// The description opens with this filler instead of saying what the
+    /// repository is.
+    | FillerDescription of opener: string
     | Unprotected
     /// Rulesets exist but leave these unblocked.
     | PartlyProtected of missing: Rule list
@@ -64,7 +70,8 @@ type Fix =
 
 /// Only what has one right answer in every repository. A required check needs
 /// the name of that repository's job, and a wrong one blocks every merge; an
-/// existing ruleset may be the way it is on purpose.
+/// existing ruleset may be the way it is on purpose; a description has to be
+/// written.
 let fixFor gap =
     match gap with
     | KeepsMergedBranches -> Some DeleteMergedBranches
@@ -73,6 +80,8 @@ let fixFor gap =
     | NoPrivateReporting -> Some EnablePrivateReporting
     | NoSecretScanning -> Some EnableSecretScanning
     | NoPushProtection -> Some EnablePushProtection
+    | NoDescription
+    | FillerDescription _
     | PartlyProtected _
     | Bypassable _
     | ApprovalsRequired _
