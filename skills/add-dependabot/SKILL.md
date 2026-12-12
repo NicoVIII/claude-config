@@ -30,23 +30,20 @@ One `directory: /` when the manifests sit at the root. Otherwise use `directorie
 
 **Only `*` is documented; `**` is not.** Do not use `**` — if it fails to expand, that ecosystem is watched not at all, with no error anywhere. Prefer several explicit single-star globs over one clever pattern, and tell the user that a project added at a deeper level later needs its level added here.
 
-## Group by update level, not by ecosystem
+## Group minor and patch updates, leave majors alone
 
-Give every ecosystem **two** groups — minor/patch, then major — with `patterns: ["*"]` in both:
+Give every ecosystem **one** group for its routine updates, except `gitsubmodule`, whose bumps are commits without an update level:
 
 ```yaml
 groups:
-  nuget:
+  minor-and-patch:
     patterns: ["*"]
     update-types: [minor, patch]
-  nuget-major:
-    patterns: ["*"]
-    update-types: [major]
 ```
 
-Dependabot puts an update in the first group whose patterns *and* `update-types` both match, so identical patterns are disambiguated purely by level.
+Majors match no group, so Dependabot opens one PR for each. Add no group for them: each needs its own verification, and in a shared PR one bad major holds back the rest. Never drop `update-types` from the `"*"` group either: `merge-dependabot` classifies a grouped PR at its **worst** member, so one major would strand every safe minor beside it.
 
-Not one catch-all group per ecosystem, the standard advice: `merge-dependabot` classifies a grouped PR at its **worst** member, so one major would strand every safe minor behind it. Ungrouped (one PR per dependency) is never the answer when the user has asked for fewer PRs.
+The exception is packages that break unless they move together, such as `vite`, `vitest` and a vite plugin sharing one resolved vite. Give such a set a named group without `update-types`, so its majors land together too. List exact package names, and put it **above** `minor-and-patch`: Dependabot puts an update in the first group that matches. Add one only for a coupling the repo demonstrates or the user states. *(Untested: the set exists in one repo, but not yet beside a `minor-and-patch` group. Check that its PR holds the whole set.)*
 
 Default the schedule to `weekly` unless the user says otherwise.
 
@@ -72,7 +69,7 @@ Comment the file: which decisions were deliberate, and what is *not* covered. Co
 - A `dependabot.yml` already exists → treat this as an edit; change only what is missing or wrong, and never silently drop an existing `ignore` rule (it encodes a constraint you cannot see).
 - The user wants security updates, auto-merge automation, or a private registry → out of scope; report what they would need instead.
 
-*(Untested: the two-group split was designed from `merge-dependabot`'s classification rule, not observed across real PRs — the first repo to run this should check whether the grouped PRs actually arrive split by level.)*
+*(Untested: the split was designed from `merge-dependabot`'s classification rule, not observed across real PRs — the first repo to run this should check that minors and patches arrive as one PR and each major as its own.)*
 
 ---
 
