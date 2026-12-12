@@ -18,18 +18,18 @@ let private changeEvent (args: string list) =
     | [ "retro"; "major"; text ] -> Retro(Major(clause text))
     | "retro" :: _ ->
         usage
-            $"{binaryName} <skill> log retro <clean | minor <clause> | major <clause>>\n  e.g. {binaryName} grilling log retro minor 'footer placement guessed'"
+            $"{binaryName} <skill> log retro <clean | minor <clause> | major <clause>>\n  e.g. {binaryName} file-issue log retro minor 'footer placement guessed'"
     | [ "run" ] -> Run
     | "run" :: _ -> usage $"{binaryName} <skill> log run"
     | [ "fix"; "small"; text ] -> Fix(Small, clause text)
     | [ "fix"; "big"; text ] -> Fix(Big, clause text)
     | "fix" :: _ ->
         usage
-            $"{binaryName} <skill> log fix <small|big> <clause>\n  e.g. {binaryName} grilling log fix small 'footer placement pinned down'"
+            $"{binaryName} <skill> log fix <small|big> <clause>\n  e.g. {binaryName} file-issue log fix small 'footer placement pinned down'"
     | [ "compacted"; text ] -> Compacted(clause text)
     | "compacted" :: _ ->
         usage
-            $"{binaryName} <skill> log compacted <clause>\n  e.g. {binaryName} grilling log compacted 'merged the two retraction rules'"
+            $"{binaryName} <skill> log compacted <clause>\n  e.g. {binaryName} file-issue log compacted 'merged the two scope-check rules'"
     | _ -> usage $"{binaryName} <skill> log <creation | run | retro … | fix … | compacted <clause>>"
 
 /// A fix is the one event logged after the SKILL.md changed size, so the
@@ -68,7 +68,7 @@ let main argv =
         | _ :: command :: _ when not (List.contains command commands) ->
             fail $"unknown command '{command}' (expected log, maturity or ratio)"
         | _ ->
-            usage $"{binaryName} <skill | path/to/skill> <log|maturity|ratio> [args]\n  e.g. {binaryName} grilling maturity"
+            usage $"{binaryName} <skill | path/to/skill> <log|maturity|ratio> [args]\n  e.g. {binaryName} file-issue maturity"
 
         0
     with

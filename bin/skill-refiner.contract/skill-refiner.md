@@ -182,7 +182,7 @@ $ "$REFINER" 2>stderr
 ```scrut
 $ cat stderr
 usage: skill-refiner <skill | path/to/skill> <log|maturity|ratio> [args]
-  e.g. skill-refiner grilling maturity
+  e.g. skill-refiner file-issue maturity
 ```
 
 ```scrut
@@ -208,21 +208,21 @@ usage: skill-refiner <skill> log <creation | run | retro … | fix … | compact
 ```scrut
 $ "$REFINER" grown log retro 2>&1
 usage: skill-refiner <skill> log retro <clean | minor <clause> | major <clause>>
-  e.g. skill-refiner grilling log retro minor 'footer placement guessed'
+  e.g. skill-refiner file-issue log retro minor 'footer placement guessed'
 [1]
 ```
 
 ```scrut
 $ "$REFINER" grown log fix small 2>&1
 usage: skill-refiner <skill> log fix <small|big> <clause>
-  e.g. skill-refiner grilling log fix small 'footer placement pinned down'
+  e.g. skill-refiner file-issue log fix small 'footer placement pinned down'
 [1]
 ```
 
 ```scrut
 $ "$REFINER" grown log compacted 2>&1
 usage: skill-refiner <skill> log compacted <clause>
-  e.g. skill-refiner grilling log compacted 'merged the two retraction rules'
+  e.g. skill-refiner file-issue log compacted 'merged the two scope-check rules'
 [1]
 ```
 
