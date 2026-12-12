@@ -4,13 +4,13 @@ description: Add a devcontainer to a repository so its toolchain is pinned in ex
 disable-model-invocation: true
 ---
 
-Give a repo a devcontainer that *is* its toolchain definition: every version pinned in `devcontainer.json`, and CI taking its versions from that file, so no second statement of a version exists to drift from it.
+Give a repo a devcontainer that *is* its toolchain definition: every tool version stated in exactly one place, and CI taking its versions from there, so no second statement of a version exists to drift from it. That place is `devcontainer.json`, except for a tool that one of the repo's package managers installs: it is pinned through that manager.
 
 Scope: one repository. This skill sets up the container and points CI at it. It does not wire up Dependabot (`add-dependabot` does, and is worth running after this one), publish prebuilt images to a registry, or tune CI caching — stop and report if the user wants those.
 
 ## Pin to what the machine already runs
 
-Read what the repo asks for before choosing anything: its README setup section, its CI workflow, and any `AGENTS.md`. That list plus the repo's build tooling is the tool inventory.
+Read what the repo asks for before choosing anything: its README setup section, its CI workflow, and any `AGENTS.md`. That list plus the repo's build tooling is the tool inventory. Strike the tools a package manager of the repo already installs (`.config/dotnet-tools.json`, `package.json`): they stay pinned there and get no feature. The package manager itself stays on the list.
 
 Get the pin baseline by running each tool's `--version` locally rather than taking upstream "latest": the point is a container that matches what already works.
 
@@ -34,7 +34,7 @@ When a needed tool can only be pinned by dropping to a lower-priority source, su
 
 ## Write the config
 
-`devcontainer.json` with `image` plus `features` — no Dockerfile, unless a tool reached rung 5 above; that is a design change, so confirm it first. Group the features by provenance with a comment per group, so the next reader can see the priority order was applied rather than guess. State in a comment that versions live here and nowhere else.
+`devcontainer.json` with `image` plus `features` — no Dockerfile, unless a tool reached rung 5 above; that is a design change, so confirm it first. Group the features by provenance with a comment per group, so the next reader can see the priority order was applied rather than guess. State in a comment that the versions of these tools live here and nowhere else.
 
 `postCreateCommand` needs two things:
 
@@ -79,7 +79,7 @@ A feature install can fail on a network timeout without the feature being broken
 
 ## Point CI at the pinned versions
 
-No workflow states a tool version of its own: CI reads them from `devcontainer.json`, in one of two shapes. Say which you chose and why.
+No workflow states a tool version of its own: CI reads them from `devcontainer.json`, in one of two shapes. Tools pinned through a package manager need nothing here, because the repo's own restore or install step brings them. Say which you chose and why.
 
 **Native jobs plus a container job — the default.** *(Untested — no repo runs this shape yet. The first run is its test: report what it took.)* Each job installs its tools with setup actions and passes them the versions read from `devcontainer.json`. One further job runs the check suite inside the container, triggered by changes under `.devcontainer/` and by a weekly schedule. It is what verifies a devcontainer update, and what notices an unpinned part breaking without a commit:
 
@@ -98,6 +98,6 @@ Either way, delete every setup step that states its own version and any hand-rol
 
 ## Then document it
 
-Following the target repo's own conventions, record two things: that versions are pinned in `devcontainer.json` and bumped there rather than in the workflow, and the feature priority order, for whoever adds the next tool. If the container shares host credentials or config read-write, say so wherever someone decides whether to open it — that is a convenience, not a sandbox.
+Following the target repo's own conventions, record two things: that versions are pinned in `devcontainer.json`, or through the package manager that installs the tool, and bumped there rather than in the workflow, and the feature priority order, for whoever adds the next tool. If the container shares host credentials or config read-write, say so wherever someone decides whether to open it — that is a convenience, not a sandbox.
 
 This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
