@@ -1,24 +1,24 @@
 gh repo list --source --no-archived --limit 200 --json nameWithOwner,visibility,isFork,isArchived,defaultBranchRef,deleteBranchOnMerge	repos.json
-gh api repos/me/stable/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	full.json
+gh api repos/me/stable/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	full.json
 gh api repos/me/stable/rulesets?per_page=100	one.json
 gh api --paginate repos/me/stable/tags?per_page=100	released.json
 gh api repos/me/stable/rulesets/1	ruleset.json
-gh api repos/me/bare/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	none.json
+gh api repos/me/bare/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	none.json
 gh api repos/me/bare/rulesets?per_page=100	none.json
 gh api --paginate repos/me/bare/tags?per_page=100	none.json
-gh api repos/me/partial/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	deletion.json
+gh api repos/me/partial/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	deletion.json
 gh api repos/me/partial/rulesets?per_page=100	one.json
 gh api --paginate repos/me/partial/tags?per_page=100	none.json
 gh api repos/me/partial/rulesets/1	bypassed.json
-gh api repos/me/unguarded/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	base.json
+gh api repos/me/unguarded/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	base.json
 gh api repos/me/unguarded/rulesets?per_page=100	one.json
 gh api --paginate repos/me/unguarded/tags?per_page=100	released.json
 gh api repos/me/unguarded/rulesets/1	ruleset.json
-gh api repos/me/outdated/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	outdated.json
+gh api repos/me/outdated/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	outdated.json
 gh api repos/me/outdated/rulesets?per_page=100	one.json
 gh api --paginate repos/me/outdated/tags?per_page=100	released.json
 gh api repos/me/outdated/rulesets/1	ruleset.json
-gh api repos/me/monorepo/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	base.json
+gh api repos/me/monorepo/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	base.json
 gh api repos/me/monorepo/rulesets?per_page=100	one.json
 gh api --paginate repos/me/monorepo/tags?per_page=100	unreleased.json
 gh api repos/me/monorepo/rulesets/1	ruleset.json

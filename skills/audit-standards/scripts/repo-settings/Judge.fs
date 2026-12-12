@@ -17,6 +17,18 @@ let private protectionGaps branch =
     | _ when branch.rulesetCount = 0 -> [ Unprotected ]
     | missing -> [ PartlyProtected missing ]
 
+/// Several rulesets may each ask for approvals; GitHub applies the strictest.
+let private approvalGaps branch =
+    let approvals =
+        branch.rules
+        |> List.choose (function
+            | RequiresPullRequest approvals when approvals > 0 -> Some approvals
+            | _ -> None)
+
+    match approvals with
+    | [] -> []
+    | _ -> [ ApprovalsRequired(List.max approvals) ]
+
 let private checkNames branch =
     branch.rules
     |> List.collect (function
@@ -27,13 +39,19 @@ let private stableVersionGaps branch =
     if not (branch.tags |> List.exists stableTag.IsMatch) then
         []
     else
+        let requiresPullRequest =
+            branch.rules
+            |> List.exists (function
+                | RequiresPullRequest _ -> true
+                | _ -> false)
+
         let upToDate =
             branch.rules
             |> List.exists (function
                 | RequiresChecks(upToDate, _) -> upToDate
                 | _ -> false)
 
-        [ if not (List.contains RequiresPullRequest branch.rules) then
+        [ if not requiresPullRequest then
               NoPullRequestRequired
           if List.isEmpty (checkNames branch) then NoCheckRequired
           elif not upToDate then ChecksMayBeOutdated ]
@@ -41,6 +59,7 @@ let private stableVersionGaps branch =
 let private branchGaps branch =
     [ yield! protectionGaps branch
       yield! branch.bypassable |> List.map Bypassable
+      yield! approvalGaps branch
       yield! stableVersionGaps branch
       yield! checkNames branch |> List.filter version.IsMatch |> List.map VersionInCheckName ]
 

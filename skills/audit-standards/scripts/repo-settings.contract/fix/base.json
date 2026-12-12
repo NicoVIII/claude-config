@@ -3,12 +3,14 @@
     "type": "deletion",
     "ruleset_id": 1,
     "strict": false,
+    "approvals": 0,
     "contexts": []
   },
   {
     "type": "non_fast_forward",
     "ruleset_id": 1,
     "strict": false,
+    "approvals": 0,
     "contexts": []
   }
 ]

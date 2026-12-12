@@ -1,5 +1,5 @@
 gh repo view --json nameWithOwner,visibility,isFork,isArchived,defaultBranchRef,deleteBranchOnMerge	repo.json
-gh api repos/me/bare/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]	none.json
+gh api repos/me/bare/rules/branches/main?per_page=100 --jq [.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]	none.json
 gh api repos/me/bare/rulesets?per_page=100	none.json
 gh api --paginate repos/me/bare/tags?per_page=100	none.json
 gh api -X PATCH repos/me/bare -F delete_branch_on_merge=true	changed.json

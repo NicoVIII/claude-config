@@ -3,24 +3,28 @@
     "type": "deletion",
     "ruleset_id": 1,
     "strict": false,
+    "approvals": 0,
     "contexts": []
   },
   {
     "type": "non_fast_forward",
     "ruleset_id": 1,
     "strict": false,
+    "approvals": 0,
     "contexts": []
   },
   {
     "type": "pull_request",
     "ruleset_id": 1,
     "strict": false,
+    "approvals": 0,
     "contexts": []
   },
   {
     "type": "required_status_checks",
     "ruleset_id": 1,
     "strict": true,
+    "approvals": 0,
     "contexts": [
       "check"
     ]

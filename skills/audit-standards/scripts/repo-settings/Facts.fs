@@ -16,13 +16,13 @@ let allRepos () =
     |> Gh.guardTruncation "repositories"
 
 let private rulesFilter =
-    "[.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),contexts:[.parameters.required_status_checks[]?.context]}]"
+    "[.[]|{type,ruleset_id,strict:(.parameters.strict_required_status_checks_policy // false),approvals:(.parameters.required_approving_review_count // 0),contexts:[.parameters.required_status_checks[]?.context]}]"
 
 let private rule (wire: Wire.Rule) =
     match wire.``type`` with
     | "deletion" -> BlocksDeletion
     | "non_fast_forward" -> BlocksForcePush
-    | "pull_request" -> RequiresPullRequest
+    | "pull_request" -> RequiresPullRequest wire.approvals
     | "required_status_checks" -> RequiresChecks(wire.strict, wire.contexts)
     | _ -> OtherRule
 

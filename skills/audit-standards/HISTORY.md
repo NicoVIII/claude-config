@@ -8,3 +8,4 @@
 2026-12-12 · SimpleOptics · 1277 words · fix big: trivial now covers a clear change of a few lines, sweep only what is not trivial; a missing docs/standards/ is no gap; facts list the labels on open issues
 2026-12-12 · SimpleOptics · 1277 words · retro minor: a gap an open issue already covers vanished from the report again; required approvals read by hand surfaced an unrelated flag and a wrong "can't tell"; deferred: a gap whose covering issue is blocked although the gap itself is not
 2026-12-12 · SimpleOptics · 1217 words · fix big: a gap an open issue already covers is reported as covered by that issue instead of dropped
+2026-12-12 · SimpleOptics · 1210 words · fix big: repo-settings.sh judges required approvals, which step 3 left to a hand-run gh call

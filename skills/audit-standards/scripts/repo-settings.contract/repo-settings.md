@@ -32,6 +32,7 @@ me/hidden (private: rulesets, private reporting and secret scanning not checked)
   gap (--fix): Dependabot security updates are off
 me/monorepo: ok
 me/outdated
+  gap (by hand): pull requests need 1 approval(s), which a sole maintainer cannot give
   gap (by hand): required checks do not need an up-to-date branch
   gap (by hand): required check "build (ubuntu-latest, 10.0.201)" seems to carry a tool version in its name
 me/partial

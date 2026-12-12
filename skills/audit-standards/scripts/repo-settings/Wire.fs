@@ -20,6 +20,7 @@ type Rule =
     { ``type``: string
       ruleset_id: int64
       strict: bool
+      approvals: int
       contexts: string list }
 
 type RulesetRef = { id: int64 }

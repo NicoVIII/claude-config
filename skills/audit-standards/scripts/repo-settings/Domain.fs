@@ -4,7 +4,7 @@ module Domain
 type Rule =
     | BlocksDeletion
     | BlocksForcePush
-    | RequiresPullRequest
+    | RequiresPullRequest of approvals: int
     | RequiresChecks of upToDate: bool * names: string list
     | OtherRule
 
@@ -42,6 +42,7 @@ type Gap =
     /// Rulesets exist but leave these unblocked.
     | PartlyProtected of missing: Rule list
     | Bypassable of ruleset: string
+    | ApprovalsRequired of count: int
     | NoPullRequestRequired
     | NoCheckRequired
     | ChecksMayBeOutdated
@@ -74,6 +75,7 @@ let fixFor gap =
     | NoPushProtection -> Some EnablePushProtection
     | PartlyProtected _
     | Bypassable _
+    | ApprovalsRequired _
     | NoPullRequestRequired
     | NoCheckRequired
     | ChecksMayBeOutdated

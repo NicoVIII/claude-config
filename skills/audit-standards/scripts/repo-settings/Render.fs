@@ -7,7 +7,7 @@ let private ruleText =
     function
     | BlocksForcePush -> "force pushes"
     | BlocksDeletion -> "deletion"
-    | RequiresPullRequest -> "pull requests"
+    | RequiresPullRequest _ -> "pull requests"
     | RequiresChecks _ -> "required checks"
     | OtherRule -> "another rule"
 
@@ -19,6 +19,7 @@ let private gapText =
         let allowed = missing |> List.map ruleText |> String.concat " and "
         $"default branch allows {allowed}, although the repository has rulesets"
     | Bypassable ruleset -> $"ruleset \"{ruleset}\" has bypass actors"
+    | ApprovalsRequired count -> $"pull requests need {count} approval(s), which a sole maintainer cannot give"
     | NoPullRequestRequired -> "released 1.0 or later, but pull requests are not required"
     | NoCheckRequired -> "released 1.0 or later, but no status check is required"
     | ChecksMayBeOutdated -> "required checks do not need an up-to-date branch"
