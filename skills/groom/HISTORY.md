@@ -16,3 +16,5 @@
 2026-11-22 · claude-config · 1368 words · fix big: body fix points at the standard's What an issue says / Relations as the test, its triggers demoted to examples; new trim verdict for true-but-overlong bodies, outside the cap, applied by handing each to /file-issue refine (untested)
 2026-11-22 · Administration · 1368 words · retro minor: missed the standard's lean-body rules, fixed in 1c3afbb; partial overlap between non-duplicates (#81 vs #99/#103) had no verdict, second sighting of the whole-issue-only duplicate mechanism; stale Untested note
 2026-11-22 · Administration · 1421 words · fix big: partial overlap between two non-duplicate issues: slice kept in one, cut from the other as a body fix, survivor proposed in that line; stale Untested note trimmed
+2026-12-12 · devcontainer-features · 1421 words · retro minor: trim note confirmed on #40 (refine kept scope); #16 misfiled as trim despite no done criterion. Deferred first sighting: trim chosen over body fix for a body with no done criterion
+2026-12-12 · devcontainer-features · 1397 words · fix small: trim Untested note dropped: refine trimmed a startable issue without reopening scope
