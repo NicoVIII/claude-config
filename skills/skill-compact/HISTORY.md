@@ -17,3 +17,4 @@
 2026-11-22 · claude-config · 861 words · fix small: commit step: the hook, not just check, is what a ~/.claude commit owes
 2026-11-28 · Administration · 861 words · run
 2026-12-12 · devcontainer-features · 861 words · run
+2026-12-13 · scripts · 856 words · fix small: a project's maturity table is in .claude/skills/README.md, not .claude/README.md
