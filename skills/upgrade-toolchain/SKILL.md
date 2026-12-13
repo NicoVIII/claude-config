@@ -51,7 +51,19 @@ Stop if a breaking change requires editing project code — report and let me de
 
 ## Rebuild, don't sideload
 
-A rebuild can end this session. First commit the edited pins on the branch as a `WIP:` handoff whose message lists the versions, what is already checked, and the Verify and Commit steps left. Then ask me to rebuild the devcontainer, and wait. Never download a tarball or unpack a binary to verify faster.
+Never download a tarball or unpack a binary to verify faster.
+
+If the target needs a newer version of the devcontainer feature itself, run `devcontainer upgrade --workspace-folder .`. It moves every feature in `devcontainer-lock.json`: restore the other features' entries from `HEAD`.
+
+Then rebuild, depending on where this session runs (`/.dockerenv` exists inside a container):
+
+- **On the host:** build it yourself, under a label of its own so my container stays untouched. Run the Verify steps through `devcontainer exec` repeating both `--workspace-folder` and `--id-label`, then `docker rm -f` the container ID that `up` printed.
+
+  ```sh
+  devcontainer up --workspace-folder . --id-label upgrade-toolchain=1 --frozen-lockfile
+  ```
+
+- **Inside the devcontainer:** a rebuild ends this session. First commit the edited pins on the branch as a `WIP:` handoff whose message lists the versions, what is already checked, and the Verify and Commit steps left. Then ask me to rebuild, and wait. Do the same on a host without the `devcontainer` CLI.
 
 Confirm it took: `<tool> --version`.
 
@@ -64,7 +76,7 @@ Confirm it took: `<tool> --version`.
 
 ## Commit
 
-One commit: every pin site plus formatter churn. Replace the WIP handoff commit with it. Its message names each breaking change the target version's changelog lists and why it does or doesn't affect this repo, or says the changelog lists none. Write that from the changelog you read in Check the changelog, never from the green suite. If a missed pin surfaces after the commit was pushed, follow-up commit, not amend.
+One commit: every pin site plus formatter churn. Replace the WIP handoff commit, if there is one, with it. Its message names each breaking change the target version's changelog lists and why it does or doesn't affect this repo, or says the changelog lists none. Write that from the changelog you read in Check the changelog, never from the green suite. If a missed pin surfaces after the commit was pushed, follow-up commit, not amend.
 
 Don't propose consolidating pin sites away — a repo shipping an image needs at least two by design.
 
