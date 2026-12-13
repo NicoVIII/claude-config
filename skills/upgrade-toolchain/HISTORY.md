@@ -7,3 +7,4 @@
 2026-11-29 · scripts · 709 words · fix big: library bumps the toolchain forces now in scope; WIP handoff commit before the rebuild; commit message must state the changelog breaking changes
 2026-12-11 · claude-config · 781 words · fix small: supported range sorted apart from toolchain pins, read from library.md
 2026-12-13 · scripts · 888 words · fix big: on the host the run rebuilds the devcontainer itself instead of handing it to the user (2nd sighting); lockfile refresh restores unrelated features
+2026-12-13 · scripts · 810 words · compacted: dropped the rule against consolidating pins, which contradicted repo-setup.md; left the supported-range definition to library.md; merged the one-commit and check-suite statements; cut sentences that only explain
