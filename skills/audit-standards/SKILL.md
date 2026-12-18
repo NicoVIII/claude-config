@@ -7,7 +7,7 @@ Audit one repository, the one you are in, against the structural standards, and 
 
 ## Scope
 
-- **Audited:** `repo-setup.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only. These are what a look at the repo can settle.
+- **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only. These are what a look at the repo can settle.
 - **Not audited:** `code-style.md`, `architecture.md`, `testing.md`, `server-backend.md`, the remaining sections of `documentation.md` and `github.md`. They judge code or prose, and that belongs in reviews. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line. Looking at the repo can't settle those.
 - **A rule under an *experiment* heading is audited like any other.** Applying it is how the experiment gets its evidence. The issue for its gap says the rule is on trial and links the issue named in the heading.
@@ -44,6 +44,8 @@ git tag --sort=-v:refname | head -3
 gh issue list --limit 200 --json number,title,labels -q '.[] | "#\(.number) \(.title) [\([.labels[].name] | join(","))]"'
 ls -a; ls .github/workflows .devcontainer docs docs/decisions 2>/dev/null
 ```
+
+For `language-choice.md`, also list the scripts and tools beside the project's main code, the language of each, and the toolchains where each runs: the devcontainer's features, or what CI installs on the runner. The main language itself is never a finding.
 
 `repo-settings.sh` judges the *Default branch* and *Security* settings, Dependabot security updates, and whether a *Description* exists and avoids the filler openers, so take its gaps over. The `SECURITY.md` rule it leaves to you: a repository without one gets the shared policy. It also leaves to you whether the description matches the README's opening sentence and whether the website field is set where there is a site: `gh repo view --json description,homepageUrl`. Left to you: declared deviations, and whether the required check is the job that runs `just check`. It reads "1.0" from tags like `v1.2.0`, not from per-package tags.
 
