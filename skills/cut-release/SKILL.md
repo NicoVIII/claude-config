@@ -22,7 +22,7 @@ No written procedure and no tag workflow → say so, propose `/file-issue`, and 
 
 ```sh
 git fetch --tags && git status -sb
-LAST=$(git describe --tags --abbrev=0 origin/HEAD)
+LAST=$(git describe --tags --abbrev=0 --match '<tag-prefix>v*' origin/HEAD)  # the tag form the procedure names
 git log --oneline "$LAST"..origin/HEAD
 git log --oneline "$LAST"..origin/HEAD -- .github/workflows .github/actions .github/scripts
 gh run list --branch "$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)" --limit 5 --json workflowName,status,conclusion
@@ -31,7 +31,8 @@ gh api "repos/{owner}/{repo}/milestones" --jq '.[] | "\(.title)\topen=\(.open_is
 
 - Red CI on the default branch, or open issues in this version's milestone: report as blockers.
 - Release workflow changed since `$LAST`: its publishing path has not run yet. Say so, and name any setup outside the repo it needs and you cannot see (registry policy, secret), for me to confirm.
-- Tags for several separately versioned parts: ask which part. *(Untested — both originating repos version as one.)*
+- No such tag: this is the first release. Skip the `"$LAST"..` logs and judge everything that ships as new.
+- Tags for several separately versioned parts: ask which part unless the request names it, and use that part's tag form below.
 
 ## Judge the release
 
@@ -83,13 +84,13 @@ Once I give it:
 
 1. If the date has changed since, correct the changelog first and let the checks run again.
 2. Land the branch, update the local default branch, and confirm `HEAD` is the release commit. Without pull requests, push the default branch too.
-3. Run the notes recipe once more, then push only this tag, named like the earlier ones:
+3. Run the notes recipe once more, then push only this tag. `<tag>` is the form the procedure names, e.g. `v<version>` or `<part>/v<version>`:
 
    ```sh
-   git tag v<version> && git push origin v<version>
+   git tag <tag> && git push origin <tag>
    ```
 
-4. Find the run with `gh run list --branch v<version>` (it takes a few seconds to appear) and follow it with `gh run watch <id> --exit-status`.
+4. Find the run with `gh run list --branch <tag>` (it takes a few seconds to appear) and follow it with `gh run watch <id> --exit-status`.
 
 If the run fails, read `gh run view <id> --log-failed` and check what has already been published. *(Untested — the originating run passed first time.)*
 
@@ -100,8 +101,8 @@ If the run fails, read `gh run view <id> --log-failed` and check what has alread
 
 A green run is not evidence. Look at each place it published to:
 
-- **Registry**: download the version and check its contents, metadata, and the commit it records against `git rev-parse v<version>`. Indexing can take several minutes: poll for up to ten, then report it as pending rather than failed.
-- **Release page**: `gh release view v<version>` shows the right notes, the assets, and neither draft nor prerelease unless intended.
+- **Registry**: download the version and check its contents, metadata, and the commit it records against `git rev-parse <tag>`. Indexing can take several minutes: poll for up to ten, then report it as pending rather than failed.
+- **Release page**: `gh release view <tag>` shows the right notes, the assets, and neither draft nor prerelease unless intended.
 - Whatever else the procedure names.
 
 Then carry out the procedure's steps after the release, close the version's milestone, and close issues this release completes, with a comment saying what was verified and what was not, ending in the agent marker.
