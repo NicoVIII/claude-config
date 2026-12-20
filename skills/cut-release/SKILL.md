@@ -1,6 +1,6 @@
 ---
 name: cut-release
-description: Cut a release of the current repo — whether one is worth it, which version, then prepare, tag and check what was published. Use when I ask whether a release makes sense, which semver bump fits, to prepare, cut, tag or publish a release or new version, or to check that a release went out.
+description: Cut a release of the current repo — whether one is worth it, which version, then prepare, tag and check what was published. Use when I ask whether a release makes sense, which version or semver bump fits, to prepare, cut, tag or publish a release or new version, or to check that a release went out.
 ---
 
 Take the repo you are `cd`'d into from "unreleased changes" to a published, checked version. The repo's own release procedure gives the steps; this skill adds the judgement around them.
@@ -48,13 +48,20 @@ Judge by what users get, never by commit titles or changelog headings: an "Added
 
 **Worth it?** Yes when users would notice something, a defect in the packaging or the displayed README included. When nothing that ships changed, recommend against and stop.
 
-**Bump**, from the public API and the supported range:
+**Bump**, by the scheme the repo's procedure names, else by what it ships. The scheme rule is in the Releases section of `repo-setup.md`; a pinned copy may predate it, and then this table stands alone. *(Only the library row is tested — confirm the others on the first release of each kind.)*
 
-- major — something a user relies on breaks, or a lower bound rises
-- minor — new capability in what they call or run
-- patch — everything else
+| Ships | major | minor | patch |
+|---|---|---|---|
+| Library, or a tool other code calls | something a user relies on breaks, or a lower bound rises | new capability in what they call or run | everything else |
+| Application others operate | upgrading needs a step beyond the usual one, such as changed configuration or a manual migration | new feature, or a reworked interface | everything else |
+| Game or desktop application | a new stage in the product's life | new content or features | only fixes |
 
-Below 1.0, a breaking change bumps the minor. *(Untested — the originating release was 2.0.1.)* A repo may already declare the next version provisionally: check it against this judgement instead of bumping it again.
+- Deployed continuously, with nobody choosing when to upgrade: it carries no version. Say so and stop.
+- Fits two rows, or none clearly: ask which one applies, with your recommendation.
+- Game or desktop application: the major, 1.0 included, is my call. Never pick it yourself; say so when the changes look like one.
+- The other two rows, below 1.0: what would be a major bumps the minor. *(Untested — the originating release was 2.0.1.)*
+
+A repo may already declare the next version provisionally: check it against this judgement instead of bumping it again.
 
 **Changelog**: match it against the diff in both directions. Add what users would notice and the entries miss; question entries nothing in the diff supports.
 
