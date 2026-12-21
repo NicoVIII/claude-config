@@ -20,3 +20,5 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-12 · SimpleOptics · standards/repo-setup.md · fixed · "pinned in devcontainer.json and nowhere else" read as forbidding package-manager tool manifests; now one place per version (/audit-standards)
 - 2026-12-12 · SimpleOptics · standards/README.md · fixed · submodule mount read as owed by every repository; now stated as optional (/audit-standards)
 - 2026-12-12 · SimpleOptics · standards/repo-setup.md · deferred · "every tool version" does not say whether a tool run on the fly (npx <tool>) counts (/audit-standards)
+- 2026-12-21 · understaffed · AGENTS.md · deferred · settled decision lived only in a closed issue's plan (#10); reuse rule steered review into proposing to reverse it (Pulse for StockingPace), caught two turns later
+- 2026-12-21 · understaffed · standards/testing.md · skipped · test-placement review done without reading it; recommendations matched it
