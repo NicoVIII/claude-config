@@ -10,3 +10,4 @@
 2026-12-12 · SimpleOptics · 1217 words · fix big: a gap an open issue already covers is reported as covered by that issue instead of dropped
 2026-12-12 · SimpleOptics · 1210 words · fix big: repo-settings.sh judges required approvals, which step 3 left to a hand-run gh call
 2026-12-12 · claude-config · 1461 words · fix big: the docs/standards pin moves only with an audit: audit against origin/main, propose the pin move, a Dependabot submodule bump triggers a run
+2026-12-22 · claude-config · 1638 words · fix big: a missing docs/standards/ is a gap in my unarchived repos with code, reversing the fix of 2026-12-12; the pin group proposes adopting it
