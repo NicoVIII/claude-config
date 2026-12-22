@@ -12,3 +12,4 @@
 2026-12-12 · claude-config · 1461 words · fix big: the docs/standards pin moves only with an audit: audit against origin/main, propose the pin move, a Dependabot submodule bump triggers a run
 2026-12-22 · claude-config · 1638 words · fix big: a missing docs/standards/ is a gap in my unarchived repos with code, reversing the fix of 2026-12-12; the pin group proposes adopting it
 2026-12-22 · claude-config · 1677 words · fix big: the audit holds code to the code standards: rules changed since the pin plus one baseline issue per repo, in code-pass.md; from the trial on tcg-card-collector
+2026-12-22 · claude-config · 1384 words · compacted: moved adopting the pin to adopt-pin.md and the list of what repo-settings.sh leaves open into its output; cut justifications, the n/a examples and repeated facts

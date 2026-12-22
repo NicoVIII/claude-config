@@ -54,8 +54,25 @@ let private gapLine gap =
     | Some _ -> printfn "  gap (--fix): %s" (gapText gap)
     | None -> printfn "  gap (by hand): %s" (gapText gap)
 
+/// What the standard asks for and no setting answers. A rule this tool starts
+/// to judge leaves the list.
+let private leftToReader =
+    [ "whether the description matches the README's opening sentence"
+      "whether the website field is set where there is a site"
+      "a SECURITY.md of the repository's own; without one it gets the shared policy"
+      "whether the required check is the job that runs `just check`"
+      "deviations the repository declares" ]
+
+let private limits () =
+    printfn ""
+    printfn "left to you:"
+    leftToReader |> List.iter (printfn "  %s")
+    printfn "\"1.0\" is read from tags like v1.2.0, not from per-package tags"
+
 let report (judged: (Repo * Gap list) list) =
     for repo, gaps in judged |> List.sortBy (fun (repo, _) -> repo.name) do
         let verdict = if List.isEmpty gaps then ": ok" else ""
         printfn "%s%s%s" repo.name verdict (coverage repo)
         List.iter gapLine gaps
+
+    limits ()

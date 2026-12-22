@@ -1,7 +1,7 @@
 # repo-settings contract
 
 What `audit-standards`' SKILL.md reads from `repo-settings.sh`: one line per
-repository, its gaps, and what `--fix` changed. `gh` is the stub in
+repository, its gaps, what `--fix` changed, and what is left to the reader. `gh` is the stub in
 `lib/cli-stub.sh`, answering only the argv each scenario's `calls` lists, so a
 write no scenario expects fails.
 
@@ -44,6 +44,14 @@ me/stable: ok
 me/unguarded
   gap (by hand): released 1.0 or later, but pull requests are not required
   gap (by hand): released 1.0 or later, but no status check is required
+
+left to you:
+  whether the description matches the README's opening sentence
+  whether the website field is set where there is a site
+  a SECURITY.md of the repository's own; without one it gets the shared policy
+  whether the required check is the job that runs `just check`
+  deviations the repository declares
+"1.0" is read from tags like v1.2.0, not from per-package tags
 ```
 
 ## Fixing
@@ -63,6 +71,14 @@ fixed: me/bare: added a ruleset against force pushes and deletion
 me/bare: ok
 me/partial
   gap (by hand): default branch allows force pushes, although the repository has rulesets
+
+left to you:
+  whether the description matches the README's opening sentence
+  whether the website field is set where there is a site
+  a SECURITY.md of the repository's own; without one it gets the shared policy
+  whether the required check is the job that runs `just check`
+  deviations the repository declares
+"1.0" is read from tags like v1.2.0, not from per-package tags
 ```
 
 ## A refused fix aborts, after naming what was changed
