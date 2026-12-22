@@ -3,12 +3,13 @@ name: audit-standards
 description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, to check or fix the GitHub settings of all my repos, after a standard changed and older repos need to catch up, or when Dependabot proposes moving the standards submodule.
 ---
 
-Audit one repository, the one you are in, against the structural standards, and turn the gaps into issues. Read-only until I approve; it fixes nothing. Fixing is ordinary work that starts from `/kickoff`.
+Audit one repository, the one you are in, against the standards, and turn the gaps into issues. Read-only until I approve; it fixes nothing. Fixing is ordinary work that starts from `/kickoff`.
 
 ## Scope
 
 - **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only. These are what a look at the repo can settle.
-- **Not audited:** `code-style.md`, `architecture.md`, `testing.md`, `server-backend.md`, the remaining sections of `documentation.md` and `github.md`. They judge code or prose, and that belongs in reviews. A gap you happen to see there goes on a closing list of proposals, not into an issue.
+- **Code:** `code-style.md`, `architecture.md`, `testing.md` and `server-backend.md`, by the rules that changed since the pin plus one baseline issue per repo. [`code-pass.md`](code-pass.md) says how.
+- **Not audited:** `commit-messages.md`, `library.md`, and the remaining sections of `documentation.md` and `github.md`. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line. Looking at the repo can't settle those.
 - **A rule under an *experiment* heading is audited like any other.** Applying it is how the experiment gets its evidence. The issue for its gap says the rule is on trial and links the issue named in the heading.
 
@@ -24,7 +25,7 @@ Audit one repository, the one you are in, against the structural standards, and 
   git -C docs/standards diff --stat HEAD $target
   git -C docs/standards show $target:repo-setup.md   # likewise each file you read
   ```
-  When the log is empty, the pin is current: audit against it, and there is no pin move to propose. Otherwise note which changed files are outside the audited scope. The pin move brings them in unchecked, and step 5 names them.
+  When the log is empty, the pin is current: audit against it, and there is no pin move to propose. Otherwise note which changed files or sections are not audited. The pin move brings them in unchecked, and step 5 names them.
 - An open Dependabot pull request bumping `docs/standards` is a reason for this run, not something to merge: the pin move in step 6 supersedes it. *(Untested: no Dependabot pull request for the submodule has been seen yet. Whether Dependabot closes it once the pin has moved past its version is unconfirmed.)*
 - Where it doesn't exist, run the same `fetch`, `target` and `show` commands on `~/.claude/standards` and audit against that `$target`: its checkout may be behind or hold a draft. Whether the absence is a gap depends on `gh repo view --json owner,isArchived,languages`: in a repo of mine that is not archived and has a language listed, it is one (repo-setup: Standards), and step 5 proposes adopting it in the *pin* group, not as an issue. In any other repo it is *n/a*. *(Untested: no run has adopted the submodule yet.)*
 - Read every audited file in full before judging anything.
@@ -59,7 +60,9 @@ Go standard by standard and rule by rule. Settle the condition first: a rule who
 - **n/a**
 - **can't tell**: name what would settle it. Never guess a gap.
 
-Then group the gaps into **concerns**: work someone would do in one go. Adopting the just + lefthook gate is one concern, even though it covers four rules. A concern is one of:
+Then do the code pass: read [`code-pass.md`](code-pass.md) and follow it.
+
+Group the gaps into **concerns**: work someone would do in one go. Adopting the just + lefthook gate is one concern, even though it covers four rules. A concern is one of:
 
 - **trivial**: a repository setting, or a change of a few lines with nothing left to decide. Per `github.md`, it is fixed, not filed.
 - **issue**: anything larger.
@@ -72,9 +75,10 @@ For each issue-sized concern, search the open issues with two or three key terms
 Present everything in one message, grouped. Ask **once per group**:
 
 ```
-issue (2)
+issue (3)
   Pin the toolchain in a devcontainer — none exists; CI installs node by its own version (repo-setup: Toolchain)
   Add CONTRIBUTING.md — setup and checks live in the README (documentation: Entry points)
+  Code baseline — none filed yet; 4 modules (code-pass)
 extend (1)
   #12 Dependabot config — lacks the devcontainer ecosystem (repo-setup: Dependency updates)
 trivial (1)
@@ -84,11 +88,12 @@ record (1)
 covered (1)
   #15 no file declares the version (repo-setup: Releases)
 pin (1)
-  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: code-style.md; supersedes Dependabot #41
+  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: library.md; supersedes Dependabot #41
   — or, without a docs/standards: adopt it at 15efb85, with its AGENTS.md list and Dependabot entry
 declared (1) · n/a (4) · can't tell (1)
   can't tell: whether CI's versions come from devcontainer.json — the workflow reads a .tool-versions file, unclear which wins
 conforms: 14 rules
+code: no changed rules checked, the baseline comes first
 ```
 
 For each line, I may answer *file* (*apply* for a trivial one), *skip*, or *not here*. *Not here* means the repo deliberately differs: draft the `AGENTS.md` line with my reason, so no later run files it again.
