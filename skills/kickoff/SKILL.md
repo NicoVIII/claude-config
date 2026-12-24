@@ -17,7 +17,7 @@ not an agent doc points at it: read its open items once and rank them in tiers
 2 and 4 beside the issues, by the same rules.
 
 Count only what GitHub records or an item states outright, never what you infer,
-except where tier 3 says otherwise. A dependency between issues is GitHub's
+except in the check before a tier 3 or 4 report. A dependency between issues is GitHub's
 blocked-by relation — the `blocks:` and `blocked-by:` columns in tier 2's query
 — not a `#n` in prose; on an in-repo list, an item the list says is blocked on
 another. An item with an open blocker is no candidate in any tier; its blocker
@@ -63,7 +63,7 @@ then dated failures, then stalled PRs. Recommend the worst and stop.
 
 ```sh
 gh issue list --state open --limit 200 --json number,title,labels,milestone,createdAt,blocking,blockedBy \
-  --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\(.blocking.totalCount)\tblocked-by:\([.blockedBy.nodes[]|select(.state=="OPEN")|.url|ltrimstr("https://github.com/")]|join(","))\t\(.title)"'
+  --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\([.blocking.nodes[]|select(.state=="OPEN")|.url|ltrimstr("https://github.com/")]|join(","))\tblocked-by:\([.blockedBy.nodes[]|select(.state=="OPEN")|.url|ltrimstr("https://github.com/")]|join(","))\t\(.title)"'
 ```
 
 Never add `body` to that call. In this tier, fetch bodies only for suspected
@@ -99,18 +99,12 @@ own description once — `gh api "repos/{owner}/{repo}/milestones?state=open" --
 '.[] | "\(.title)\n\(.description)"'` — it states what the release promises,
 and the report names which part of that promise the recommendation serves.
 
-Rank by how much each issue unblocks: its `blocks:` count, whether the blocked
+Rank by how much each issue unblocks: how many issues its
+`blocks:` column lists, whether the blocked
 issues are in the milestone or not, minus any whose work has already landed —
 a milestone issue whose commits are in `git log` is done but unclosed, so say
 so. Break ties on blast radius, then tier 4's cost of delay, then age; read the contenders'
 bodies, not just their titles.
-
-Then check the open issues outside the milestone, by title, for ones that set
-rules for code or restructure it, and read those bodies. Where the pick would
-add code such an issue then has to migrate or rework, the issue is a runner-up
-even if the tier has enough candidates. Its line names the part worth doing
-before the pick, or says why it can wait. This is your judgment; the issue need
-not state it.
 
 ## Tier 4 — ranked backlog
 
@@ -118,10 +112,12 @@ Everything left, including the defects that failed the tier-2 gate. Rank:
 cost of delay — items stating they worsen while waiting (a dated failure past
 tier 1's window, drift that new work copies) or that their value accrues only
 from the day they ship (history, metrics, backups: nothing to backfill) — then
-defect over idea, then older first. "Cleaner" or "more consistent" alone is no
-cost of delay. A blocker ranks at least as high as the best issue it blocks,
-never higher on its blocker count alone: unblocking says how much an issue
-enables, not whether that matters. Shortlist at most five by title and age, read
+defect over idea, then the one that unblocks more
+issues, then older first. "Cleaner" or "more consistent" alone is no
+cost of delay. A blocker ranks at least as high as the best issue it blocks (one
+in another repo ranks by the same rules, read with `gh issue view <n> --repo
+<owner/repo>`), but its blocker count only breaks ties before age: unblocking
+says how much an issue enables, not whether that matters. Shortlist at most five by title and age, read
 each with
 `gh issue view <n> --json body,comments --jq '.body, .comments[].body'`
 (a comment may show it half done), then rank those. Recommend the top.
@@ -133,6 +129,15 @@ the first run they decide.)*
 Say so plainly. If the backlog is sizeable but produced no candidate you would
 defend, suggest `/groom`
 and stop. Never invent work to have a recommendation.
+
+## Before reporting a tier 3 or 4 pick
+
+Check the other open issues, by title, for ones that set rules for code or
+restructure it, and read those bodies; in tier 3, that means the issues outside
+the milestone. Where the pick would add code such an issue then has to migrate
+or rework, the issue is a runner-up even if the tier has enough candidates. Its
+line names the part worth doing before the pick, or says why it can wait. This
+is your judgment; the issue need not state it.
 
 ## Report
 
