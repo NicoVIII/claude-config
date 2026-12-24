@@ -43,6 +43,8 @@ What holds only under a condition lives in `~/.claude/standards/`, one file per 
 - `github.md` — filing, refining, labelling, or closing an issue, grooming a backlog, or scoping a milestone.
 - `documentation.md` — deciding where knowledge gets written down, or writing or reviewing a README, CONTRIBUTING.md, AGENTS.md, changelog entry, decision record, or developer doc.
 
+Where the repo falls short of a standard and its instructions don't declare that as deliberate, what the change adds follows the standard as far as it can on its own. Where that would take structure the repo lacks, or moving existing code, follow the repo and name the gap in the answer. Don't widen the task to close it.
+
 ## Documentation
 
 - Every change that alters how something is used, placed, or behaves gets a docs pass before its commit: find the docs describing the touched area — READMEs (humans: how to run/operate it), AGENTS.md (agents: at the appropriate directory level), skills — and update each whose reader would now be wrong or missing something. A new user-facing option belongs in the README even when an agent-facing doc already covers it.

@@ -88,7 +88,7 @@ record (1)
 covered (1)
   #15 no file declares the version (repo-setup: Releases)
 pin (1)
-  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: library.md; supersedes Dependabot #41
+  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: library.md; AGENTS.md list lacks the rule for falling short of a standard; supersedes Dependabot #41
 declared (1) · n/a (4) · can't tell (1)
   can't tell: whether CI's versions come from devcontainer.json — the workflow reads a .tool-versions file, unclear which wins
 conforms: 14 rules
@@ -103,7 +103,7 @@ For each line, I may answer *file* (*apply* for a trivial one), *skip*, or *not 
 - **extend**: fold the missing part into that issue's body with `gh issue edit <n> --body-file`.
 - **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them. For gaps marked `--fix`, that is `repo-settings.sh --fix`. It changes live settings and knows no declared deviations, so run it only once I have approved every fix it would make; `--all --fix` reaches my private repos too.
 - **record / not here**: add the lines to `AGENTS.md` in one commit, landed the way the repo lands work.
-- **pin**: run this last, after the issues are filed. Run `git -C docs/standards checkout -q $target` and commit `docs/standards` on its own, landed the way the repo lands work. The subject is `standards: audited against <short sha>`. The body lists the issues this run filed or extended, and the unaudited files the move brings in. Close the superseded Dependabot pull request with a comment naming that commit. If I skip the pin move, the pin stays where it is, but the filed issues still cite `$target`.
+- **pin**: run this last, after the issues are filed. Run `git -C docs/standards checkout -q $target` and bring the standards list in `AGENTS.md` in line with *Using them in a repository* in the README at `$target`: its two opening rules, and every standard that applies. Commit the two together and nothing else, landed the way the repo lands work. The subject is `standards: audited against <short sha>`. The body lists the issues this run filed or extended, and the unaudited files the move brings in. Close the superseded Dependabot pull request with a comment naming that commit. If I skip the pin move, the pin stays where it is, but the filed issues still cite `$target`.
 
 Every issue body and comment ends with `🤖 Written by code assistant` on its own line.
 
