@@ -7,5 +7,3 @@ Read this when step 1 of `SKILL.md` finds the missing `docs/standards/` to be a 
   1. `git submodule add https://github.com/NicoVIII/standards.git docs/standards`, then check out `$target` there.
   2. Add the list of applicable standards to `AGENTS.md`, as the standards README describes under *Using them in a repository*.
   3. Add the `gitsubmodule` ecosystem to the Dependabot config, if there is one.
-
-*(Untested: no run has adopted the submodule yet.)*

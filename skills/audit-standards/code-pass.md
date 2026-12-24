@@ -42,4 +42,4 @@ Where the repo already has an issue for reviewing its code, extend that one and 
 
 The concerns go into steps 4 and 5 of `SKILL.md` like any other. Where the repo's `AGENTS.md` names an issue that collects findings about code, they go there as one comment, except those large enough for an issue of their own.
 
-*(Untested: the judging rules come from one trial run on tcg-card-collector. Neither a baseline issue nor a check of changed rules on a pin move has been run yet.)*
+*(Untested: the judging rules come from one trial run on tcg-card-collector. No check of changed rules on a pin move has been run yet.)*

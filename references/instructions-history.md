@@ -22,3 +22,5 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-12 · SimpleOptics · standards/repo-setup.md · deferred · "every tool version" does not say whether a tool run on the fly (npx <tool>) counts (/audit-standards)
 - 2026-12-21 · understaffed · AGENTS.md · deferred · settled decision lived only in a closed issue's plan (#10); reuse rule steered review into proposing to reverse it (Pulse for StockingPace), caught two turns later
 - 2026-12-21 · understaffed · standards/testing.md · skipped · test-placement review done without reading it; recommendations matched it
+- 2026-12-24 · devcontainer-features · standards/documentation.md · deferred · README badges do not say whether devcontainer features count as a public library, nor where a badge goes in a generated README (/audit-standards)
+- 2026-12-24 · devcontainer-features · standards/repo-setup.md · deferred · "every language has a formatter" does not say what applies where none exists, as with Amber (/audit-standards)

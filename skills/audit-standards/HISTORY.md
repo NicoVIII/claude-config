@@ -14,3 +14,5 @@
 2026-12-22 · claude-config · 1677 words · fix big: the audit holds code to the code standards: rules changed since the pin plus one baseline issue per repo, in code-pass.md; from the trial on tcg-card-collector
 2026-12-22 · claude-config · 1384 words · compacted: moved adopting the pin to adopt-pin.md and the list of what repo-settings.sh leaves open into its output; cut justifications, the n/a examples and repeated facts
 2026-12-24 · claude-config · 1425 words · fix small: the pin move also brings the AGENTS.md standards list in line with the README, so a new opening rule reaches repos that already carry the submodule
+2026-12-24 · devcontainer-features · 1425 words · retro minor: a can't-tell verdict only the maintainer can settle has no answer slot in the proposal, so the badge question was never asked (deferred)
+2026-12-24 · devcontainer-features · 1425 words · fix small: drops the untested notes on adopting the submodule and filing a baseline issue, both run now
