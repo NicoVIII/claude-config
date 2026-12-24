@@ -21,7 +21,9 @@ except where tier 3 says otherwise. A dependency between issues is GitHub's
 blocked-by relation — the `blocks:` and `blocked-by:` columns in tier 2's query
 — not a `#n` in prose; on an in-repo list, an item the list says is blocked on
 another. An item with an open blocker is no candidate in any tier; its blocker
-is, ranked at least as high. "Related" or "see" never counts. A risk (tiers 1
+is, ranked at least as high. A blocker in another repo is no candidate either:
+where the item it blocks would otherwise be the pick or a runner-up, the report
+names both in one closing line. "Related" or "see" never counts. A risk (tiers 1
 and 2) counts only where an item names it.
 
 ## Tier 1 — blocked or bleeding
@@ -61,11 +63,11 @@ then dated failures, then stalled PRs. Recommend the worst and stop.
 
 ```sh
 gh issue list --state open --limit 200 --json number,title,labels,milestone,createdAt,blocking,blockedBy \
-  --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\(.blocking.totalCount)\tblocked-by:\([.blockedBy.nodes[]|select(.state=="OPEN")|.number]|join(","))\t\(.title)"'
+  --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\(.blocking.totalCount)\tblocked-by:\([.blockedBy.nodes[]|select(.state=="OPEN")|.url|ltrimstr("https://github.com/")]|join(","))\t\(.title)"'
 ```
 
-Never add `body` to that call. Fetch bodies only for suspected defects and risks, via
-`gh issue view <n> --json body`.
+Never add `body` to that call. In this tier, fetch bodies only for suspected
+defects and risks, via `gh issue view <n> --json body`.
 
 A defect is an issue describing broken shipped behavior. Where the repo's label
 set has a `bug` label (`gh label list --json name -q '.[].name'`), an issue without it is not a defect here, however
@@ -119,7 +121,10 @@ from the day they ship (history, metrics, backups: nothing to backfill) — then
 defect over idea, then older first. "Cleaner" or "more consistent" alone is no
 cost of delay. A blocker ranks at least as high as the best issue it blocks,
 never higher on its blocker count alone: unblocking says how much an issue
-enables, not whether that matters. Recommend the top.
+enables, not whether that matters. Shortlist at most five by title and age, read
+each with
+`gh issue view <n> --json body,comments --jq '.body, .comments[].body'`
+(a comment may show it half done), then rank those. Recommend the top.
 *(Untested — whether accrual and drift crowd out tier-4 defects; confirm on
 the first run they decide.)*
 
