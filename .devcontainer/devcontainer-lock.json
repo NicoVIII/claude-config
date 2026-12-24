@@ -50,6 +50,11 @@
       "resolved": "ghcr.io/nicoviii/devcontainer-features/lefthook@sha256:59840e9efc444a89c8bf3c5bf43df05c36baef265213ef2c23692967937bdc55",
       "integrity": "sha256:59840e9efc444a89c8bf3c5bf43df05c36baef265213ef2c23692967937bdc55"
     },
+    "ghcr.io/nicoviii/devcontainer-features/lychee:0": {
+      "version": "0.1.0",
+      "resolved": "ghcr.io/nicoviii/devcontainer-features/lychee@sha256:f6ab3a0af2b721a85ce537a1c642cc5acea89f1eec4ce9e6353b04a4822f59e3",
+      "integrity": "sha256:f6ab3a0af2b721a85ce537a1c642cc5acea89f1eec4ce9e6353b04a4822f59e3"
+    },
     "ghcr.io/nicoviii/devcontainer-features/scrut:0": {
       "version": "0.1.0",
       "resolved": "ghcr.io/nicoviii/devcontainer-features/scrut@sha256:47ce46e15ddd7a9e4b3348ddf5efcffc4bff9b4843f359201708f8fcb8c35d90",
