@@ -16,11 +16,13 @@ Markdown (`git grep -niE '^#+ .*(roadmap|todo|backlog)' -- '*.md'`), whether or
 not an agent doc points at it: read its open items once and rank them in tiers
 2 and 4 beside the issues, by the same rules.
 
-Count only what GitHub records or an item states outright, never what you
-infer. A dependency between issues is GitHub's blocked-by relation — the
-`blocks:` column in tier 2's query — not a `#n` in prose; on an in-repo list,
-an item the list says is blocked on another. "Related" or "see" never counts. A
-risk (tiers 1 and 2) counts only where an item names it.
+Count only what GitHub records or an item states outright, never what you infer,
+except where tier 3 says otherwise. A dependency between issues is GitHub's
+blocked-by relation — the `blocks:` and `blocked-by:` columns in tier 2's query
+— not a `#n` in prose; on an in-repo list, an item the list says is blocked on
+another. An item with an open blocker is no candidate in any tier; its blocker
+is, ranked at least as high. "Related" or "see" never counts. A risk (tiers 1
+and 2) counts only where an item names it.
 
 ## Tier 1 — blocked or bleeding
 
@@ -58,8 +60,8 @@ then dated failures, then stalled PRs. Recommend the worst and stop.
 ## Tier 2 — keep the lights on
 
 ```sh
-gh issue list --state open --limit 200 --json number,title,labels,milestone,createdAt,blocking \
-  --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\(.blocking.totalCount)\t\(.title)"'
+gh issue list --state open --limit 200 --json number,title,labels,milestone,createdAt,blocking,blockedBy \
+  --jq '.[] | "\(.number)\t[\([.labels[].name]|join(","))]\t\(.milestone.title // "-")\t\(.milestone.dueOn // "")\t\(.createdAt[0:10])\tblocks:\(.blocking.totalCount)\tblocked-by:\([.blockedBy.nodes[]|select(.state=="OPEN")|.number]|join(","))\t\(.title)"'
 ```
 
 Never add `body` to that call. Fetch bodies only for suspected defects and risks, via
@@ -101,6 +103,13 @@ a milestone issue whose commits are in `git log` is done but unclosed, so say
 so. Break ties on blast radius, then tier 4's cost of delay, then age; read the contenders'
 bodies, not just their titles.
 
+Then check the open issues outside the milestone, by title, for ones that set
+rules for code or restructure it, and read those bodies. Where the pick would
+add code such an issue then has to migrate or rework, the issue is a runner-up
+even if the tier has enough candidates. Its line names the part worth doing
+before the pick, or says why it can wait. This is your judgment; the issue need
+not state it.
+
 ## Tier 4 — ranked backlog
 
 Everything left, including the defects that failed the tier-2 gate. Rank:
@@ -124,3 +133,7 @@ and stop. Never invent work to have a recommendation.
 
 One line first: **start with X because Y (tier N)**. Then at most two
 runners-up, one line each. Then stop: do not begin the work — wait for my pick.
+
+---
+
+This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
