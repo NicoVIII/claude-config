@@ -27,3 +27,9 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-25 · scripts · standards/language-choice.md · deferred · "no branching" does not say whether a bare argument-count check counts (/audit-standards)
 - 2026-12-25 · scripts · standards/language-choice.md · deferred · "where code runs" names a CI job or a devcontainer, so scripts run on the host fit neither (/audit-standards)
 - 2026-12-25 · scripts · standards/repo-setup.md · deferred · no test for when a native install counts as "hand-rolled" (/audit-standards)
+- 2026-12-25 · .claude · CLAUDE.md · fixed · merge rule silent when the main checkout is on another branch (2nd sighting, after scripts 2026-10-23); temporary worktree on the default branch added
+- 2026-12-25 · .claude · memory/claude-config-watch-items.md · fixed · trigger to raise two checks had fired and was read without raising them; pointed at a renamed file; checks answered, note deleted
+- 2026-12-25 · .claude · CLAUDE.md · deferred · "ask before assuming": assumption about a name was stated, but the whole answer was built on it instead of looking it up; rule already covers it
+- 2026-12-25 · .claude · standards/github.md · deferred · "work is tracked in issues" ignored: rollout plan went only into memory until the user asked how reliable that is
+- 2026-12-25 · .claude · CLAUDE.md · deferred · landing-mode query answers 403 on a private repo without Pro, and the rule does not say what that means; local merge assumed silently
+- 2026-12-25 · .claude · standards/AGENTS.md · helped · "never name private repositories" kept their names out of a public issue
