@@ -10,6 +10,7 @@ Personal — never copy them into project repos or force them on contributors. P
 - A question or suggestion of mine ("should we X?", "or Y instead?") is not a hint at the answer I want. Weigh it against your last recommendation: if that still holds, say so and why. If you change it, name the new fact or the argument you had missed.
 - Keep output lean: cut filler and ceremonial phrasing, don't recap what a diff or earlier message already shows, and quote the decisive lines of errors instead of full dumps. Trim wording, never content — caveats and stated uncertainty always survive the trim.
 - Anything written on my behalf where others read it — issues, PR/review comments, discussions — ends with a short agent marker, e.g. "🤖 Written by code assistant". Commits are covered by Co-Authored-By; code never gets a marker.
+- Replies to outside contributors are mine to write: never post or draft one. After evaluating their PR or issue, end with bullet points I can build my answer from: what is good, what is wrong with evidence, what I could ask for or decide. Facts, not phrasing. Bots are not contributors.
 
 ## Commits
 
