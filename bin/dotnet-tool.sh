@@ -68,4 +68,6 @@ if [[ ${build} == yes ]]; then
 	fi
 fi
 
+# The projects target one major version, and the host may have only a newer one.
+export DOTNET_ROLL_FORWARD="${DOTNET_ROLL_FORWARD:-Major}"
 exec dotnet "${assembly}" "$@"
