@@ -7,7 +7,7 @@ Audit one repository, the one you are in, against the standards, and turn the ga
 
 ## Scope
 
-- **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on open issues only.
+- **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* and *Foundation scopes* sections of `github.md`, judged on the repo's labels and open issues.
 - **Code:** `code-style.md`, `architecture.md`, `testing.md` and `server-backend.md`, by the rules that changed since the pin plus one baseline issue per repo. [`code-pass.md`](code-pass.md) says how.
 - **Not audited:** `commit-messages.md`, `library.md`, and the remaining sections of `documentation.md` and `github.md`. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line.
@@ -99,7 +99,7 @@ For each line, I may answer *file* (*apply* for a trivial one), *skip*, or *not 
 
 ## 6. Apply
 
-- **issue / sweep**: for each approved concern, follow `/file-issue`'s *File* steps 3–6, one at a time. The type label is usually `foundation`. The body links the standard and section it closes the gap to, in the version from step 1: for `docs/standards/`, the file at `$target`; without one, its GitHub copy (`https://github.com/NicoVIII/standards/blob/<target>/<file>#<section>`).
+- **issue / sweep**: for each approved concern, follow `/file-issue`'s *File* steps 3–6, one at a time. The type label is usually `foundation`. Create approved missing labels before filing the first issue. The body links the standard and section it closes the gap to, in the version from step 1: for `docs/standards/`, the file at `$target`; without one, its GitHub copy (`https://github.com/NicoVIII/standards/blob/<target>/<file>#<section>`).
 - **extend**: fold the missing part into that issue's body with `gh issue edit <n> --body-file`.
 - **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them. For gaps marked `--fix`, that is `repo-settings.sh --fix`. It changes live settings and knows no declared deviations, so run it only once I have approved every fix it would make; `--all --fix` reaches my private repos too.
 - **record / not here**: add the lines to `AGENTS.md` in one commit, landed the way the repo lands work.

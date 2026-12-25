@@ -14,7 +14,7 @@ A repo without code has no code pass: *n/a*.
 
 ## The baseline issue
 
-Title: `Code baseline: check existing code against the standards, module by module`. The scope label is `code-quality` where the repo has it. By `github.md` the body holds:
+Title: `Code baseline: check existing code against the standards, module by module`. The scope label is `code-quality`. By `github.md` the body holds:
 
 - the goal, and the code standards that apply here, linked;
 - a checklist of the repo's own modules, slices or packages, each small enough for one session;

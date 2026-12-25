@@ -24,3 +24,6 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-21 · understaffed · standards/testing.md · skipped · test-placement review done without reading it; recommendations matched it
 - 2026-12-24 · devcontainer-features · standards/documentation.md · deferred · README badges do not say whether devcontainer features count as a public library, nor where a badge goes in a generated README (/audit-standards)
 - 2026-12-24 · devcontainer-features · standards/repo-setup.md · deferred · "every language has a formatter" does not say what applies where none exists, as with Amber (/audit-standards)
+- 2026-12-25 · scripts · standards/language-choice.md · deferred · "no branching" does not say whether a bare argument-count check counts (/audit-standards)
+- 2026-12-25 · scripts · standards/language-choice.md · deferred · "where code runs" names a CI job or a devcontainer, so scripts run on the host fit neither (/audit-standards)
+- 2026-12-25 · scripts · standards/repo-setup.md · deferred · no test for when a native install counts as "hand-rolled" (/audit-standards)

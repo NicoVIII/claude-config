@@ -25,3 +25,4 @@
 2026-11-14 · standards · 1152 words · fix big: conventions moved to standards/github.md: the skill reads the standard first and no longer restates the title rule, the body bar, the dependency test or the label taxonomy; a missing type label is asked about, not created (untested)
 2026-11-15 · claude-config · 1059 words · compacted: dropped the missing-type-label Untested mark as confirmed by a run, and five justifications whose facts standards/github.md now holds or that instruct nothing: milestone description, body-rewrite rationale, edit history, synonym example, unmilestoned-as-decision
 2026-11-22 · claude-config · 1087 words · fix small: step 3 no longer asks the body to carry the session's findings; facts about the code go in only where standards/github.md admits them
+2026-12-25 · scripts · 1098 words · fix big: sets every label the standard calls for, scope label included, not only the type label; from the audit-standards retro of 2026-12-25

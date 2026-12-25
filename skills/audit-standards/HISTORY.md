@@ -16,3 +16,5 @@
 2026-12-24 · claude-config · 1425 words · fix small: the pin move also brings the AGENTS.md standards list in line with the README, so a new opening rule reaches repos that already carry the submodule
 2026-12-24 · devcontainer-features · 1425 words · retro minor: a can't-tell verdict only the maintainer can settle has no answer slot in the proposal, so the badge question was never asked (deferred)
 2026-12-24 · devcontainer-features · 1425 words · fix small: drops the untested notes on adopting the submodule and filing a baseline issue, both run now
+2026-12-25 · scripts · 1425 words · retro minor: the shared launcher needed exactly .NET 10, so the settings check did not start; scope labels were outside the audited sections and had to exist before filing; deferred: "read every audited file in full" read as including the code standards when only a baseline is due; deferred: a can't-tell that a lookup could settle was reported instead of looked up
+2026-12-25 · scripts · 1440 words · fix big: audits the Foundation scopes section of github.md too, and creates approved missing labels before filing
