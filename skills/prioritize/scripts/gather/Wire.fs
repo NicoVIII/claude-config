@@ -5,6 +5,7 @@
 /// snake_case exceptions below are the API's spelling, not a style choice.
 module Wire
 
+open System.Text.Json
 open System.Text.Json.Serialization
 
 type Owner = { login: string }
@@ -29,7 +30,30 @@ type Repo =
       pushedAt: string
       defaultBranchRef: BranchRef option }
 
+/// A rollup mixes two shapes: a CheckRun carries `conclusion`, a commit status
+/// (Renovate's `renovate/stability-days`) carries `state` instead. Both answer
+/// the same question, so either fills the one field. An entry with neither still
+/// aborts, which an optional field would have given up.
+[<JsonConverter(typeof<CheckConverter>)>]
 type Check = { conclusion: string option }
+
+and CheckConverter() =
+    inherit JsonConverter<Check>()
+
+    override _.Read(reader, _, _) =
+        use entry = JsonDocument.ParseValue &reader
+
+        let field (name: string) =
+            match entry.RootElement.TryGetProperty name with
+            | true, value -> Some value
+            | false, _ -> None
+
+        match field "conclusion" |> Option.orElse (field "state") with
+        | Some value -> { conclusion = value.GetString() |> Option.ofObj }
+        | None -> raise (JsonException "a check has neither 'conclusion' nor 'state'")
+
+    override _.Write(_, _, _) =
+        raise (System.NotSupportedException "checks are only read")
 
 type Pull =
     { number: int

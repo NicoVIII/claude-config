@@ -11,7 +11,8 @@ $ mkdir stub && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && export P
 ## The digest
 
 Bot PRs drop out unless failing, a running check is not a failure, an
-empty-string conclusion reads as in-progress, alerts from every page are
+empty-string conclusion reads as in-progress, a commit status counts by its
+`state` like a check by its conclusion, alerts from every page are
 counted by severity, high and critical ones raise a row naming their packages
 and the open PR that bumps one — by its title, or for a grouped bump by
 Dependabot's "Updates" line in its body — open `foundation` issues are spread
@@ -21,7 +22,7 @@ feature is a value rather than an error.
 ```scrut
 $ CLI_STUB="$TESTDIR/digest" "$TESTDIR/../gather.sh"
 REPO            PR  ISSUE  CI           ALERTS                    PUSHED
-me-user/alpha    4      3  in-progress  critical:1 high:2 low:1   2026-11-01
+me-user/alpha    6      3  in-progress  critical:1 high:2 low:1   2026-11-01
 me-user/beta     0      0  no-branch    disabled                  2026-10-02
 
 ATTENTION (everything else is cluster-line material)
@@ -30,6 +31,7 @@ issue  me-user/alpha#22   stranger        MINE-LAST 2 replies   2026-08-01  I an
 issue  me-user/alpha#21   stranger        UNANSWERED 0 replies  2026-09-01  Nobody answered this
 pr     me-user/alpha#13   contributor     human                 2026-10-15  A human change whose title is long enough that the digest has t…
 pr     me-user/alpha#12   app/dependabot  FAILING-CI            2026-10-21  Bump red
+pr     me-user/alpha#16   app/renovate    FAILING-CI            2026-10-24  Bump with a red status
 alert  me-user/alpha      critical        FIXING-PR #11         2026-08-17  nanoid, vite, red
 
 FOUNDATION (open foundation issues by scope label)

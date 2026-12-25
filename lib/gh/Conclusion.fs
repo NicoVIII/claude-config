@@ -19,9 +19,9 @@ type Outcome =
 /// case because gh does not agree with itself: a PR's check rollup says
 /// `SUCCESS` where `gh run list` says `success`.
 ///
-/// None is the legacy StatusContext entry, which carries `state` instead of a
-/// conclusion. It reads as running rather than aborting because gather counts
-/// across every repo I own; survey refuses the same entry by requiring `name`.
+/// PENDING and EXPECTED are the unfinished states of a commit status, whose
+/// `state` gather passes in here; survey refuses such an entry by requiring
+/// `name`.
 let classify (conclusion: string option) =
     match conclusion with
     | None
@@ -31,4 +31,6 @@ let classify (conclusion: string option) =
         | "SUCCESS"
         | "NEUTRAL"
         | "SKIPPED" -> Passed text
+        | "PENDING"
+        | "EXPECTED" -> Running
         | _ -> Failed text
