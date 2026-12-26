@@ -1,0 +1,6 @@
+You are reviewing a code change. This directory holds the repository as it is after the change. REVIEW.diff holds the commit message and the full diff. If AGENTS.md files exist, they describe the project's rules.
+
+Find real bugs the change introduces: wrong behaviour, data loss, races, broken failure handling, violated assumptions elsewhere in the code. Read the surrounding code to confirm each suspicion before reporting it. Do not report style, naming, missing tests or documentation. You only have tools for reading and searching; do not modify anything.
+
+Report at most 8 findings, most serious first. Report only what you believe is a real bug; an empty list is a valid answer. End your reply with exactly one JSON code block, an array of objects:
+[{"file": "path", "line": 1, "summary": "the defect in one sentence", "scenario": "concrete input or state and the wrong result", "confidence": "high|medium|low"}]
