@@ -33,3 +33,6 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-25 · .claude · standards/github.md · deferred · "work is tracked in issues" ignored: rollout plan went only into memory until the user asked how reliable that is
 - 2026-12-25 · .claude · CLAUDE.md · deferred · landing-mode query answers 403 on a private repo without Pro, and the rule does not say what that means; local merge assumed silently
 - 2026-12-25 · .claude · standards/AGENTS.md · helped · "never name private repositories" kept their names out of a public issue
+- 2026-12-26 · tcg-card-collector · standards/language-choice.md · fixed · "no branching" did not say whether a guard counts (2nd sighting, after scripts 2026-12-25); a guard that skips one command or stops the script does not (/audit-standards)
+- 2026-12-26 · tcg-card-collector · standards/repo-setup.md · deferred · "formatted only where a formatter covers them" reads as permission or as duty (/audit-standards)
+- 2026-12-26 · tcg-card-collector · standards/repo-setup.md · deferred · one place per tool version does not say how a Dockerfile that builds the shipped image gets its versions (/audit-standards)

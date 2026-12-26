@@ -59,6 +59,7 @@ let private gapLine gap =
 let private leftToReader =
     [ "whether the description matches the README's opening sentence"
       "whether the website field is set where there is a site"
+      "whether Discussions, the wiki and Projects are off unless the repository uses them"
       "a SECURITY.md of the repository's own; without one it gets the shared policy"
       "whether the required check is the job that runs `just check`"
       "deviations the repository declares" ]

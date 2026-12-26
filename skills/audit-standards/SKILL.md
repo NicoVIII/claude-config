@@ -1,6 +1,6 @@
 ---
 name: audit-standards
-description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, to check or fix the GitHub settings of all my repos, after a standard changed and older repos need to catch up, or when Dependabot proposes moving the standards submodule.
+description: Check the current repository against my standards and file issues for the gaps. Use when I ask whether a repo follows my standards, to audit or check a repo against them, to find where a repo has drifted from them, to check or fix the GitHub settings of all my repos, after a standard changed and older repos need to catch up, or when a bot proposes moving the standards submodule.
 ---
 
 Audit one repository, the one you are in, against the standards, and turn the gaps into issues. Read-only until I approve; it fixes nothing. Fixing is ordinary work that starts from `/kickoff`.
@@ -26,9 +26,9 @@ Audit one repository, the one you are in, against the standards, and turn the ga
   git -C docs/standards show $target:repo-setup.md   # likewise each file you read
   ```
   When the log is empty, the pin is current: audit against it, and there is no pin move to propose. Otherwise note which changed files or sections are not audited. The pin move brings them in unchecked, and step 5 names them.
-- The pin move in step 6 supersedes an open Dependabot pull request bumping `docs/standards`. *(Untested: no Dependabot pull request for the submodule has been seen yet. Whether Dependabot closes it once the pin has moved past its version is unconfirmed.)*
+- The pin move in step 6 supersedes an open bot pull request bumping `docs/standards`.
 - Where it doesn't exist, run the same `fetch`, `target` and `show` commands on `~/.claude/standards` and audit against that `$target`: its checkout may be behind or hold a draft. The absence is a gap in a repo of mine that is not archived and has a language listed (`gh repo view --json owner,isArchived,languages`): read [`adopt-pin.md`](adopt-pin.md). In any other repo it is *n/a*.
-- Read every audited file in full before judging anything.
+- Read everything listed under *Audited* in full before judging anything. The code standards wait for `code-pass.md`.
 
 ## 2. Declared deviations
 
@@ -39,7 +39,7 @@ Read `AGENTS.md` at the root and in subdirectories, and the root `CLAUDE.md` and
 Collect before judging. Each verdict cites one of these, or a path:
 
 ```sh
-gh repo view --json visibility,defaultBranchRef,latestRelease,description,homepageUrl
+gh repo view --json visibility,defaultBranchRef,latestRelease,description,homepageUrl,hasDiscussionsEnabled,hasWikiEnabled,hasProjectsEnabled
 git tag --sort=-v:refname | head -3
 ~/.claude/skills/audit-standards/scripts/repo-settings.sh
 gh issue list --limit 200 --json number,title,labels -q '.[] | "#\(.number) \(.title) [\([.labels[].name] | join(","))]"'
@@ -88,7 +88,7 @@ record (1)
 covered (1)
   #15 no file declares the version (repo-setup: Releases)
 pin (1)
-  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: library.md; AGENTS.md list lacks the rule for falling short of a standard; supersedes Dependabot #41
+  move docs/standards 1ed46f9 → 15efb85, 2 commits; unaudited changes it brings in: library.md; AGENTS.md list lacks the rule for falling short of a standard; supersedes #41
 declared (1) · n/a (4) · can't tell (1)
   can't tell: whether CI's versions come from devcontainer.json — the workflow reads a .tool-versions file, unclear which wins
 conforms: 14 rules
@@ -97,13 +97,15 @@ code: no changed rules checked, the baseline comes first
 
 For each line, I may answer *file* (*apply* for a trivial one), *skip*, or *not here*. *Not here* means the repo deliberately differs: draft the `AGENTS.md` line with my reason.
 
+A *can't tell* that only I can settle goes to me as a question in the same message, placed before the closing question about the groups.
+
 ## 6. Apply
 
 - **issue / sweep**: for each approved concern, follow `/file-issue`'s *File* steps 3–6, one at a time. The type label is usually `foundation`. Create approved missing labels before filing the first issue. The body links the standard and section it closes the gap to, in the version from step 1: for `docs/standards/`, the file at `$target`; without one, its GitHub copy (`https://github.com/NicoVIII/standards/blob/<target>/<file>#<section>`).
 - **extend**: fold the missing part into that issue's body with `gh issue edit <n> --body-file`.
 - **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them. For gaps marked `--fix`, that is `repo-settings.sh --fix`. It changes live settings and knows no declared deviations, so run it only once I have approved every fix it would make; `--all --fix` reaches my private repos too.
 - **record / not here**: add the lines to `AGENTS.md` in one commit, landed the way the repo lands work.
-- **pin**: run this last, after the issues are filed. Run `git -C docs/standards checkout -q $target` and bring the standards list in `AGENTS.md` in line with *Using them in a repository* in the README at `$target`: its two opening rules, and every standard that applies. Commit the two together and nothing else, landed the way the repo lands work. The subject is `standards: audited against <short sha>`. The body lists the issues this run filed or extended, and the unaudited files the move brings in. Close the superseded Dependabot pull request with a comment naming that commit. If I skip the pin move, the pin stays where it is, but the filed issues still cite `$target`.
+- **pin**: run this last, after the issues are filed. Run `git -C docs/standards checkout -q $target` and bring the standards list in `AGENTS.md` in line with *Using them in a repository* in the README at `$target`: its two opening rules, and every standard that applies. Commit the two together and nothing else, landed the way the repo lands work. The subject is `standards: audited against <short sha>`. The body lists the issues this run filed or extended, and the unaudited files the move brings in. Close the superseded pull request with a comment naming that commit. If I skip the pin move, the pin stays where it is, but the filed issues still cite `$target`.
 
 Every issue body and comment ends with `🤖 Written by code assistant` on its own line.
 
