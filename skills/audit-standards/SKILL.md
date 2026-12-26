@@ -39,7 +39,7 @@ Audit one repository, the one you are in, against the standards, and turn the ga
 
 ## 2. Declared deviations
 
-Read `AGENTS.md` at the root and in subdirectories, and the root `CLAUDE.md` and `.claude/CLAUDE.md` where they exist. A rule they say this repo does differently is **declared**: never a gap, however the standard reads. Also run `gh issue list --state closed --search "reason:\"not planned\"" --limit 100 --json number,title`. A gap closed there as not planned, with no `AGENTS.md` line for it, is not filed again; it becomes a *record* proposal (step 5).
+Read `AGENTS.md` at the root and in subdirectories, and the root `CLAUDE.md` and `.claude/CLAUDE.md` where they exist. A rule they say this repo does differently is **declared**: never a gap, however the standard reads. Before reporting any other gap, search the rest of the docs, `docs/decisions/` included, and the open issues for its subject, and read only what matches. An exception the repo states there holds too, unless its record is superseded. Where `AGENTS.md` lacks it, propose the line that moves or links it there, as a *record* proposal (step 5). Question an exception only when its reason no longer holds, it states none, or the rule was added or changed after it was written. The question goes to me with the proposal, like a *can't tell*. I decide, and until then it stands. Also run `gh issue list --state closed --search "reason:\"not planned\"" --limit 100 --json number,title`. A gap closed there as not planned, with no `AGENTS.md` line for it, is not filed again; it becomes a *record* proposal (step 5).
 
 ## 3. Facts
 

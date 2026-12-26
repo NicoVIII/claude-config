@@ -32,7 +32,7 @@ Where the repo already has an issue for reviewing its code, extend that one and 
 
 ## Judging
 
-- **Read what the repo already decided first:** `AGENTS.md` at every level, `docs/decisions/`, and the open issues. An exception stated there is *declared*. A comment in the code is not a declaration, and one that cites a decision record counts only if the record says so.
+- **Read what the repo already decided first:** `AGENTS.md` at every level. Before reporting a finding, search the rest of the docs and the open issues for its subject, as step 2 of `SKILL.md` does for a gap. A comment in the code is not an exception: it becomes a question to me.
 - **A pattern match is a lead, not a finding.** Read the code around it and its callers. On the trial run most fallbacks that looked like hidden failures were fine.
 - **A finding names a rule, a `file:line`, and what goes wrong there.** A borderline case is dropped, not listed as a maybe.
 - **Judge size by what a function does,** not by a line count: a long route table is fine.
