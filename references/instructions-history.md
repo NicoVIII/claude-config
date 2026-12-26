@@ -36,3 +36,7 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-26 · tcg-card-collector · standards/language-choice.md · fixed · "no branching" did not say whether a guard counts (2nd sighting, after scripts 2026-12-25); a guard that skips one command or stops the script does not (/audit-standards)
 - 2026-12-26 · tcg-card-collector · standards/repo-setup.md · deferred · "formatted only where a formatter covers them" reads as permission or as duty (/audit-standards)
 - 2026-12-26 · tcg-card-collector · standards/repo-setup.md · deferred · one place per tool version does not say how a Dockerfile that builds the shipped image gets its versions (/audit-standards)
+- 2026-12-26 · .claude · standards/language-choice.md · deferred · does not say whether justfile recipe bodies count as scripts (/audit-standards)
+- 2026-12-26 · .claude · standards/github.md · deferred · "other labels say where the work lands" excludes GitHub's default labels and the ones bots create (/audit-standards)
+- 2026-12-26 · .claude · standards/github.md · deferred · Labels wants AGENTS.md to say which type carries the scope labels, which Foundation scopes already says (/audit-standards)
+- 2026-12-26 · .claude · standards/repo-setup.md · deferred · "a linter where a good one exists" names no test for good (/audit-standards)

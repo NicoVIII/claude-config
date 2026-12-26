@@ -6,7 +6,7 @@ Read this at step 4 of `SKILL.md`. It holds existing code to the **code standard
 
 Look for the baseline issue: `gh issue list --state all --search "\"Code baseline\" in:title" --json number,state,stateReason,title`.
 
-- **None:** propose one (below), and check no code. That holds for a repo with an old pin too: earlier pins moved with the code unchecked.
+- **None:** propose one (below), and check no code. That holds for a repo with an old pin too: earlier pins moved with the code unchecked. Don't read the code standards: which ones apply is in the third line of each (`git -C <standards> show $target:<file> | sed -n 3p`).
 - **Open:** check no code. Modules still unticked are worked off against the version the pin moves to, so they cover the changed rules: report the issue under *covered*. Where modules are already ticked, propose under *extend* a checklist item that names the changed rules and those modules.
 - **Closed, whether completed or not planned:** check the changed rules (below).
 
