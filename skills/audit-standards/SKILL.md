@@ -27,7 +27,14 @@ Audit one repository, the one you are in, against the standards, and turn the ga
   ```
   When the log is empty, the pin is current: audit against it, and there is no pin move to propose. Otherwise note which changed files or sections are not audited. The pin move brings them in unchecked, and step 5 names them.
 - The pin move in step 6 supersedes an open bot pull request bumping `docs/standards`.
-- Where it doesn't exist, run the same `fetch`, `target` and `show` commands on `~/.claude/standards` and audit against that `$target`: its checkout may be behind or hold a draft. The absence is a gap in a repo of mine that is not archived and has a language listed (`gh repo view --json owner,isArchived,languages`): read [`adopt-pin.md`](adopt-pin.md). In any other repo it is *n/a*.
+- **In `~/.claude` itself, or a worktree of it,** the standards are written in the `standards/` submodule, whose pin moves with every edit and says nothing about an audit. The audited version is in the newest commit titled `standards: audited against <sha>`:
+  ```sh
+  target=$(git rev-parse HEAD:standards)
+  base=$(git log -1 --format=%s --grep='^standards: audited against ' | awk '{print $NF}')
+  git -C ~/.claude/standards log --oneline $base..$target
+  ```
+  Read `$target` from `~/.claude/standards`. Wherever this skill or `code-pass.md` compares `HEAD` of `docs/standards` with `$target`, compare `$base` with `$target` there. An empty `$base` means no audit is recorded: skip that comparison and audit in full. The missing `docs/standards/` is declared, and lines meant for `AGENTS.md` go to `.claude/CLAUDE.md`.
+- Anywhere else without `docs/standards/`, run the same `fetch`, `target` and `show` commands on `~/.claude/standards` and audit against that `$target`: its checkout may be behind or hold a draft. The absence is a gap in a repo of mine that is not archived and has a language listed (`gh repo view --json owner,isArchived,languages`): read [`adopt-pin.md`](adopt-pin.md). In any other repo it is *n/a*.
 - Read everything listed under *Audited* in full before judging anything. The code standards wait for `code-pass.md`.
 
 ## 2. Declared deviations
@@ -106,6 +113,8 @@ A *can't tell* that only I can settle goes to me as a question in the same messa
 - **trivial**: list them as done-by-hand items, or apply them now if I ask. Never file them. For gaps marked `--fix`, that is `repo-settings.sh --fix`. It changes live settings and knows no declared deviations, so run it only once I have approved every fix it would make; `--all --fix` reaches my private repos too.
 - **record / not here**: add the lines to `AGENTS.md` in one commit, landed the way the repo lands work.
 - **pin**: run this last, after the issues are filed. Run `git -C docs/standards checkout -q $target` and bring the standards list in `AGENTS.md` in line with *Using them in a repository* in the README at `$target`: its two opening rules, and every standard that applies. Commit the two together and nothing else, landed the way the repo lands work. The subject is `standards: audited against <short sha>`. The body lists the issues this run filed or extended, and the unaudited files the move brings in. Close the superseded pull request with a comment naming that commit. If I skip the pin move, the pin stays where it is, but the filed issues still cite `$target`.
+
+  In `~/.claude` there is no pin to move, so step 5 proposes under *pin* to record the audit: `record the audit of standards <base> → <target>`. Once approved, make that commit with `git commit --allow-empty`, with the same subject and body, landed the way the repo lands work. If I skip it, the next audit covers the same commits again.
 
 Every issue body and comment ends with `🤖 Written by code assistant` on its own line.
 

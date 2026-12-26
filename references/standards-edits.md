@@ -20,4 +20,18 @@ Never push either one. Pushing `~/.claude` before the standards would publish a 
 
 A project that carries the standards at `docs/standards/` is never edited there: that copy is the version the project conforms to. Change the standard in `~/.claude/standards/`; the project takes it when `/audit-standards` moves its pin, the only way that pin moves.
 
-The pin of `~/.claude` itself is the exception to that audit-only rule, which the standards README states. It moves with every edit (step 3) and records nothing about conformance, because `~/.claude` is where the standards are written, not a repository audited against them.
+The pin of `~/.claude` itself is the exception to that audit-only rule. It moves with every edit (step 3) and says only which version sessions here load. Which version this repository was last audited against is the newest commit titled `standards: audited against <sha>`, which `/audit-standards` makes when it runs here.
+
+No bot reminds of that audit, since the pin is rarely behind. So after committing the pin, list what is unaudited:
+
+```sh
+audited=$(git -C ~/.claude log -1 --format=%s --grep='^standards: audited against ' | awk '{print $NF}')
+if [ -n "$audited" ]; then
+    git -C ~/.claude/standards log --oneline "$audited"..main
+    git -C ~/.claude/standards diff --stat "$audited" main
+else
+    echo "never audited"
+fi
+```
+
+Say in your answer how many commits are unaudited and which standards they touch, or that no audit has been recorded yet. Don't start the audit: it takes in every edit since the last one, so it is not owed per edit.
