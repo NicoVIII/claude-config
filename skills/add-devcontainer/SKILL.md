@@ -81,7 +81,7 @@ A feature install can fail on a network timeout without the feature being broken
 
 No workflow states a tool version of its own: CI reads them from `devcontainer.json`, in one of two shapes. Tools pinned through a package manager need nothing here, because the repo's own restore or install step brings them. Say which you chose and why.
 
-**Native jobs plus a container job — the default.** Proven in [SimpleOptics](https://github.com/NicoVIII/SimpleOptics/tree/main/.github). Each job installs its tools with setup actions and passes them the versions read from `devcontainer.json`. One further job runs the check suite inside the container, triggered by changes under `.devcontainer/` and by a weekly schedule. It is what verifies a devcontainer update, and what notices an unpinned part breaking without a commit:
+**Native jobs plus a container job — the default.** Proven in [gleam-libs](https://github.com/NicoVIII/gleam-libs/tree/main/.github/workflows). Each job installs its tools with setup actions and passes them the versions read from `devcontainer.json`. One further job runs the check suite inside the container, triggered by changes under `.devcontainer/` and by a weekly schedule. It is what verifies a devcontainer update, and what notices an unpinned part breaking without a commit:
 
 ```yaml
 - uses: actions/checkout@<commit SHA> # v7
@@ -92,26 +92,26 @@ No workflow states a tool version of its own: CI reads them from `devcontainer.j
 
 Every action you add, setup actions included, is referenced like this: by the full commit SHA its version tag points to, with that tag in the comment. Look each one up when you write the workflow, never from memory: `gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`.
 
-Read the versions with a small script, `.github/scripts/feature-version.sh <feature> [<option>]`, where the option defaults to `version`. The file is JSONC and `jq` fails on comments, so the script drops whole-line comments first:
+Read the versions with the [`read-versions`](https://github.com/NicoVIII/actions/tree/main/read-versions) action, never with a script or step of the repo's own. It comes after the checkout in every native job, and the setup actions take its outputs:
 
-```sh
-#!/bin/sh
-set -eu
-name="$1"
-option="${2:-version}"
-version=$(sed -E '/^[[:space:]]*\/\//d' .devcontainer/devcontainer.json |
-    jq -er --arg name "$name" --arg option "$option" \
-        '.features | to_entries[] | select(.key | test("/" + $name + "(:[^/]*)?$")) | .value[$option]')
-echo "$version"
+```yaml
+- uses: NicoVIII/actions/read-versions@<commit SHA> # read-versions/v0.1.0
+  id: versions
+  with:
+    read: |
+      node: node
+      pnpm: node.pnpmVersion
+      just: just
+- uses: extractions/setup-just@<commit SHA> # v4
+  with:
+    just-version: ${{ steps.versions.outputs.just }}
 ```
 
-Strip nothing but whole lines: a pattern that also cuts trailing comments cuts the `//` in URLs. So write every comment in `devcontainer.json` on a line of its own, and no trailing commas. Anything else fails the job visibly.
-
-Call the script from one composite action, `.github/actions/setup-toolchain/action.yml`, that every native job uses after its checkout. Its first step writes the versions to `$GITHUB_OUTPUT`, and the setup actions take them from there. Assign each version to a variable before echoing it, because a lookup that fails inside `echo "x=$(…)"` does not fail the step.
+Each line of `read` is `<output>: <selector>`. A selector is `image` for the image's tag, `<feature>` for a feature's `version`, or `<feature>.<option>` for another option. The step fails when one does not resolve. Take the newest `read-versions/v…` tag from `gh api repos/NicoVIII/actions/tags --jq '.[].name'`. Where several jobs need the same tools, put these steps into one composite action, `.github/actions/setup-toolchain/action.yml`.
 
 **Everything inside the container.** Take this shape when a native install would be hand-rolled, which means a tool with no setup action that accepts a version (`shfmt`, `scrut`): downloading tools by hand in a workflow is the second install path this skill removes. The check job is then only the container step above, on every push and pull request. This shape is proven in two repos.
 
-Either way, delete every setup step that states its own version and any hand-rolled tool download. Treat the first real CI run as part of the job.
+Either way, delete every setup step that states its own version, any script that reads versions from `devcontainer.json`, and any hand-rolled tool download. Treat the first real CI run as part of the job.
 
 ## Then document it
 
