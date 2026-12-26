@@ -8,3 +8,4 @@
 2026-11-12 · claude-config · 1295 words · fix big: CI takes its versions from devcontainer.json: native jobs plus a container job is the default and untested, all-in-container is the exception for hand-rolled installs (no retro: standards session)
 2026-12-12 · SimpleOptics · 1380 words · fix big: a tool the repo's package manager installs stays pinned there and gets no feature, following the reworded Toolchain standard; from the audit-standards retro of 2026-12-12
 2026-12-12 · SimpleOptics · 1470 words · fix big: native CI shape is no longer untested: versions read by a script that drops whole-line comments, shared through a composite action, as SimpleOptics does; from the audit-standards retro of 2026-12-12
+2026-12-26 · claude-config · 1520 words · fix small: workflow template references actions by commit SHA, looked up when writing, as repo-setup asks (no retro: review of the claude-config audit)

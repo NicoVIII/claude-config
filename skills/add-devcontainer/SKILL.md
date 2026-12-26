@@ -84,11 +84,13 @@ No workflow states a tool version of its own: CI reads them from `devcontainer.j
 **Native jobs plus a container job — the default.** Proven in [SimpleOptics](https://github.com/NicoVIII/SimpleOptics/tree/main/.github). Each job installs its tools with setup actions and passes them the versions read from `devcontainer.json`. One further job runs the check suite inside the container, triggered by changes under `.devcontainer/` and by a weekly schedule. It is what verifies a devcontainer update, and what notices an unpinned part breaking without a commit:
 
 ```yaml
-- uses: actions/checkout@v7
-- uses: devcontainers/ci@v0.3
+- uses: actions/checkout@<commit SHA> # v7
+- uses: devcontainers/ci@<commit SHA> # v0.3
   with:
     runCmd: <the repo check command>
 ```
+
+Every action you add, setup actions included, is referenced like this: by the full commit SHA its version tag points to, with that tag in the comment. Look each one up when you write the workflow, never from memory: `gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`.
 
 Read the versions with a small script, `.github/scripts/feature-version.sh <feature> [<option>]`, where the option defaults to `version`. The file is JSONC and `jq` fails on comments, so the script drops whole-line comments first:
 
