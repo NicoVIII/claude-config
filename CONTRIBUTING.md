@@ -116,7 +116,11 @@ Then three registrations no check reminds you of:
   NuGet bump reaches it.
 - **A new top-level path needs its own `!/…` entry in `.gitignore`,** which is
   an allowlist, and so does a new file in `.claude/`. Anything beneath an
-  already-allowed directory such as `skills/` or `bin/` is tracked without one.
+  already-allowed directory such as `skills/` or `bin/` is tracked without one,
+  except for what is ignored again there: build output, meaning any `bin/` or
+  `obj/` folder below `skills/`, `bin/` or `lib/`, by the root `.gitignore`, and
+  `skills/synced/`, the state Claude Code writes there, by
+  [`skills/.gitignore`](skills/.gitignore).
 
 ## How a change lands
 
