@@ -12,3 +12,4 @@
 2026-11-28 · Administration · 1113 words · retro minor: skipped github.md did no harm and again had no log outcome (2nd sighting); deferred first sighting: an undecided rule has no evidence kind
 2026-11-28 · Administration · 1046 words · fix big: unread harmless standard logs as skipped, feeding the Up move; helped-note Untested mark dropped; promoted to Usable, footer removed
 2026-11-28 · Administration · 1101 words · fix big: Up move checks skipped/Ignored counts first and proposes standards-as-Agent-Skills (+ hook for harmful skips) over an import (no retro: design discussion after the #81 retros)
+2026-12-27 · claude-config · 1110 words · fix big: a repo's own AGENTS.md is offered for review where it has no CLAUDE.md to import it (no retro: prompt audit)

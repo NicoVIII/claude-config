@@ -9,7 +9,7 @@ Judge whether the instructions in context helped or misled this session's work, 
 
 The subject is the session's work done outside any skill. Friction that arose inside a skill run belongs to `/skill-retro` — name the skill, say to run that instead, and leave the friction out here. If the session did no work outside a skill, say so and stop.
 
-Before collecting evidence, ask whether this repo's instruction files are in scope: its `CLAUDE.md`, the `AGENTS.md` files it imports, and its docs. Ask every run — some projects want them reviewed, others don't. The global sources are always in scope:
+Before collecting evidence, ask whether this repo's instruction files are in scope: its `CLAUDE.md` with the `AGENTS.md` files it imports, or its `AGENTS.md` where it has no `CLAUDE.md`, and its docs. Ask every run — some projects want them reviewed, others don't. The global sources are always in scope:
 
 - `~/.claude/CLAUDE.md`
 - `~/.claude/references/*.md` and `~/.claude/standards/*.md` that the session actually read

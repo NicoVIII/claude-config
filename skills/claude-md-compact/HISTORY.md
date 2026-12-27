@@ -10,3 +10,4 @@
 2026-11-12 · claude-config · 1111 words · fix small: an empty pass says the growth script still reports over its trigger (no retro: follow-up to the standards session)
 2026-11-14 · claude-config · 1140 words · fix small: a rule moved into a standard is committed in the standards repo, with its pin in the CLAUDE.md commit (no retro: session that split standards/ into a submodule)
 2026-11-15 · claude-config · 1139 words · fix small: Untested mark on standard-as-destination no longer leans on "one standard exists": eight do, no run has moved a rule into one (no retro: #18 sweep)
+2026-12-27 · claude-config · 1154 words · fix big: a project's AGENTS.md counts as loading by itself where the project has no CLAUDE.md, so it is a valid destination without an import (no retro: prompt audit)
