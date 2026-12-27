@@ -16,7 +16,7 @@ fork it and make it yours.
 | [`verify-bump`](skills/verify-bump/SKILL.md) | Land a dependency bump that green CI alone doesn't prove safe. | Opus | 🟢 Usable |
 | [`groom`](skills/groom/SKILL.md) | Clear the dead and duplicated issues out of one repo's backlog. | Opus | 🟢 Usable |
 | [`scope-milestone`](skills/scope-milestone/SKILL.md) | Say what the next milestone promises, and which issues it needs. | Opus | 🟢 Usable |
-| [`review-branch`](skills/review-branch/SKILL.md) | Have a fresh Claude, DeepSeek and Kimi look for bugs in finished work before it lands. | Opus | 🚧 WIP |
+| [`review-branch`](skills/review-branch/SKILL.md) | Have a fresh Claude and Kimi look for bugs in finished work before it lands. | Opus | 🚧 WIP |
 | [`cut-release`](skills/cut-release/SKILL.md) | Decide whether a release is due and which version, then ship it and check what arrived. | Opus | 🧪 Experimental |
 | [`file-issue`](skills/file-issue/SKILL.md) | File an issue someone could start cold, or refine a rough one to that bar. | Opus | 🟢 Usable |
 | [`audit-standards`](skills/audit-standards/SKILL.md) | File issues where a repo, its code included, falls short of the standards. | Opus | 🟢 Usable |
@@ -90,9 +90,9 @@ flowchart LR
     reports the gaps, and `--fix` closes the ones with a single right answer
   - choosing what to start on → `/kickoff`
   - finished work, before it lands → `/review-branch`, which `CLAUDE.md`
-    starts by itself. DeepSeek and Kimi need
+    starts by itself. Kimi needs
     [OpenCode](https://opencode.ai) with an OpenCode Go plan, which sends the
-    committed code to them: only for your own public repos, and for a private
+    committed code to it: only for your own public repos, and for a private
     one after `git config review.openModels true` in it. Without OpenCode,
     Claude reviews alone
   - a finished milestone, or landed changes users don't have yet →
