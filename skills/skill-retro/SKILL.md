@@ -31,7 +31,7 @@ Present each finding as a concrete edit — quote current text, show the replace
 What counts as a finding:
 
 - Mark anything not backed by the transcript as speculative, and weigh what a finding costs in prose against the friction it prevents: if its absence changed no outcome this run and the rule is generic good practice rather than something this repo or this skill specifically gets wrong, it isn't a finding.
-- Friction the skill cannot fix — a broken devcontainer, an upstream tag that moves, a repo convention that no longer holds — is neither a finding nor a log line: file it as an issue on the repo under review and say you did.
+- Friction the skill cannot fix — a broken devcontainer, an upstream tag that moves, a repo convention that no longer holds — is neither a finding nor a log line: after the findings, propose it as an issue on the repo under review, and ask whether to file it.
 - Every numbered finding must carry an edit — a note with no edit goes in a sentence after the list, and an edit you have a case *against* stays numbered, the case argued inside the item.
 
 How each edit is written:

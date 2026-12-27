@@ -44,3 +44,4 @@
 2026-11-12 · claude-config · 1494 words · fix big: fix entries go in the log of every skill whose SKILL.md the retro edited, a skill that did not run getting the fix alone with its clause naming the source retro
 2026-11-22 · claude-config · 1515 words · fix small: commit step: the hook, not just check, is what a ~/.claude commit owes
 2026-12-11 · SimpleOptics · 1638 words · fix big: findings whose rule belongs in a standing instruction are checked against and logged to instructions-history.md, so sightings in skill runs and plain work add up; from a direct request, not a retro
+2026-12-27 · claude-config · 1643 words · fix big: friction the skill cannot fix is proposed as an issue and filed only once I agree (no retro: prompt audit)
