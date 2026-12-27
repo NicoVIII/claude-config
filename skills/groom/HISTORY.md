@@ -20,3 +20,4 @@
 2026-12-12 · devcontainer-features · 1397 words · fix small: trim Untested note dropped: refine trimmed a startable issue without reopening scope
 2026-12-12 · devcontainer-features · 1413 words · fix big: scope label of a foundation issue checked beside the type label, and created when the repo lacks it (standards#15)
 2026-12-12 · devcontainer-features · 1283 words · compacted: cut justifying clauses (ranking, cap, comment-under-body, trim origin, 1 KB history), the prioritize description, the age example and dependency test restated from github.md, and the bare not-yet-exercised list
+2026-12-27 · claude-config · 1299 words · fix big: ask issues get bullet points for my own answer instead of a drafted reply (no retro: prompt audit)
