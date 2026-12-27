@@ -76,6 +76,6 @@ On approval:
 
 Everything written to GitHub as prose ends with `🤖 Written by code assistant` on its own line. Closes, labels, and title and body edits carry their own authorship and need no marker.
 
-For `ask` issues, draft the reply and let me approve the wording. Never post one inside a batch.
+For `ask` issues, never post or draft a reply. Give me bullet points I can build my answer from: whether the issue still applies, with evidence, and what I could ask for or decide.
 
 Stop once the approved batches are applied. Do not start fixing an issue you just kept, and do not open new issues for work you noticed on the way — tell me instead.
