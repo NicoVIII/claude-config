@@ -40,3 +40,6 @@ Append-only log written by `/instructions-retro`, and by `/skill-retro` when a s
 - 2026-12-26 · .claude · standards/github.md · deferred · "other labels say where the work lands" excludes GitHub's default labels and the ones bots create (/audit-standards)
 - 2026-12-26 · .claude · standards/github.md · deferred · Labels wants AGENTS.md to say which type carries the scope labels, which Foundation scopes already says (/audit-standards)
 - 2026-12-26 · .claude · standards/repo-setup.md · deferred · "a linter where a good one exists" names no test for good (/audit-standards)
+- 2026-12-27 · advent-of-code · standards/github.md · fixed · "reads as currently true" applied to the session's own partial work; finished half cut from the issue's title and body
+- 2026-12-27 · advent-of-code · standards/testing.md · skipped · workflow change checked by hand (actionlint, SHA comparison) without reading it; no harm seen
+- 2026-12-27 · advent-of-code · AGENTS.md · helped · line on filling an empty docs/standards/ gave the fix when reading the standards failed
