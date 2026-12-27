@@ -49,7 +49,7 @@ let private pulls (repo: string) =
 
     rows, attention
 
-/// Only an issue someone else opened can put me on the hook, and who spoke last
+/// Only an issue another person opened can put me on the hook, and who spoke last
 /// needs the thread — updatedAt does not show it, since a label edit bumps that
 /// too. That costs one call per external issue, which is a handful.
 let private issues (me: string) (repo: string) =
@@ -62,7 +62,7 @@ let private issues (me: string) (repo: string) =
 
     let attention =
         rows
-        |> List.filter (fun issue -> issue.author.login <> me)
+        |> List.filter (fun issue -> issue.author.login <> me && not issue.author.isBot)
         |> List.map (fun issue ->
             let thread =
                 Gh.decode<Wire.IssueDetail>

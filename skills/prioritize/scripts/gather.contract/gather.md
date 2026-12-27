@@ -10,9 +10,9 @@ $ mkdir stub && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && export P
 
 ## The digest
 
-Bot PRs drop out unless failing, a running check is not a failure, an
-empty-string conclusion reads as in-progress, a commit status counts by its
-`state` like a check by its conclusion, alerts from every page are
+Bot PRs drop out unless failing, bot issues always do, a running check is not
+a failure, an empty-string conclusion reads as in-progress, a commit status
+counts by its `state` like a check by its conclusion, alerts from every page are
 counted by severity, high and critical ones raise a row naming their packages
 and the open PR that bumps one — by its title, or for a grouped bump by
 Dependabot's "Updates" line in its body — open `foundation` issues are spread
@@ -22,7 +22,7 @@ feature is a value rather than an error.
 ```scrut
 $ CLI_STUB="$TESTDIR/digest" "$TESTDIR/../gather.sh"
 REPO            PR  ISSUE  CI           ALERTS                    PUSHED
-me-user/alpha    6      3  in-progress  critical:1 high:2 low:1   2026-11-01
+me-user/alpha    6      4  in-progress  critical:1 high:2 low:1   2026-11-01
 me-user/beta     0      0  no-branch    disabled                  2026-10-02
 
 ATTENTION (everything else is cluster-line material)

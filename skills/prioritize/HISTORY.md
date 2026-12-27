@@ -9,3 +9,5 @@
 2026-12-11 · claude-config · 619 words · retro minor: failing-log kept only the generic "Execution failed!" lines, so a pnpm lockfile blocker on a security PR read as "couldn't tell"; also unpatched: drill-down triggers miss a single failing PR whose ranking turns on its cause
 2026-12-11 · claude-config · 565 words · fix big: gather raises an ATTENTION row per repo with high/critical alerts, naming packages and any open PR that bumps one; failing-log keeps 8 lines of lead-in before each match so a cause without "error" survives
 2026-12-12 · claude-config · 656 words · fix big: gather adds a FOUNDATION block spreading open foundation issues across repos by scope label (standards#15); Present states it in one line, not a weight
+2026-12-27 · claude-config · 656 words · retro minor: Renovate dependency dashboards surfaced as UNANSWERED issues, which Rank reads as people waiting; also unpatched: the quiet-day repo pick by PUSHED has no tie-break when several repos share the newest date
+2026-12-27 · claude-config · 656 words · fix small: gather keeps bot-opened issues out of ATTENTION, so a dependency dashboard is only counted
