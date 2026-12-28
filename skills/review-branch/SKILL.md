@@ -12,9 +12,9 @@ Scope: bugs the change introduces. Not style, naming or missing tests, and not a
 - **Skip the review** only when the whole diff is docs, comments, formatting, a dependency bump or generated code. When in doubt, review. A skip gets one line saying why.
 - **Commit first.** Reviewers see committed files only. Uncommitted work that belongs to the change is committed under the usual rules before going on.
 - **Pick the base:** the default branch, or, when handing over one step of a longer branch, the last commit I already reviewed.
-- **Kimi and Terra may see the code** only as below. Everything else gets the Claude review alone; say so in the report, and don't ask me to widen it.
-  - Both, if the repo is mine, public and not a fork. All three fields of this must fit, `owner` being the login `gh api user --jq .login` prints: `gh repo view "$(git remote get-url origin)" --json owner,visibility,isFork --jq '[.owner.login,.visibility,.isFork]|@tsv'`
-  - Kimi alone, if I allowed the repo in its local git config: `git config --get review.openModels` prints `true`. Only I decide that; never set it on your own.
+- **Kimi and Terra may see the code** only if one of these holds. Everything else gets the Claude review alone; say so in the report, and don't ask me to widen it.
+  - The repo is mine, public and not a fork. All three fields of this must fit, `owner` being the login `gh api user --jq .login` prints: `gh repo view "$(git remote get-url origin)" --json owner,visibility,isFork --jq '[.owner.login,.visibility,.isFork]|@tsv'`
+  - I allowed the repo in its local git config: `git config --get review.openModels` prints `true`. Only I decide that; never set it on your own.
 
 ## 2. Export the change
 

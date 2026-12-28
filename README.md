@@ -91,12 +91,12 @@ flowchart LR
   - choosing what to start on → `/kickoff`
   - finished work, before it lands → `/review-branch`, which `CLAUDE.md`
     starts by itself. Kimi needs
-    [OpenCode](https://opencode.ai) with an OpenCode Go plan, which sends the
-    committed code to it: only for your own public repos, and for a private
-    one after `git config review.openModels true` in it. GPT needs the
+    [OpenCode](https://opencode.ai) with an OpenCode Go plan, GPT the
     [Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli), logged
-    in, with Copilot Pro, and sees only your own public repos. Whichever is
-    missing is left out
+    in, with Copilot Pro; whichever is missing is left out. Both services get
+    the committed code: only of your own public repos, and of a private one
+    after `git config review.openModels true` in it. Turn off model training
+    in your Copilot settings before that
   - a finished milestone, or landed changes users don't have yet →
     `/cut-release`
   - issues that come out of the work → `/file-issue`, which also refines a

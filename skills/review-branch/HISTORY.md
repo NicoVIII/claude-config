@@ -5,3 +5,4 @@
 2026-12-27 · claude-config · 1124 words · fix big: DeepSeek dropped after 12 reviews without a finding of its own
 2026-12-28 · understaffed · 1171 words · run
 2026-12-28 · claude-config · 1197 words · fix big: GPT-6.1 Terra added as third reviewer after the benchmark
+2026-12-28 · claude-config · 1195 words · fix small: review.openModels covers Copilot too
