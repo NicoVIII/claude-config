@@ -3,3 +3,4 @@
 2026-12-26 · tcg-card-collector · 1171 words · created
 2026-12-27 · claude-config · 1171 words · run
 2026-12-27 · claude-config · 1124 words · fix big: DeepSeek dropped after 12 reviews without a finding of its own
+2026-12-28 · understaffed · 1171 words · run
