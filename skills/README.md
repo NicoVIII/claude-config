@@ -54,8 +54,8 @@ beside a skill is this config's own addition, see
 | [`pick-model`](pick-model/SKILL.md) | Pick the cheapest Claude model that still fits the task. | Sonnet | 🟢 Usable |
 | [`claude-md-compact`](claude-md-compact/SKILL.md) | Shrink `CLAUDE.md` when global preferences have accreted. | Opus | 🟢 Usable |
 
-Maturity: 🚧 WIP → 🧪 Experimental → 🟢 Usable → 🛡️ Battle-tested — judged
-from each skill's history log by `/skill-retro`; the promotion bars live in
+Maturity: 🚧 WIP → 🧪 Experimental → 🟢 Usable — judged from each skill's
+history log by `/skill-retro`; the promotion bars live in
 [`tools/skill-refiner`](../tools/skill-refiner/Maturity.fs).
 
 "Suggested model" is the model to *run* a skill with. Writing or refining a
@@ -133,10 +133,9 @@ flowchart LR
   that repo's `.claude/skills`.
 - **Refining after use** — below 🟢 Usable the skill's footer settles it: a
   run that met friction, or that you corrected, gets `/skill-retro` in the same
-  session; one that met none logs itself as a bare `run`. From 🟢 Usable up
-  there is no footer, and only a reviewed run counts toward 🛡️ Battle-tested —
-  run `/skill-retro` when a run felt off, or when you want the skill to earn
-  the top rung. When it
+  session; one that met none logs itself as a bare `run`. At 🟢 Usable
+  there is no footer, and nothing logs a run by itself: run `/skill-retro` when
+  a run felt off. When it
   reports the skill over the growth trigger, run `/skill-compact` as a separate
   pass.
 - **Project skills** work the same: run the commands from inside that repo, and
@@ -152,7 +151,8 @@ when a skill run's friction traces to one of these files, so a weakness seen
 once by each still counts as seen twice.
 
 Run `/claude-md-compact` when `~/.claude/tools/claude-md-growth.sh` reports
-`CLAUDE.md` over its trigger; `/instructions-retro` runs that check whenever it
-edits the file. The trigger is growth since the last pass, not size, because
-cutting alone does not hold the size down. Moving a rule that holds only for
-one kind of work into a standard does, and the pass proposes those moves too.
+`CLAUDE.md` over its trigger; the pre-commit hook runs that check on every
+commit that changes the file, and never blocks the commit. The trigger is
+growth since the last pass, not size, because cutting alone does not hold the
+size down. Moving a rule that holds only for one kind of work into a standard
+does, and the pass proposes those moves too.

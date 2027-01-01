@@ -20,12 +20,11 @@ let tests =
         [ test "accepts every event the log is written in" {
               // Arrange
               let cases =
-                  [ "retro clean", Retro Clean
+                  [ "retro ok", Retro(RetroVerdict.Ok None)
                     "run", Run
-                    "retro minor: footer placement guessed", Retro(Minor "footer placement guessed")
-                    "retro major: the run was aborted", Retro(Major "the run was aborted")
-                    "fix small: stale path corrected", Fix(Small, "stale path corrected")
-                    "fix big: the ladder rung was replaced", Fix(Big, "the ladder rung was replaced")
+                    "retro ok: footer placement guessed", Retro(RetroVerdict.Ok(Some "footer placement guessed"))
+                    "retro major: the run was aborted", Retro(RetroVerdict.Major "the run was aborted")
+                    "fix: stale path corrected", Fix "stale path corrected"
                     "compacted: merged the retraction rules", Compacted "merged the retraction rules" ]
 
               // Act & Assert — one table, so the failure names the row
@@ -33,15 +32,27 @@ let tests =
                   Expect.equal (parseChangeEvent text) (Some expected) $"'{text}' should parse"
           }
 
+          test "still reads the finer grades older entries are written in" {
+              // Arrange
+              let cases =
+                  [ "retro clean", Retro(RetroVerdict.Ok None)
+                    "retro minor: a clause", Retro(RetroVerdict.Ok(Some "a clause"))
+                    "fix small: a clause", Fix "a clause"
+                    "fix big: a clause", Fix "a clause" ]
+
+              // Act & Assert
+              for text, expected in cases do
+                  Expect.equal (parseChangeEvent text) (Some expected) $"'{text}' should parse"
+          }
+
           test "round-trips every event it can render" {
               // Arrange — one of each case; the clause is arbitrary
               let events =
-                  [ Retro Clean
+                  [ Retro(RetroVerdict.Ok None)
                     Run
-                    Retro(Minor "a clause")
-                    Retro(Major "a clause")
-                    Fix(Small, "a clause")
-                    Fix(Big, "a clause")
+                    Retro(RetroVerdict.Ok(Some "a clause"))
+                    Retro(RetroVerdict.Major "a clause")
+                    Fix "a clause"
                     Compacted "a clause" ]
 
               // Act & Assert — a writer the readers disagree with is the whole
@@ -53,8 +64,10 @@ let tests =
           test "rejects a clause-carrying event whose clause is empty" {
               // Arrange
               let cases =
-                  [ "retro minor: "
+                  [ "retro ok: "
+                    "retro minor: "
                     "retro major: "
+                    "fix: "
                     "fix small: "
                     "fix big: "
                     "compacted: "
@@ -82,7 +95,7 @@ let tests =
 
           test "rejects prose that merely mentions an event" {
               // Arrange — the shell version matched these inside unrelated text
-              let cases = [ "the run was clean"; "retro clean, mostly"; "bogus" ]
+              let cases = [ "the run was clean"; "retro ok, mostly"; "bogus" ]
 
               // Act & Assert
               for text in cases do
@@ -117,7 +130,7 @@ let lineTests =
         "parseLine"
         [ test "reads all four fields of an entry" {
               // Arrange
-              let line = "2026-07-25 · claude-config · 912 words · retro minor: a clause"
+              let line = "2026-07-25 · claude-config · 912 words · retro ok: a clause"
 
               // Act
               let entry = parseLine line
@@ -128,7 +141,7 @@ let lineTests =
                   { Date = DateOnly(2026, 7, 25)
                     Repo = "claude-config"
                     Words = 912
-                    Event = Change(Retro(Minor "a clause")) }
+                    Event = Change(Retro(RetroVerdict.Ok(Some "a clause"))) }
                   "the fields should survive the round trip"
           }
 
@@ -138,7 +151,7 @@ let lineTests =
                   [ { Date = DateOnly(2026, 7, 25)
                       Repo = "claude-config"
                       Words = 912
-                      Event = Change(Fix(Big, "a clause")) }
+                      Event = Change(Fix "a clause") }
                     { Date = DateOnly(2026, 7, 25)
                       Repo = "claude-config"
                       Words = 974
@@ -160,7 +173,7 @@ let lineTests =
               // Assert — the clause keeps the rest of the line, whole
               Expect.equal
                   entry.Event
-                  (Change(Retro(Major "chose reword · not removal")))
+                  (Change(Retro(RetroVerdict.Major "chose reword · not removal")))
                   "the separator belongs to the clause, not to a fifth field"
           }
 
@@ -182,10 +195,10 @@ let lineTests =
               // printed as reassuring news (a1d87eb).
               let cases =
                   [ "2026-07-25 · claude-config"
-                    "2026-13-99 · repo-a · 5 words · retro clean"
-                    "2026-07-25 · repo-a · lots words · retro clean"
-                    "2026-07-25 · repo-a · 0 words · retro clean"
-                    "2026-07-25 · repo-a · -5 words · retro clean"
+                    "2026-13-99 · repo-a · 5 words · retro ok"
+                    "2026-07-25 · repo-a · lots words · retro ok"
+                    "2026-07-25 · repo-a · 0 words · retro ok"
+                    "2026-07-25 · repo-a · -5 words · retro ok"
                     "2026-07-25 · repo-a · 5 words · sideways" ]
 
               // Act & Assert
@@ -201,7 +214,7 @@ let historyTests =
         [ test "reads the origin baseline out of the first line" {
               // Arrange
               let text =
-                  "# Skill History\n\n2026-01-01 · repo-a · 500 words · created\n2026-01-02 · repo-a · 520 words · retro clean\n"
+                  "# Skill History\n\n2026-01-01 · repo-a · 500 words · created\n2026-01-02 · repo-a · 520 words · retro ok\n"
 
               // Act
               let history = parseHistory text
@@ -217,7 +230,7 @@ let historyTests =
 
           test "tolerates a log that never recorded a creation" {
               // Arrange — a skill whose log predates creation seeding
-              let text = "# Skill History\n\n2026-01-01 · repo-a · 500 words · retro clean\n"
+              let text = "# Skill History\n\n2026-01-01 · repo-a · 500 words · retro ok\n"
 
               // Act
               let history = parseHistory text
@@ -231,7 +244,7 @@ let historyTests =
               // Arrange — creation is the origin baseline, so a later one is
               // either a mistake or a second origin, and neither has a meaning
               let text =
-                  "# Skill History\n\n2026-01-01 · repo-a · 500 words · retro clean\n2026-01-02 · repo-a · 520 words · created\n"
+                  "# Skill History\n\n2026-01-01 · repo-a · 500 words · retro ok\n2026-01-02 · repo-a · 520 words · created\n"
 
               // Act & Assert
               Expect.throwsT<SkillRefinerFailure>

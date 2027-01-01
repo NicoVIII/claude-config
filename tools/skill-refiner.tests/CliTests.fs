@@ -61,7 +61,7 @@ let private logTests =
                   // Arrange — a retro has now read that baseline, so it is load-bearing
                   root |> skill "demo" (words 42)
                   root |> skillRefiner [ "demo"; "log"; "creation" ] |> ignore
-                  root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ] |> ignore
+                  root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ] |> ignore
                   let before = root |> historyFile "demo"
 
                   // Act
@@ -79,14 +79,14 @@ let private logTests =
                   root |> skill "demo" "some prose"
 
                   // Act
-                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ]
+                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ]
 
                   // Assert
                   Expect.equal result.ExitCode 0 $"should succeed, said: {result.Stderr}"
 
                   Expect.stringContains
                       (root |> historyFile "demo" |> Option.defaultValue "")
-                      $"{today} · {sessionRepoName} · 2 words · retro clean"
+                      $"{today} · {sessionRepoName} · 2 words · retro ok"
                       "the entry carries today's date, the session repo and the file's size")
           }
 
@@ -97,13 +97,13 @@ let private logTests =
                   root |> logged "demo" [ "retro major: something went wrong" ]
 
                   // Act
-                  let result = root |> skillRefiner [ "demo"; "log"; "fix"; "big"; "replaced the ladder" ]
+                  let result = root |> skillRefiner [ "demo"; "log"; "fix"; "replaced the ladder" ]
 
                   // Assert
                   Expect.equal result.ExitCode 0 $"should succeed, said: {result.Stderr}"
                   let log = root |> historyFile "demo" |> Option.defaultValue ""
                   Expect.stringContains log "retro major: something went wrong" "the existing entry survives"
-                  Expect.stringContains log "· 2 words · fix big: replaced the ladder" "the new entry is appended")
+                  Expect.stringContains log "· 2 words · fix: replaced the ladder" "the new entry is appended")
           }
 
           test "writes the retro and the fix of one pass as two entries" {
@@ -115,19 +115,19 @@ let private logTests =
                   // Act — the retro is logged against the size the run ran at,
                   // the fix against the size the edit left behind
                   root
-                  |> skillRefiner [ "demo"; "log"; "retro"; "minor"; "footer placement guessed" ]
+                  |> skillRefiner [ "demo"; "log"; "retro"; "ok"; "footer placement guessed" ]
                   |> ignore
 
                   root |> skill "demo" (words 14)
 
                   let result =
-                      root |> skillRefiner [ "demo"; "log"; "fix"; "small"; "footer placement pinned" ]
+                      root |> skillRefiner [ "demo"; "log"; "fix"; "footer placement pinned" ]
 
                   // Assert
                   Expect.equal result.ExitCode 0 $"should succeed, said: {result.Stderr}"
                   let log = root |> historyFile "demo" |> Option.defaultValue ""
-                  Expect.stringContains log "· 10 words · retro minor: footer placement guessed" "the run's own size"
-                  Expect.stringContains log "· 14 words · fix small: footer placement pinned" "and the edit's")
+                  Expect.stringContains log "· 10 words · retro ok: footer placement guessed" "the run's own size"
+                  Expect.stringContains log "· 14 words · fix: footer placement pinned" "and the edit's")
           }
 
           test "measures the SKILL.md itself rather than trusting a number it was handed" {
@@ -160,8 +160,8 @@ let private logTests =
                   root |> loggedSized "demo" [ 100, "created" ]
 
                   // Act
-                  let fix = root |> skillRefiner [ "demo"; "log"; "fix"; "small"; "trimmed the ladder" ]
-                  let retro = root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ]
+                  let fix = root |> skillRefiner [ "demo"; "log"; "fix"; "trimmed the ladder" ]
+                  let retro = root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ]
 
                   // Assert
                   Expect.equal fix.ExitCode 0 $"should succeed, said: {fix.Stderr}"
@@ -184,7 +184,7 @@ let private logTests =
                   root |> bareSkill "demo"
 
                   // Act
-                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ]
+                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ]
 
                   // Assert
                   Expect.equal result.ExitCode 1 "should fail cleanly rather than record an unmeasured run"
@@ -203,7 +203,7 @@ let private logTests =
                   // Assert
                   Expect.equal result.ExitCode 1 "an unknown grade is refused"
                   Expect.stringContains result.Stderr "usage:" "the message spells out the accepted forms"
-                  Expect.stringContains result.Stderr "minor" "naming the grades that exist"
+                  Expect.stringContains result.Stderr "ok [clause] | major" "naming the grades that exist"
                   Expect.isNone (root |> historyFile "demo") "and nothing is written")
           }
 
@@ -214,7 +214,7 @@ let private logTests =
                   root |> skill "demo" "some prose"
 
                   // Act
-                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "minor"; "   " ]
+                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "ok"; "   " ]
 
                   // Assert
                   Expect.equal result.ExitCode 1 "a blank clause is refused"
@@ -227,7 +227,7 @@ let private logTests =
                   // Arrange — no skill created
 
                   // Act
-                  let result = root |> skillRefiner [ "ghost"; "log"; "retro"; "clean" ]
+                  let result = root |> skillRefiner [ "ghost"; "log"; "retro"; "ok" ]
 
                   // Assert
                   Expect.equal result.ExitCode 1 "should fail"
@@ -245,7 +245,7 @@ let private maturityTests =
                   root |> skill "demo" (words 100)
 
                   root
-                  |> logged "demo" [ "created"; "fix big: replaced the ladder"; "compacted: cut it back" ]
+                  |> logged "demo" [ "created"; "fix: replaced the ladder"; "compacted: cut it back" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
@@ -267,53 +267,33 @@ let private maturityTests =
                   root |> skill "demo" (words 100)
 
                   root
-                  |> logged "demo" [ "retro clean"; "retro major: broke"; "retro minor: tweak"; "retro clean" ]
+                  |> logged "demo" [ "retro ok"; "retro major: broke"; "retro ok: tweak"; "retro ok" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
 
                   // Assert
                   Expect.stringContains result.Stdout "4 runs" "every run counts toward the total"
-                  Expect.stringContains result.Stdout "2 since the last major retro" "the streak restarts at the major"
-                  Expect.stringContains result.Stdout "2 reviewed since the last big fix" "and so does the stable count")
+                  Expect.stringContains result.Stdout "2 since the last major retro" "the streak restarts at the major")
           }
 
-          test "a big fix leaves the Usable streak standing and ends the stable one" {
+          test "an edit leaves the Usable streak standing" {
               withRoot (fun root ->
                   // Arrange — the edit replaced a mechanism, so the runs before
                   // it no longer vouch for the text; they still vouch for the
-                  // outcomes, which is all 🟢 Usable claims. Wiring fix size
-                  // to that streak kept every skill below Usable.
+                  // outcomes, which is all 🟢 Usable claims. Ending the streak
+                  // at an edit kept every skill below Usable (2ab82ad).
                   root |> skill "demo" (words 100)
 
                   root
-                  |> logged "demo" [ "retro clean"; "retro clean"; "fix big: replaced the ladder"; "retro clean" ]
+                  |> logged "demo" [ "retro ok"; "retro ok"; "fix: replaced the ladder"; "retro ok" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
 
                   // Assert
                   Expect.stringContains result.Stdout "3 runs" "the runs themselves are still on record"
-                  Expect.stringContains result.Stdout "3 since the last major retro" "and all three still count toward Usable"
-                  Expect.stringContains result.Stdout "1 reviewed since the last big fix" "only the top rung starts over at the fix")
-          }
-
-          test "a small fix is transparent to both streaks" {
-              withRoot (fun root ->
-                  // Arrange — wording moved, the procedure did not, so the run
-                  // before the fix exercised the same mechanism as the run
-                  // after it. This is what the small/big judgement is for.
-                  root |> skill "demo" (words 100)
-
-                  root
-                  |> logged "demo" [ "retro clean"; "fix small: stale path corrected"; "retro minor: tweak" ]
-
-                  // Act
-                  let result = root |> skillRefiner [ "demo"; "maturity" ]
-
-                  // Assert
-                  Expect.stringContains result.Stdout "2 since the last major retro" "the small fix is transparent to this streak"
-                  Expect.stringContains result.Stdout "2 reviewed since the last big fix" "and to the one above it")
+                  Expect.stringContains result.Stdout "3 since the last major retro" "and all three still count toward Usable")
           }
 
           test "logs a run nobody reviewed as a bare event" {
@@ -351,105 +331,54 @@ let private maturityTests =
               withRoot (fun root ->
                   // Arrange
                   root |> skill "demo" (words 100)
-                  root |> logged "demo" [ "run"; "retro minor: tweak"; "run" ]
+                  root |> logged "demo" [ "run"; "retro ok: tweak"; "run" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
 
                   // Assert
-                  Expect.stringContains result.Stdout "🟢 Usable" "three runs without a major clear the bar, reviewed or not"
-                  Expect.stringContains result.Stdout "1 reviewed since the last big fix" "only the retro is a reviewed run")
+                  Expect.stringContains result.Stdout "🟢 Usable" "three runs without a major clear the bar, reviewed or not")
           }
 
-          test "keeps unreviewed runs out of the Battle-tested count" {
+          test "reaches Usable at three runs since the last major retro, and names no rung above" {
               withRoot (fun root ->
-                  // Arrange — six runs across two repos, but only four of them
-                  // reviewed: nobody looked at whether the text held for the rest
+                  // Arrange — a finding does not break the streak
                   root |> skill "demo" (words 100)
 
                   root
-                  |> loggedIn
+                  |> logged "demo" [ "retro major: broke"; "retro ok"; "retro ok: tweak"; "retro ok" ]
+
+                  // Act
+                  let result = root |> skillRefiner [ "demo"; "maturity" ]
+
+                  // Assert
+                  Expect.stringContains result.Stdout "🟢 Usable" "three since the major clears the bar"
+                  Expect.isFalse (result.Stdout.Contains "needs ~") "and it is the top of the ladder")
+          }
+
+          test "rates a log written in the finer grades it replaced" {
+              withRoot (fun root ->
+                  // Arrange — entries are never rewritten, so every log from
+                  // before 2027 still holds these
+                  root |> skill "demo" (words 100)
+
+                  root
+                  |> logged
                       "demo"
-                      [ "repo-a", "retro clean"
-                        "repo-a", "retro minor: tweak"
-                        "repo-a", "run"
-                        "repo-b", "retro clean"
-                        "repo-b", "run"
-                        "repo-b", "retro minor: tweak" ]
+                      [ "retro major: broke"
+                        "fix big: replaced the ladder"
+                        "retro clean"
+                        "retro minor: tweak"
+                        "fix small: stale path corrected"
+                        "retro minor: tweak" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
 
                   // Assert
-                  Expect.stringContains result.Stdout "log supports 🟢 Usable" "four reviewed runs fall short of the top rung"
-                  Expect.stringContains result.Stdout "6 runs; 6 since the last major retro" "all six still count as runs"
-                  Expect.stringContains result.Stdout "4 reviewed since the last big fix" "and only the retros as reviewed")
-          }
-
-          test "reaches Usable at three clean-or-minor runs since the last reset" {
-              withRoot (fun root ->
-                  // Arrange — a minor does not break the streak
-                  root |> skill "demo" (words 100)
-
-                  root
-                  |> logged "demo" [ "retro major: broke"; "retro clean"; "retro minor: tweak"; "retro clean" ]
-
-                  // Act
-                  let result = root |> skillRefiner [ "demo"; "maturity" ]
-
-                  // Assert
-                  Expect.stringContains result.Stdout "🟢 Usable" "three since the major clears the bar")
-          }
-
-          test "reaches Battle-tested on five good runs against unmoved text across repos" {
-              withRoot (fun root ->
-                  // Arrange — five clean-or-minor runs spread over two repos,
-                  // with a wording fix in between: minors and small fixes are
-                  // the normal texture of a good run, and demanding strictly
-                  // clean runs against untouched text was a bar no skill ever
-                  // cleared
-                  root |> skill "demo" (words 100)
-
-                  root
-                  |> loggedIn
-                      "demo"
-                      [ "repo-a", "retro clean"
-                        "repo-a", "retro minor: tweak"
-                        "repo-a", "fix small: stale path corrected"
-                        "repo-a", "retro minor: tweak"
-                        "repo-b", "retro clean"
-                        "repo-b", "retro minor: tweak" ]
-
-                  // Act
-                  let result = root |> skillRefiner [ "demo"; "maturity" ]
-
-                  // Assert
-                  Expect.stringContains result.Stdout "🛡️ Battle-tested" "five good runs across two repos is the top rung"
-                  Expect.stringContains result.Stdout "across 2 repos" "the repo count comes from the stable runs")
-          }
-
-          test "drops the repo spread when no run has happened since the last big fix" {
-              withRoot (fun root ->
-                  // Arrange — three repos on record, but the trailing big fix
-                  // leaves no stable run for the spread to describe
-                  root |> skill "demo" (words 100)
-
-                  root
-                  |> loggedIn
-                      "demo"
-                      [ "repo-a", "retro clean"
-                        "repo-b", "retro minor: tweak"
-                        "repo-c", "fix big: replaced the ladder" ]
-
-                  // Act
-                  let result = root |> skillRefiner [ "demo"; "maturity" ]
-
-                  // Assert
-                  Expect.stringContains result.Stdout "0 reviewed since the last big fix" "the big fix ends the stable streak"
-
-                  Expect.isFalse
-                      (result.Stdout.Contains "repos)")
-                      "a zero spread reads as a count of the whole log, so it goes unsaid")
+                  Expect.equal result.ExitCode 0 $"should succeed, said: {result.Stderr}"
+                  Expect.stringContains result.Stdout "log supports 🟢 Usable" "clean and minor both count as ok"
+                  Expect.stringContains result.Stdout "4 runs; 3 since the last major retro" "and neither fix is a run")
           }
 
           test "reports the README's claim beside the rating the log supports" {
@@ -483,7 +412,7 @@ let private maturityTests =
                   // Arrange — three clean runs against a row nobody promoted yet
                   root |> skill "demo" (words 100)
                   root |> listed "demo" "🧪 Experimental"
-                  root |> logged "demo" [ "retro clean"; "retro clean"; "retro clean" ]
+                  root |> logged "demo" [ "retro ok"; "retro ok"; "retro ok" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
@@ -502,7 +431,7 @@ let private maturityTests =
                   // Arrange — one clean run, and a row that already agrees
                   root |> skill "demo" (words 100)
                   root |> listed "demo" "🧪 Experimental"
-                  root |> logged "demo" [ "retro clean" ]
+                  root |> logged "demo" [ "retro ok" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
@@ -602,7 +531,7 @@ let private ratioTests =
                   // makes a first draft an anchor here where a first commit was
                   // not one
                   root |> skill "demo" (words 100)
-                  root |> loggedSized "demo" [ 50, "created"; 80, "retro clean" ]
+                  root |> loggedSized "demo" [ 50, "created"; 80, "retro ok" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "ratio" ]
@@ -634,7 +563,7 @@ let private ratioTests =
                   |> loggedSized
                       "demo"
                       [ 100, "created"
-                        120, "retro minor: footer placement guessed"
+                        120, "retro ok: footer placement guessed"
                         90, "compacted: merged the retraction rules" ]
 
                   // Act
@@ -646,7 +575,7 @@ let private ratioTests =
 
                   Expect.stringContains
                       result.Stdout
-                      "retro minor · 120 words (+20) — footer placement guessed"
+                      "retro ok · 120 words (+20) — footer placement guessed"
                       "a rise is attributed to the entry whose clause explains it"
 
                   Expect.stringContains
@@ -814,7 +743,7 @@ let private treeTests =
                   // Arrange — one run logged, and only the config root has a
                   // README, which must not be consulted for a project skill
                   root |> projectSkill "demo" (words 100)
-                  root |> projectLogged "demo" [ "retro clean" ]
+                  root |> projectLogged "demo" [ "retro ok" ]
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
@@ -835,7 +764,7 @@ let private treeTests =
               withRoot (fun root ->
                   // Arrange — the project's table overclaims
                   root |> projectSkill "demo" (words 100)
-                  root |> projectLogged "demo" [ "retro clean" ]
+                  root |> projectLogged "demo" [ "retro ok" ]
                   root |> projectListed "demo" "🟢 Usable"
 
                   // Act
@@ -922,7 +851,7 @@ let private treeTests =
                   // Arrange — a logged run in a project that has never had a
                   // table, so the one it is rated against is the seeded one
                   root |> projectSkill "demo" (words 100)
-                  root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ] |> ignore
+                  root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ] |> ignore
 
                   // Act
                   let result = root |> skillRefiner [ "demo"; "maturity" ]
@@ -1011,7 +940,7 @@ let private treeTests =
                   // Arrange — the row exists only in the worktree's table, so
                   // finding it proves which file was read
                   root |> skill "demo" (words 100)
-                  root |> logged "demo" [ "retro clean" ]
+                  root |> logged "demo" [ "retro ok" ]
                   let worktree = root |> configWorktree
                   listedIn worktree "demo" "🟢 Usable"
 
@@ -1032,7 +961,7 @@ let private treeTests =
 
                   // Act — twice, since the second write is the one that would overwrite
                   root |> skillRefiner [ "demo"; "log"; "creation" ] |> ignore
-                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ]
+                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ]
 
                   // Assert
                   Expect.equal result.ExitCode 0 $"should succeed, said: {result.Stderr}"
@@ -1051,7 +980,7 @@ let private treeTests =
                   root |> projectSkill "demo" (words 7)
 
                   // Act
-                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "clean" ]
+                  let result = root |> skillRefiner [ "demo"; "log"; "retro"; "ok" ]
 
                   // Assert
                   Expect.equal result.ExitCode 0 $"should succeed, said: {result.Stderr}"
@@ -1084,8 +1013,9 @@ let private dispatchTests =
                         [ "demo" ]
                         [ "demo"; "log" ]
                         [ "demo"; "log"; "retro" ]
-                        [ "demo"; "log"; "retro"; "minor" ]
-                        [ "demo"; "log"; "fix"; "small" ]
+                        [ "demo"; "log"; "retro"; "major" ]
+                        [ "demo"; "log"; "fix" ]
+                        [ "demo"; "log"; "fix"; "small"; "the retired form" ]
                         [ "demo"; "log"; "compacted" ]
                         [ "demo"; "maturity"; "extra" ] ]
 

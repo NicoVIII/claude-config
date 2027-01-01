@@ -65,7 +65,7 @@ Append one line per finding to the sighting log — applied, declined, or deferr
 - 2026-10-23 · <repo> · <source file> · <fixed|declined|deferred|helped|skipped|clean> · <mechanism in a few words>
 ```
 
-`<repo>` is the basename of `git rev-parse --show-toplevel` in the session's working directory. The log is append-only: fix an uncommitted line in place, and leave committed lines as they are.
+`<repo>` is the name `skill-refiner` logs: `basename -s .git "$(git remote get-url origin)"` in the session's working directory, or the toplevel directory's name where there is no `origin`. The log is append-only: fix an uncommitted line in place, and leave committed lines as they are.
 
 Then make the edits and commit each repo separately:
 
@@ -74,4 +74,4 @@ Then make the edits and commit each repo separately:
 - Memory files are untracked — edit them and don't commit.
 - A project repo — its own commit, under its own checks and commit conventions. Never push.
 
-After editing `~/.claude/CLAUDE.md`, run `~/.claude/tools/claude-md-growth.sh`. When it reports the file over the trigger, suggest `/claude-md-compact` as a separate pass.
+Committing an edit to `~/.claude/CLAUDE.md` prints how far the file has grown. When that is over the trigger, suggest `/claude-md-compact` as a separate pass.

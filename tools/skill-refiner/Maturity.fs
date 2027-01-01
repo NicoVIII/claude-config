@@ -1,28 +1,21 @@
 /// Rating a skill from its history log.
 ///
-/// Counting entries by event and repo is mechanical, so it lives here rather
-/// than in SKILL.md prose. The one judgement involved — whether an edit
-/// invalidated the runs before it — is recorded when the edit is made, as a big
-/// fix, so the ladder can read it.
+/// Counting entries by event is mechanical, so it lives here rather than in
+/// SKILL.md prose.
 ///
 /// Demotion needs no separate rule: a major retro ends the trailing streak,
-/// which drops the log-derived rating on its own. A big fix does not: 🟢 Usable
-/// is a claim about outcomes, and the runs before a rewrite still had theirs.
-/// Fix size only reaches the top rung, which is a claim about text stability:
-/// 🛡️ Battle-tested means the mechanism has not moved for five good runs in more
-/// than one repo, so a big fix drops a skill to 🟢 Usable and a major retro to
-/// 🧪 Experimental.
+/// which drops the log-derived rating on its own. An edit does not: 🟢 Usable is
+/// a claim about outcomes, and the runs before a rewrite still had theirs.
 ///
-/// A run logged without a review counts toward 🟢 Usable and no further. That
-/// rung asks whether the skill gets used without going badly, which an
-/// executor reporting no friction can speak to; 🛡️ Battle-tested asks whether
-/// the text held up under review, which it cannot.
+/// A run logged without a review counts like a reviewed one. The rung asks
+/// whether the skill gets used without going badly, which an executor reporting
+/// no friction can speak to.
 ///
-/// Two stricter bars were tried and are ruled out. Requiring clean grades: a
-/// retro's cost axis always finds a minor, so no skill ever qualified — which
-/// is why clean and minor count alike everywhere below. Letting a big fix end
-/// the 🟢 Usable streak: deferred findings land as added steps, so a skill in
-/// the loop took one every other run and none held the rung.
+/// A rung above 🟢 Usable was tried and is ruled out. 🛡️ Battle-tested claimed the
+/// text had held still through five reviewed runs, and needed every edit graded
+/// small or big to say so. No skill ever reached it, because nearly every review
+/// ends in an edit. Grading clean runs apart from minor ones went with it:
+/// nothing ever read the difference.
 module Maturity
 
 open Domain
@@ -31,21 +24,18 @@ type Rating =
     | Wip
     | Experimental
     | Usable
-    | BattleTested
 
 let private label rating =
     match rating with
     | Wip -> "🚧 WIP"
     | Experimental -> "🧪 Experimental"
     | Usable -> "🟢 Usable"
-    | BattleTested -> "🛡️ Battle-tested"
 
 let private nextBar rating =
     match rating with
     | Wip -> Some "🧪 Experimental needs one run logged"
     | Experimental -> Some "🟢 Usable needs ~3 runs since the last major retro"
-    | Usable -> Some "🛡️ Battle-tested needs ~5 reviewed runs since the last major retro or big fix, across 2+ repos"
-    | BattleTested -> None
+    | Usable -> None
 
 /// Which side of 🟢 Usable a rating sits on. The feedback footer is carried
 /// below it and dropped from there up, so only a crossing edits the SKILL.md.
@@ -53,13 +43,12 @@ let private carriesFooter rating =
     match rating with
     | Wip
     | Experimental -> true
-    | Usable
-    | BattleTested -> false
+    | Usable -> false
 
 /// The README's cell read back as a rung, or None for one this does not
 /// recognise — an unlisted skill, or a cell somebody hand-wrote.
 let private ratingOf (claimed: string) =
-    [ Wip; Experimental; Usable; BattleTested ]
+    [ Wip; Experimental; Usable ]
     |> List.tryFind (fun rating -> label rating = claimed)
 
 /// What the SKILL.md is supposed to end with at this rating, for the cases
@@ -100,12 +89,7 @@ let private readmeEdit (claim: Layout.Claim) rating =
 type private Counts =
     { Runs: int
       /// Runs since the last major retro.
-      Streak: int
-      /// Reviewed runs since the last major retro or big fix — the tail of
-      /// `Streak` the text has stood still for, less the runs nobody reviewed.
-      /// A minor and a small fix break neither.
-      Stable: int
-      Repos: int }
+      Streak: int }
 
 /// A run happened: the skill was used, reviewed or not. A fix records an edit
 /// and a compaction a baseline; both share the log without being runs, and counting
@@ -117,41 +101,15 @@ let private isRun (entry: Entry<ChangeEvent>) =
     | Fix _ -> false
     | Compacted _ -> false
 
-/// The runs a retro looked at. Only these vouch for the text, so only these
-/// reach the top rung and its repo spread.
-let private isReviewed (entry: Entry<ChangeEvent>) =
-    match entry.Event with
-    | Retro _ -> true
-    | Run -> false
-    | Fix _ -> false
-    | Compacted _ -> false
-
 /// What leaves the 🟢 Usable streak standing: only a major retro ends it — the
-/// run went badly, and that is the one thing this rung is about. A fix of
-/// either size is transparent here, a compaction moves no rule, and whether a
-/// rewrite left the text unproven is `survivesStable`'s question.
+/// run went badly, and that is the one thing this rung is about. An edit is
+/// transparent here, and a compaction moves no rule.
 let private survivesStreak (entry: Entry<ChangeEvent>) =
     match entry.Event with
-    | Retro Clean
-    | Retro(Minor _) -> true
-    | Retro(Major _) -> false
+    | Retro(RetroVerdict.Ok _) -> true
+    | Retro(RetroVerdict.Major _) -> false
     | Run -> true
-    | Fix(Small, _)
-    | Fix(Big, _) -> true
-    | Compacted _ -> true
-
-/// Stricter by exactly one event: a big fix replaced a mechanism, so the runs
-/// before it never exercised what runs now. This is the only place fix size is
-/// read, and what the small/big judgement in `/skill-retro` exists for. A small
-/// fix moved wording, not procedure, and stays transparent.
-let private survivesStable (entry: Entry<ChangeEvent>) =
-    match entry.Event with
-    | Retro Clean
-    | Retro(Minor _) -> true
-    | Retro(Major _) -> false
-    | Run -> true
-    | Fix(Small, _) -> true
-    | Fix(Big, _) -> false
+    | Fix _ -> true
     | Compacted _ -> true
 
 /// The events are read oldest-to-newest, so they are reversed once here for the
@@ -159,30 +117,16 @@ let private survivesStable (entry: Entry<ChangeEvent>) =
 /// never reaches this: it is not a change at all.
 let private count (entries: Entry<ChangeEvent> list) =
     let newestFirst = List.rev entries
-    let stable = newestFirst |> List.takeWhile survivesStable |> List.filter isReviewed
 
     { Runs = entries |> List.filter isRun |> List.length
-      Streak = newestFirst |> List.takeWhile survivesStreak |> List.filter isRun |> List.length
-      Stable = List.length stable
-      Repos = stable |> List.map (fun entry -> entry.Repo) |> List.distinct |> List.length }
+      Streak = newestFirst |> List.takeWhile survivesStreak |> List.filter isRun |> List.length }
 
 let private rate counts =
     if counts.Runs = 0 then Wip
-    elif counts.Stable >= 5 && counts.Repos >= 2 then BattleTested
     elif counts.Streak >= 3 then Usable
     else Experimental
 
 let private plural count singular many = if count = 1 then singular else many
-
-/// The repo spread qualifies the stable runs and reaches no further, so with
-/// none of those it can only read zero — which a reader takes for a count of
-/// the whole log, and every skill whose last entry is a big fix shows it.
-let private stableClause counts =
-    if counts.Stable = 0 then
-        "0 reviewed since the last big fix"
-    else
-        let repos = plural counts.Repos "repo" "repos"
-        $"%d{counts.Stable} reviewed since the last big fix, across %d{counts.Repos} {repos}"
 
 /// A log with no runs in it cannot argue with the README. Both a skill nobody
 /// has run yet and one whose evidence was discarded (e976e0c) rate 🚧 WIP, and
@@ -214,11 +158,10 @@ let run (skill: string) =
     printfn "%s" (claimLine skill claim counts rating)
 
     printfn
-        "  %d %s; %d since the last major retro (%s)"
+        "  %d %s; %d since the last major retro"
         counts.Runs
         (plural counts.Runs "run" "runs")
         counts.Streak
-        (stableClause counts)
 
     // An unbacked claim is not a contradicted one, so a runless log proposes no
     // edit either — `claimLine` has already said to leave the row alone. A

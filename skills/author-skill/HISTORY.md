@@ -12,3 +12,4 @@
 2026-11-22 · Administration · 1354 words · retro minor: edit mode named no log event and its creation-only list omitted log creation (fixed); deferred, first sighting: review gate vs. an already-approved edit, committed before showing path and summary
 2026-11-22 · Administration · 1294 words · fix big: edit mode now lists log creation as creation-only and names the fix entry an edit logs; footer removed on reaching Usable
 2026-11-22 · claude-config · 1325 words · fix small: commit step: the hook, not just check, is what a ~/.claude commit owes
+2027-01-01 · claude-config · 1299 words · fix: an edit is logged without a size, as skill-retro no longer grades one (no retro: review of the skill loop)

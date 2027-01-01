@@ -94,6 +94,11 @@ contract: (require "scrut")
     scrut test skills/merge-bumps/scripts/survey.contract
     scrut test skills/audit-standards/scripts/repo-settings.contract
 
+# Say how far CLAUDE.md has grown since its last compaction. It is a
+# report, so the hook calls it and `check` does not.
+claude-md-growth:
+    tools/claude-md-growth.sh .
+
 # The single entry point lefthook and CI both call, so neither can drift from
 # the other. Add new checks here, never to the workflow.
 #
