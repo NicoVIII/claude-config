@@ -11,3 +11,5 @@
 2026-12-12 · claude-config · 1276 words · fix small: a docs/standards bump is handed to audit-standards, never merged
 2027-01-01 · claude-config · 1706 words · fix big: renamed from merge-dependabot; takes Renovate PRs, holds a lockfile refresh back until its versions are 7 days old, and treats a widened range as unverified unless the lockfile moved (#34)
 2027-01-01 · claude-config · 1738 words · fix big: superseded-by, which Unstick closes on, needs a PR that covers every bump, and a major no longer replaces a minor or a patch
+2027-01-01 · actions · 1849 words · retro major: rule 1 read a lockfile-only Dependabot security fix of a transitive package (minimatch) as stale and held it back, and the run then advised waiting out the 7 days a security fix is meant to skip; deferred first sighting: REFRESH=unknown is decided before the major rule, so a major devcontainer feature bump is labelled only age unknown
+2027-01-01 · actions · 1849 words · fix big: the survey names each bump a lock-only Dependabot diff does not hold, and only that makes a PR stale, where any lock-only one was; an ordinary bump is never held back for its age, a security fix included

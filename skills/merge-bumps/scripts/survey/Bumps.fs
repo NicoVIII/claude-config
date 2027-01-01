@@ -106,6 +106,39 @@ let worst (bumps: Bump list) =
     |> Option.map (fun bump -> bump.level)
     |> Option.defaultValue (Unclear "no bump found in the body or title")
 
+/// Whether a line names this version, and not one it is only a part of: 1.2.1
+/// stands inside 11.2.1 and 1.2.10. A suffix is let through, 1.2.1-beta with it:
+/// Bundler writes a precompiled gem as 1.2.1-x86_64-linux.
+let private names (version: string) (line: string) =
+    Regex.IsMatch(line, $@"(?<![0-9.]){Regex.Escape(bare version)}(?![0-9A-Za-z]|\.[0-9])")
+
+let private namesAnyVersion (line: string) = Regex.IsMatch(line, @"[0-9]\.[0-9]")
+
+/// The bumps the diff does not hold. A Dependabot body can name a bump the
+/// committed diff no longer contains (fd9763a). Judged by the version alone:
+/// several lockfiles put the package's name on another line, which the diff then
+/// shows as unchanged or not at all. What has no comparable version is left out:
+/// its level flags it, and a lockfile writes a commit longer than the body does.
+let missingFrom (diff: string) (bumps: Bump list) =
+    let changed (sign: char) =
+        diff.Split '\n'
+        |> Array.filter (fun line -> line.StartsWith sign && not (line.StartsWith $"{String(sign, 3)} "))
+
+    let added = changed '+'
+    let removed = changed '-'
+
+    /// The fixed version was in the lockfile already, so the vulnerable copy
+    /// only goes away.
+    let dropped (bump: Bump) =
+        not (Array.exists namesAnyVersion added)
+        && Array.exists (names bump.fromVersion) removed
+
+    bumps
+    |> List.filter (fun bump ->
+        not bump.level.IsUnclear
+        && not (Array.exists (names bump.toVersion) added)
+        && not (dropped bump))
+
 /// Whether moving to `target` replaces moving from `from` to `our`. A major
 /// replaces only another major: the smaller step stays wanted however the major
 /// turns out. Judged by the first number, as Dependabot sorts its groups, and

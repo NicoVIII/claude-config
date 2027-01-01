@@ -1,0 +1,6 @@
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -660,1 +660,1 @@ packages:
+-  minimatch@11.0.13:
++  minimatch@11.0.31:

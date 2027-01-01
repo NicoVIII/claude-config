@@ -225,4 +225,51 @@ let tests =
 
               // Act & Assert
               Expect.equal (Bumps.supersededBy [ 131, theirs ] ours) None "different dependency"
+          }
+
+          test "misses only the bumps a diff does not hold" {
+              // Arrange — the old version, context and file names are no evidence
+              let bumps =
+                  Bumps.parse "Updates `minimatch` from 11.0.13 to 11.0.31\nUpdates `semver` from 7.8.6 to 7.8.7" ""
+
+              let diff =
+                  "+++ b/7.8.7/pnpm-lock.yaml\n-  minimatch@11.0.13:\n+  minimatch@11.0.31:\n   semver@7.8.7:"
+
+              // Act
+              let missing = Bumps.missingFrom diff bumps
+
+              // Assert
+              Expect.equal (missing |> List.map (fun bump -> bump.name)) [ "semver" ] "only semver is not added"
+          }
+
+          test "takes no longer version for the one it contains" {
+              // Arrange
+              let bumps = Bumps.parse "Updates `axios` from 1.2.0 to v1.2.1" ""
+              let isMissing added = not (List.isEmpty (Bumps.missingFrom $"+{added}" bumps))
+
+              // Act & Assert
+              for other in [ "axios@11.2.1"; "axios@1.2.10"; "axios@1.2.1.4" ] do
+                  Expect.isTrue (isMissing other) other
+
+              for same in [ "axios@1.2.1:"; "axios v1.2.1 h1:x"; "\"1.2.1\""; "axios-1.2.1.tgz"; "axios (1.2.1-x86_64-linux)" ] do
+                  Expect.isFalse (isMissing same) same
+          }
+
+          test "holds a fix that only drops the old copy" {
+              // Arrange — npm removes a nested copy; the fixed one stands elsewhere
+              let bumps = Bumps.parse "Updates `minimatch` from 3.0.4 to 3.1.2" ""
+              let dropsOld = "-      \"version\": \"3.0.4\",\n-    },\n+    }"
+
+              // Act & Assert
+              Expect.isEmpty (Bumps.missingFrom dropsOld bumps) "the old copy is gone"
+              Expect.isNonEmpty (Bumps.missingFrom (dropsOld + "\n+  \"version\": \"3.0.9\"") bumps) "moved elsewhere"
+              Expect.isNonEmpty (Bumps.missingFrom "-  \"version\": \"2.0.0\"" bumps) "another package's copy"
+          }
+
+          test "does not look for a commit" {
+              // Arrange — shortened in the body, written in full in the lockfile
+              let bumps = Bumps.parse "Updates `foo` from `abc1234` to `def5678`" ""
+
+              // Act & Assert
+              Expect.isEmpty (Bumps.missingFrom "+source = \"git+https://x#def56789abcdef\"" bumps) "left to its level"
           }]

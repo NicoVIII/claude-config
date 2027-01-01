@@ -1,0 +1,6 @@
+diff --git a/src/packages.lock.json b/src/packages.lock.json
+--- a/src/packages.lock.json
++++ b/src/packages.lock.json
+@@ -7,1 +7,1 @@
+-        "resolved": "10.0.1",
++        "resolved": "10.0.2",

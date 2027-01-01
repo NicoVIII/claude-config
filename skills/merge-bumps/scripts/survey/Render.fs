@@ -85,6 +85,9 @@ let private pr (now: DateTimeOffset) (item: Pr) =
     for bump in item.bumps do
         printfn "  bump: %s %s -> %s (%s)" bump.name bump.fromVersion bump.toVersion (levelText bump.level)
 
+    for bump in item.missing do
+        printfn "  missing: %s %s" bump.name bump.toVersion
+
     for name, lock in item.ranges do
         printfn "  range: %s %s" name (rangeText lock)
 

@@ -81,10 +81,9 @@ type Ci =
     /// these PRs would be skipped forever without saying why.
     | NoChecks
 
-/// Whether the diff backs up what the body claims. A Dependabot body can name a
-/// bump the committed diff no longer contains, so one of its PRs touching nothing
-/// but lockfiles is stale (fd9763a). Renovate moves a lockfile alone whenever the
-/// manifest's range already allows the new version.
+/// Which files the diff touches. A lockfile moves alone in an ordinary bump
+/// whenever no manifest has to change: the range already allows the new version,
+/// or the package is a dependency's own, as in most security fixes.
 type Files =
     | Manifest
     | LockOnly of names: string list
@@ -136,6 +135,8 @@ type Pr =
       merge: MergeState
       ci: Ci
       files: Files
+      /// The bumps a lock-only Dependabot PR names but its diff does not hold.
+      missing: Bump list
       refresh: Refresh option
       /// The bumps that changed a range, by dependency name.
       ranges: (string * RangeLock) list

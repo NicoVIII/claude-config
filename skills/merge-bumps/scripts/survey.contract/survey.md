@@ -14,7 +14,8 @@ $ mkdir stub state && ln -s "$TESTDIR/../../../../lib/cli-stub.sh" stub/gh && ex
 Mergeability is asked again while GitHub answers UNKNOWN (#1 gets UNKNOWN,
 then CLEAN), a check still running is pending, a NEUTRAL or SKIPPED one is not
 red, CI is green only on a SUCCESS (#1) and none where no check ran (#4) or
-every check declined (#5), a diff touching only lockfiles is a stale refresh, a body with no
+every check declined (#5), a Dependabot diff touching only lockfiles names each bump it does
+not hold (#3) and none where it holds them all (#6), a body with no
 dependency line falls back to the title, the body's release links come first
 and the dependency's home only without them, and a PR taking the same
 dependency further supersedes the other.
@@ -42,6 +43,7 @@ PR #3  BOT=dependabot  LEVEL=patch  CI=pending  MERGE=dirty  FILES=lock-only(pac
   head: 3333333
   title: Bump Expecto from 10.2.1 to 10.2.3
   bump: Expecto 10.2.1 -> 10.2.3 (patch)
+  missing: Expecto 10.2.3
   notes: https://github.com/haf/expecto
 
 PR #4  BOT=dependabot  LEVEL=patch  CI=none  MERGE=clean  FILES=manifest  REFRESH=no
@@ -53,6 +55,11 @@ PR #5  BOT=dependabot  LEVEL=patch  CI=none  MERGE=clean  FILES=manifest  REFRES
   head: 5555555
   title: Bump serde from 1.0.200 to 1.0.201
   bump: serde 1.0.200 -> 1.0.201 (patch)
+
+PR #6  BOT=dependabot  LEVEL=patch  CI=green  MERGE=clean  FILES=lock-only(pnpm-lock.yaml)  REFRESH=no
+  head: 6666666
+  title: Bump minimatch from 11.0.13 to 11.0.31
+  bump: minimatch 11.0.13 -> 11.0.31 (patch)
 ```
 
 ## Renovate's pull requests

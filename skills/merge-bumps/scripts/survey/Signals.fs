@@ -90,11 +90,19 @@ let private changedFiles (number: int) =
 let private files (changed: string list) =
     if List.forall isLockfile changed then LockOnly changed else Manifest
 
-let private gleamChanges (number: int) (changed: string list) =
+let private gleamChanges (diff: Lazy<string>) (changed: string list) =
     if List.contains GleamLock.fileName changed then
-        Some(GleamLock.changes (Gh.text [ "pr"; "diff"; string number ]))
+        Some(GleamLock.changes diff.Value)
     else
         None
+
+/// Asked only where a stale body could pass for an ordinary bump. A refresh is
+/// judged by what its diff brings in, and Renovate rewrites its body with its
+/// branch.
+let private missing (diff: Lazy<string>) bot files (refresh: Refresh option) bumps =
+    match bot, files, refresh with
+    | Dependabot, LockOnly _, None -> Bumps.missingFrom diff.Value bumps
+    | _ -> []
 
 /// Only Gleam's lockfile can be dated. Everything else a refresh touches makes
 /// its age unknown, which keeps it from being merged unchecked.
@@ -196,8 +204,10 @@ let survey (released: string -> string -> Release) (bot: Bot, pull: Wire.Pull) =
         (Gh.decode<Wire.Body> [ "pr"; "view"; string pull.number; "--json"; "body" ]).body
 
     let changed = changedFiles pull.number
-    let gleam = gleamChanges pull.number changed
+    let diff = lazy (Gh.text [ "pr"; "diff"; string pull.number ])
+    let gleam = gleamChanges diff changed
     let bumps, refresh = content released bot body pull.title changed gleam
+    let files = files changed
 
     { number = pull.number
       bot = bot
@@ -207,7 +217,8 @@ let survey (released: string -> string -> Release) (bot: Bot, pull: Wire.Pull) =
       bumps = bumps
       merge = mergeState 1 pull.number
       ci = Checks.verdict pull.statusCheckRollup
-      files = files changed
+      files = files
+      missing = missing diff bot files refresh bumps
       refresh = refresh
       ranges =
         bumps

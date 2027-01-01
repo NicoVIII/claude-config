@@ -15,9 +15,9 @@ Run `~/.claude/skills/merge-bumps/scripts/survey.sh`. It prints the repo's merge
 - `LEVEL`: the worst member wins across a grouped PR. A pre-1.0 minor counts as major; a digest or anything else without a level is `unclear`.
 - `CI`: of the workflows only. A commit status, such as Renovate's for the release age, can make it `pending` or `red`, but never `green`.
 - `MERGE`, `FILES`.
-- `REFRESH`: `no` for an ordinary bump. A lockfile refresh takes in versions no bot waited for, so it may only merge once the youngest is 7 days old: `ready(<age>)`, `young(<age>)`, or `unknown(<why>)` where the survey cannot date it. It dates Gleam's `manifest.toml` only. Every Dependabot update of a devcontainer feature is a refresh too, because its lockfile takes in the newest version of every other feature.
+- `REFRESH`: `no` for an ordinary bump, which is never held back for its age: the bot already waited, or it is a security fix, which skips the wait on purpose. A lockfile refresh takes in versions no bot waited for, so it may only merge once the youngest is 7 days old: `ready(<age>)`, `young(<age>)`, or `unknown(<why>)` where the survey cannot date it. It dates Gleam's `manifest.toml` only. Every Dependabot update of a devcontainer feature is a refresh too, because its lockfile takes in the newest version of every other feature.
 
-Below it: `head:`, the surveyed commit; a `bump:` line per dependency; `arrives:` with the release date of each version a refresh brings in; `range:`, where a bump changed a version range, with what the lockfile did; `superseded-by:` where another open Dependabot PR makes a Dependabot PR redundant, covering all its bumps from the same versions to the same or further ones, and no major standing in for a smaller step; and `notes:` links.
+Below it: `head:`, the surveyed commit; a `bump:` line per dependency; `missing:`, a version a lock-only Dependabot PR advertises but its diff does not add; `arrives:` with the release date of each version a refresh brings in; `range:`, where a bump changed a version range, with what the lockfile did; `superseded-by:` where another open Dependabot PR makes a Dependabot PR redundant, covering all its bumps from the same versions to the same or further ones, and no major standing in for a smaller step; and `notes:` links.
 
 If it fails, fix the cause — don't fall back to hand-rolled `gh` queries, since the point is that every run classifies on the same facts.
 
@@ -29,7 +29,7 @@ A bump of the `docs/standards` submodule is never classified or merged here: rep
 
 Per PR, in order — first match wins:
 
-1. `BOT=dependabot` with `FILES=lock-only` and `REFRESH=no` → stale: the diff no longer holds the bump the body advertises. Report it as one — `superseded-by` usually names its replacement — and don't merge. From Renovate, a lock-only diff is an ordinary bump that the manifest's range already allowed.
+1. A `missing:` line → stale: the diff no longer holds a bump the body advertises. Report it as one — `superseded-by` usually names its replacement — and don't merge. A lock-only diff without that line is an ordinary bump.
 2. `CI=red` → `✗ red CI`. Name the failing check and a one-line excerpt (`gh run view <run-id> --log-failed`; expired logs 410, which Unstick answers). A broken bump needs code changes, not tests — out of scope here; flag and move on.
 3. `CI=pending` → `⏳ pending` — skip this run, no verdict yet.
 4. `REFRESH=young` → `⏳ too young` — name the youngest arrival and the day it turns 7 days old. `REFRESH=unknown` → `⚠ age unknown` — never offered for merging, however green; `/verify-bump <n>` dates it by hand.
@@ -85,3 +85,7 @@ After reporting, collect the mechanical unstick actions and offer them as one ba
 An empty batch is not a question: when nothing needs a rebase and nothing is superseded, say so in one line and end. Otherwise, on confirmation fire the batch, report what was posted and closed, and end — never wait or poll for the fresh CI runs; the next `merge-bumps` run picks up the results.
 
 Don't start fixing broken bumps or writing tests unless I ask — deep verification of a single flagged bump is `/verify-bump`'s job.
+
+---
+
+This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
