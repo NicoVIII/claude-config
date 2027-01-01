@@ -65,7 +65,7 @@ Append one line per finding to the sighting log — applied, declined, or deferr
 - 2026-10-23 · <repo> · <source file> · <fixed|declined|deferred|helped|skipped|clean> · <mechanism in a few words>
 ```
 
-`<repo>` is the basename of `git rev-parse --show-toplevel` in the session's working directory. The log is append-only: fix an uncommitted line in place, and leave committed lines as they are.
+`<repo>` is the name `skill-refiner` logs: `basename -s .git "$(git remote get-url origin)"` in the session's working directory, or the toplevel directory's name where there is no `origin`. The log is append-only: fix an uncommitted line in place, and leave committed lines as they are.
 
 Then make the edits and commit each repo separately:
 

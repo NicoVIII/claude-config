@@ -46,3 +46,4 @@
 2026-12-11 · SimpleOptics · 1638 words · fix big: findings whose rule belongs in a standing instruction are checked against and logged to instructions-history.md, so sightings in skill runs and plain work add up; from a direct request, not a retro
 2026-12-27 · claude-config · 1643 words · fix big: friction the skill cannot fix is proposed as an issue and filed only once I agree (no retro: prompt audit)
 2027-01-01 · claude-config · 1494 words · fix: runs are graded ok or major and fixes carry no size; the small/big and clean/minor tests are gone with the Battle-tested rung, their only reader (no retro: review of the skill loop)
+2027-01-01 · claude-config · 1508 words · fix: the repo field of a sighting line is the name the script echoed, where it was undefined (no retro: review of the skill loop)

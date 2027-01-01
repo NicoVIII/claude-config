@@ -67,6 +67,6 @@ With that entry written, assess maturity: `~/.claude/tools/skill-refiner.sh <ski
 - <YYYY-MM-DD> · <session repo> · <source file> · <fixed|declined|deferred> · <mechanism in a few words> (/<reviewed skill>)
 ```
 
-Commit it in `~/.claude`, with the skill edits when they land there too. A finding against the skill's own text gets no line.
+`<session repo>` is the repo name the script echoed in the entry it logged. Commit it in `~/.claude`, with the skill edits when they land there too. A finding against the skill's own text gets no line.
 
 The `log fix` entry reports accretion — pass its lines on without acting on them; acting on the ratio is `/skill-compact`'s separate pass.
