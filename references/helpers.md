@@ -49,7 +49,7 @@ far. It gets a contract suite that reaches every branch, since an unexercised
 branch is what `failing-log.sh` got wrong.
 
 Otherwise shell is only what cannot be F#: the wrapper a skill names,
-`tools/dotnet-tool.sh` that builds and launches the tools, and the stub the
+`lib/dotnet-tool.sh` that builds and launches the tools, and the stub the
 contract suites put on `PATH`. All of it has to pass `just shell` —
 `shellcheck -o all -S style` and `shfmt -d`. Every optional shellcheck check is on because the opt-in ones are
 where the bugs were: SC2312 is what caught `failing-log.sh` gating its fallback
@@ -61,7 +61,7 @@ and it passes first try.
 
 A SKILL.md names a wrapper path, never the runtime behind it — an F# project is
 reached through a `<tool>.sh` beside it that delegates to
-[`tools/dotnet-tool.sh`](../tools/dotnet-tool.sh). That keeps the invocation one
+[`lib/dotnet-tool.sh`](../lib/dotnet-tool.sh). That keeps the invocation one
 path when a tool moves, grows or is rewritten in another language, instead of a
 command repeated across skill prose. `dotnet run --project` is wrong regardless:
 it builds in the caller's cwd, and the IncrementalClean that follows breaks the
@@ -71,9 +71,9 @@ it builds in the caller's cwd, and the IncrementalClean that follows breaks the
 
 A helper no single skill owns — two skills call it, or it reads state living in
 every skill directory — goes at the repo root rather than under whichever skill
-needed it first: in `tools/` if a skill runs it, in `lib/` if it has no entry
-point and exists only to be referenced (`lib/gh`). The split is by entry point,
-not by who depends on it, so a directory listing answers "what can I run".
+needed it first: in `tools/` if a skill or a person runs it, in `lib/` if only
+other helpers use it (`lib/gh`, `lib/dotnet-tool.sh`). The split is by who runs
+it, not by who depends on it, so a listing of `tools/` answers "what can I run".
 
 One the skill does own goes in `skills/<skill>/scripts/`, the directory the
 [Agent Skills spec](https://agentskills.io/specification) reserves for

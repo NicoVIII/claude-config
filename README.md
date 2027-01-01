@@ -230,8 +230,7 @@ checks out the new one.
   [The history log](docs/design.md#the-history-log)
 - `tools/` — runnable helpers shared by several skills, rather than owned by one,
   and so belonging to no skill folder
-- `lib/` — the same, minus an entry point: code the helpers reference but
-  nobody runs directly
+- `lib/` — what only the helpers themselves use, so nobody runs it directly
 - `docs/` — design rationale for people; no skill or agent reads it
 
 ## Design
