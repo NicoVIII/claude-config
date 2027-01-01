@@ -25,13 +25,13 @@ git fetch --tags && git status -sb
 LAST=$(git describe --tags --abbrev=0 --match '<tag-prefix>v*' origin/HEAD)  # the tag form the procedure names
 git log --oneline "$LAST"..origin/HEAD
 git log --oneline "$LAST"..origin/HEAD -- .github/workflows .github/actions .github/scripts
-gh run list --branch "$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)" --limit 5 --json workflowName,status,conclusion
+gh run list --workflow <file of the check workflow> --branch "$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)" --limit 3 --json databaseId,headSha,status,conclusion
 gh api "repos/{owner}/{repo}/milestones" --jq '.[] | "\(.title)\topen=\(.open_issues)"'
 ```
 
-- Red CI on the default branch, or open issues in this version's milestone: report as blockers.
+- Red or unfinished CI on the default branch, or open issues in this version's milestone: report as blockers.
 - Release workflow changed since `$LAST`: its publishing path has not run yet. Say so, and name any setup outside the repo it needs and you cannot see (registry policy, secret), for me to confirm.
-- No such tag: this is the first release. Skip the `"$LAST"..` logs and judge everything that ships as new.
+- No such tag: this is the part's first release. Judge everything that ships as new, and run the workflow log from the newest tag of any part: `git describe --tags --abbrev=0 origin/HEAD`. No tag at all: the publishing path has never run.
 - Tags for several separately versioned parts: ask which part unless the request names it, and use that part's tag form below.
 
 ## Judge the release
@@ -78,6 +78,7 @@ On a branch `release-<version>`:
 3. Build the artifact and use it as a consumer would. The repo's tests run on its sources, so they don't cover this.
    - **Library**: in a scratch project outside the repo, reference the built package, call the main API, assert on results, and run it on every target the package claims. Point the package manager at a throwaway cache (`NUGET_PACKAGES=<scratch>/cache` for NuGet): a local build left in the normal cache later hides the published package of the same version.
    - **Application or image**: start it and check that it answers and reports the version. *(Untested — the originating run released a library.)*
+   - **Anything else**, such as a CI action or a devcontainer feature: run it through the tool its users run it with. Where the repo's tests already do that with the files that ship, their run on the release commit counts; say so.
 4. Run `just check`, then commit. The message says why this bump.
 5. Where changes land by pull request, open one that lists what was verified and what must be true before tagging, and wait for its checks. Right after creation `gh pr checks` says "no checks reported": retry until they appear. End the body with an agent marker such as `🤖 Written by code assistant`.
 
