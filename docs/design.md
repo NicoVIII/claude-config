@@ -54,6 +54,58 @@ flowchart TD
     RETRO --> RUN
 ```
 
+## One devcontainer for people and agents
+
+The goal: **an agent works on a repository with the same tools a human
+contributor has,** and the repository defines them once, in its
+`devcontainer.json`. A contributor opens the repository in an editor such as VS
+Code, which starts the devcontainer and works inside it. An agent stays on the
+host, where it reads and edits the checkout, which is mounted into the
+container. Each command that needs the project's tools it sends into the
+container, through
+[`bin/in-devcontainer.sh`](../bin/in-devcontainer/Program.fs).
+
+```mermaid
+flowchart LR
+    accTitle: How people and agents reach a repository's devcontainer
+    accDescr: A contributor works inside the devcontainer through an editor. An agent runs on the host, edits the checkout directly and sends commands into the same devcontainer through in-devcontainer.sh. The repository's devcontainer.json defines the container, and the checkout is mounted into it.
+    HUMAN["contributor"] --> IDE["editor, e.g. VS Code"]
+    subgraph host ["host"]
+        AGENT["agent, with its skills,<br/>logins and other CLIs"]
+        TOOL["in-devcontainer.sh"]
+        REPO["checkout, with<br/>devcontainer.json"]
+    end
+    subgraph container ["devcontainer"]
+        TOOLS["compilers, linters, tests,<br/>commit hooks"]
+    end
+    IDE -->|"works inside"| TOOLS
+    AGENT -->|"builds, tests, commits"| TOOL
+    TOOL -->|"runs the command in"| TOOLS
+    AGENT -->|"reads and edits"| REPO
+    REPO -->|"defines, and is mounted into"| container
+```
+
+What follows from it:
+
+- **A repository needs nothing special for agents.** The container holds what
+  the project needs, and no contributor gets my skills or tools with it.
+- **The agent keeps its own setup.** Skills, `CLAUDE.md`, logins and CLIs such
+  as `opencode` would otherwise have to be brought into every container, where
+  the code of every dependency could reach them.
+- **Both can share one container.** The tool finds it by the labels VS Code sets
+  too, so it uses the one an editor has already created. Only a worktree needs
+  one the tool created itself, because an editor's lacks a mount that git
+  relies on there.
+- **Wrong tools are refused, not worked around.** When the container is older
+  than its configuration, or its setup did not finish, the tool says so and runs
+  nothing, and the agent does not fall back to what the host has installed.
+- **The host needs little:** what the README lists under
+  [After cloning](../README.md#after-cloning), and no project's toolchain
+  beyond that.
+
+It is not a strict sandbox. The container can write to the repository, and the
+agent itself runs on the host.
+
 ## The history log
 
 The `HISTORY.md` beside a `SKILL.md` is that evidence, appended to by the

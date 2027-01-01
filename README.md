@@ -238,5 +238,7 @@ checks out the new one.
 Two ideas drive the structure: **context is billed**, so each fact lives at the
 least-loaded level that still reaches its reader, and **skills are maintained
 like code**, so every run leaves evidence in a `HISTORY.md` that drives edits
-and measures growth. [docs/design.md](docs/design.md) has the reasoning, the
-diagrams and the log format.
+and measures growth. A third goal is about the repositories the config works
+on: **an agent uses the same devcontainer a human contributor does.**
+[docs/design.md](docs/design.md) has the reasoning, the diagrams and the log
+format.
