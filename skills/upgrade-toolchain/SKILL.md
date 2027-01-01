@@ -53,14 +53,14 @@ Stop if a breaking change requires editing project code — report and let me de
 
 Never download a tarball or unpack a binary to verify faster.
 
-If the target needs a newer version of the devcontainer feature itself, run `~/.claude/bin/in-devcontainer.sh --cli upgrade --workspace-folder .`, which is the devcontainer CLI that `~/.claude` pins. It moves every feature in `devcontainer-lock.json`: restore the other features' entries from `HEAD`.
+If the target needs a newer version of the devcontainer feature itself, run `~/.claude/tools/in-devcontainer.sh --cli upgrade --workspace-folder .`, which is the devcontainer CLI that `~/.claude` pins. It moves every feature in `devcontainer-lock.json`: restore the other features' entries from `HEAD`.
 
 Then rebuild, depending on where this session runs (`/.dockerenv` exists inside a container):
 
 - **On the host:** build it yourself, under a label of its own so my container stays untouched. Run the Verify steps through `in-devcontainer.sh --cli exec`, repeating both `--workspace-folder` and `--id-label`, then `docker rm -f` the container ID that `up` printed.
 
   ```sh
-  ~/.claude/bin/in-devcontainer.sh --cli up --workspace-folder . --id-label upgrade-toolchain=1 --frozen-lockfile
+  ~/.claude/tools/in-devcontainer.sh --cli up --workspace-folder . --id-label upgrade-toolchain=1 --frozen-lockfile
   ```
 
 - **Inside the devcontainer:** a rebuild ends this session. First commit the edited pins on the branch as a `WIP:` handoff whose message lists the versions, what is already checked, and the Verify and Commit steps left. Then ask me to rebuild, and wait. Do the same on a host where `--cli` exits 125, since the CLI could not be run there.
@@ -79,4 +79,4 @@ One commit: every pin site, forced library bumps, regenerated lockfiles and form
 
 ---
 
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
+This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/tools/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.

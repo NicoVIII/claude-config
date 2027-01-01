@@ -49,7 +49,7 @@ test: (require "dotnet")
     #!/usr/bin/env bash
     set -euo pipefail
     unset $(git rev-parse --local-env-vars)
-    dotnet run --project bin/skill-refiner.tests
+    dotnet run --project tools/skill-refiner.tests
     dotnet run --project skills/merge-bumps/scripts/survey.tests
     dotnet run --project skills/add-devcontainer/scripts/feature-probe.tests
     dotnet run --project skills/add-dependency-updates/scripts/dependabot-schema.tests
@@ -86,9 +86,9 @@ contract: (require "scrut")
     #!/usr/bin/env bash
     set -euo pipefail
     unset $(git rev-parse --local-env-vars)
-    scrut test bin/skill-refiner.contract
-    scrut test bin/claude-md-growth.contract
-    scrut test bin/in-devcontainer.contract
+    scrut test tools/skill-refiner.contract
+    scrut test tools/claude-md-growth.contract
+    scrut test tools/in-devcontainer.contract
     scrut test skills/prioritize/scripts/gather.contract
     scrut test skills/prioritize/scripts/failing-log.contract
     scrut test skills/merge-bumps/scripts/survey.contract

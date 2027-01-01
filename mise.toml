@@ -2,7 +2,7 @@
 # .devcontainer/devcontainer.json, and a tool the distribution keeps current
 # enough needs no pin at all.
 #
-# Nobody has to activate mise in a shell: bin/in-devcontainer.sh asks it for
+# Nobody has to activate mise in a shell: tools/in-devcontainer.sh asks it for
 # this copy, and installs it when it is missing.
 [tools]
 "npm:@devcontainers/cli" = "0.93.0"

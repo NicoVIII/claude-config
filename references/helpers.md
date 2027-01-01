@@ -44,12 +44,12 @@ The exception is a helper that parses nothing and that nothing parses: it asks
 git or the filesystem for a few values, does arithmetic on them, and prints a
 sentence for a person or an agent to read. All three failures above were about
 shape — cases, fields, branches — and such a helper has none for types to hold,
-so a project would only add a build. `bin/claude-md-growth.sh` is the one so
+so a project would only add a build. `tools/claude-md-growth.sh` is the one so
 far. It gets a contract suite that reaches every branch, since an unexercised
 branch is what `failing-log.sh` got wrong.
 
 Otherwise shell is only what cannot be F#: the wrapper a skill names,
-`bin/dotnet-tool.sh` that builds and launches the tools, and the stub the
+`tools/dotnet-tool.sh` that builds and launches the tools, and the stub the
 contract suites put on `PATH`. All of it has to pass `just shell` —
 `shellcheck -o all -S style` and `shfmt -d`. Every optional shellcheck check is on because the opt-in ones are
 where the bugs were: SC2312 is what caught `failing-log.sh` gating its fallback
@@ -61,7 +61,7 @@ and it passes first try.
 
 A SKILL.md names a wrapper path, never the runtime behind it — an F# project is
 reached through a `<tool>.sh` beside it that delegates to
-[`bin/dotnet-tool.sh`](../bin/dotnet-tool.sh). That keeps the invocation one
+[`tools/dotnet-tool.sh`](../tools/dotnet-tool.sh). That keeps the invocation one
 path when a tool moves, grows or is rewritten in another language, instead of a
 command repeated across skill prose. `dotnet run --project` is wrong regardless:
 it builds in the caller's cwd, and the IncrementalClean that follows breaks the
@@ -71,7 +71,7 @@ it builds in the caller's cwd, and the IncrementalClean that follows breaks the
 
 A helper no single skill owns — two skills call it, or it reads state living in
 every skill directory — goes at the repo root rather than under whichever skill
-needed it first: in `bin/` if a skill runs it, in `lib/` if it has no entry
+needed it first: in `tools/` if a skill runs it, in `lib/` if it has no entry
 point and exists only to be referenced (`lib/gh`). The split is by entry point,
 not by who depends on it, so a directory listing answers "what can I run".
 
@@ -81,7 +81,7 @@ executable code, so the skill folder stays a self-contained bundle another
 agent can read. Its test project is a sibling there rather than left at the
 skill root — the spec calls `scripts/` code the agent runs, which a test suite
 isn't, but splitting the pair across two levels costs more than the loose
-reading. `bin/` and `lib/` are deliberately outside that layout: what they hold
+reading. `tools/` and `lib/` are deliberately outside that layout: what they hold
 belongs to no skill, so no per-skill directory is the right home for it, and
 the spec says nothing about a repo holding many skills.
 

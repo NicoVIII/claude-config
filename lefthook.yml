@@ -24,6 +24,6 @@ pre-commit:
         - "*.fsproj"
         - "*.contract/*"
         - "lib/cli-stub.sh"
-        - "bin/*.sh"
+        - "tools/*.sh"
         - "skills/*/scripts/*.sh"
       run: just contract

@@ -79,9 +79,9 @@ The seam depends on what the helper reaches:
 
 | The helper reaches | Seam | Suites |
 | --- | --- | --- |
-| files and git | a throwaway root | `bin/skill-refiner.tests`, whose `Harness.fs` drives the built binary; `bin/claude-md-growth.contract`, whose script takes the config directory as its argument |
+| files and git | a throwaway root | `tools/skill-refiner.tests`, whose `Harness.fs` drives the built binary; `tools/claude-md-growth.contract`, whose script takes the config directory as its argument |
 | `gh` | `PATH`, with [`lib/cli-stub.sh`](lib/cli-stub.sh) symlinked as `gh` | the `gather`, `survey`, `failing-log` and `repo-settings` contract suites |
-| `mise`, `docker`, `devcontainer` | `PATH`, with the same stub; for `devcontainer`, the path the `mise` stub answers with | `bin/in-devcontainer.contract`, which uses real git on a throwaway repository |
+| `mise`, `docker`, `devcontainer` | `PATH`, with the same stub; for `devcontainer`, the path the `mise` stub answers with | `tools/in-devcontainer.contract`, which uses real git on a throwaway repository |
 | HTTP | the `HttpMessageHandler`, taken as an argument | `feature-probe.tests` |
 
 - **A contract suite is a `<tool>.contract/` directory beside the helper,** and
@@ -115,14 +115,14 @@ Then three registrations no check reminds you of:
 
 - **A new suite is added to `just test` or `just contract` by hand.** Both
   name their suites one by one.
-- **An F# project deeper than `bin/*`, `lib/*` or `skills/*/scripts/*` needs its
+- **An F# project deeper than `tools/*`, `lib/*` or `skills/*/scripts/*` needs its
   level listed in [`.github/dependabot.yml`](.github/dependabot.yml),** or no
   NuGet bump reaches it.
 - **A new top-level path needs its own `!/…` entry in `.gitignore`,** which is
   an allowlist, and so does a new file in `.claude/`. Anything beneath an
-  already-allowed directory such as `skills/` or `bin/` is tracked without one,
+  already-allowed directory such as `skills/` or `tools/` is tracked without one,
   except for what is ignored again there: build output, meaning any `bin/` or
-  `obj/` folder below `skills/`, `bin/` or `lib/`, by the root `.gitignore`, and
+  `obj/` folder below `skills/`, `tools/` or `lib/`, by the root `.gitignore`, and
   `skills/synced/`, the state Claude Code writes there, by
   [`skills/.gitignore`](skills/.gitignore).
 

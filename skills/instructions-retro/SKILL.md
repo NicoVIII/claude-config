@@ -74,4 +74,4 @@ Then make the edits and commit each repo separately:
 - Memory files are untracked — edit them and don't commit.
 - A project repo — its own commit, under its own checks and commit conventions. Never push.
 
-After editing `~/.claude/CLAUDE.md`, run `~/.claude/bin/claude-md-growth.sh`. When it reports the file over the trigger, suggest `/claude-md-compact` as a separate pass.
+After editing `~/.claude/CLAUDE.md`, run `~/.claude/tools/claude-md-growth.sh`. When it reports the file over the trigger, suggest `/claude-md-compact` as a separate pass.

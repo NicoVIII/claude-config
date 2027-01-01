@@ -49,7 +49,7 @@ fork it and make it yours.
 
 Maturity: 🚧 WIP → 🧪 Experimental → 🟢 Usable → 🛡️ Battle-tested — judged
 from each skill's history log by `/skill-retro`; the promotion bars live in
-[`bin/skill-refiner`](bin/skill-refiner/Maturity.fs).
+[`tools/skill-refiner`](tools/skill-refiner/Maturity.fs).
 
 "Suggested model" is the model to *run* a skill with. Writing or refining a
 skill is different — switch to the most capable model first; the threshold and
@@ -144,7 +144,7 @@ files a session read are reviewed the same way. `/skill-retro` logs there too
 when a skill run's friction traces to one of these files, so a weakness seen
 once by each still counts as seen twice.
 
-Run `/claude-md-compact` when `~/.claude/bin/claude-md-growth.sh` reports
+Run `/claude-md-compact` when `~/.claude/tools/claude-md-growth.sh` reports
 `CLAUDE.md` over its trigger; `/instructions-retro` runs that check whenever it
 edits the file. The trigger is growth since the last pass, not size, because
 cutting alone does not hold the size down. Moving a rule that holds only for
@@ -185,17 +185,17 @@ checks out the new one.
   authenticated (`prioritize`, `merge-bumps` and `verify-bump` are built on
   it), the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer
   (`prioritize`'s gather step, `merge-bumps`'s survey step,
-  `audit-standards`' settings check and the shared `bin/skill-refiner` are F#
+  `audit-standards`' settings check and the shared `tools/skill-refiner` are F#
   programs — the last makes it a prerequisite of the skill-authoring workflow,
   not just of one skill), and `rg` (ripgrep).
 - For repos with a devcontainer, install Docker, [mise](https://mise.jdx.dev)
   and [Node.js](https://nodejs.org) 22.12 or newer. mise installs the
   [devcontainer CLI](https://github.com/devcontainers/cli) at a pinned version
   on first use, and does not have to be activated in your shell; the CLI itself
-  runs on Node.js. To call it yourself, use `bin/in-devcontainer.sh --cli`. Keep mise up to date, since it regularly gets security
+  runs on Node.js. To call it yourself, use `tools/in-devcontainer.sh --cli`. Keep mise up to date, since it regularly gets security
   fixes. `CLAUDE.md` has Claude Code run on the host and send builds, tests and
   the like into the container through
-  [`bin/in-devcontainer.sh`](bin/in-devcontainer/Program.fs). It creates the
+  [`tools/in-devcontainer.sh`](tools/in-devcontainer/Program.fs). It creates the
   container if there is none, and refuses one older than its configuration
   until you agree to `in-devcontainer.sh --recreate`. The container is not a
   strict sandbox: it can write to the repository, git hooks included.
@@ -205,7 +205,7 @@ checks out the new one.
   versioning, so it lives in `permissions.json`; `just sync-permissions` copies
   it in, replacing whatever `.permissions` is there. Without
   [`just`](https://just.systems) and `jq` on the host, run it from `~/.claude`
-  as `bin/in-devcontainer.sh just sync-permissions`. Re-run it after editing.
+  as `tools/in-devcontainer.sh just sync-permissions`. Re-run it after editing.
 - Use `settings.local.json` for secrets and machine-specific overrides (also gitignored).
 - Run `git config --global push.recurseSubmodules check` on the host, so a push
   of `~/.claude` (or any repo with a submodule) refuses while the pin points at
@@ -225,10 +225,10 @@ checks out the new one.
 - `skills/` — slash-command skills for Claude Code, see the table above; each
   follows the [Agent Skills](https://agentskills.io/specification) layout, so a
   skill folder — `SKILL.md` plus its `scripts/` — is portable to any agent that
-  reads the standard, except where an F# helper reaches out to `bin/` or `lib/`;
+  reads the standard, except where an F# helper reaches out to `tools/` or `lib/`;
   the `HISTORY.md` beside it is this config's own addition, see
   [The history log](docs/design.md#the-history-log)
-- `bin/` — runnable helpers shared by several skills, rather than owned by one,
+- `tools/` — runnable helpers shared by several skills, rather than owned by one,
   and so belonging to no skill folder
 - `lib/` — the same, minus an entry point: code the helpers reference but
   nobody runs directly
