@@ -73,7 +73,7 @@ let explain (unfit: Unfit) : string =
     | HostPathNotMounted ->
         $"the container does not mount the repository at its host path, without which git fails in a worktree. {recreate}"
     | WorktreeConfigDiffers ->
-        "this worktree configures the devcontainer differently from the main checkout, whose container it would use. Recreating does not help: use the devcontainer CLI directly for this worktree."
+        "this worktree configures the devcontainer differently from the main checkout, whose container it would use. Recreating does not help: use the devcontainer CLI directly for this worktree, as in-devcontainer.sh --cli <arguments>."
     | WorktreeOutsideRepository ->
         "this worktree lies outside the main checkout, so the container cannot see it. Put it inside, for example under .claude/worktrees/."
     | RepositoryNotMounted ->

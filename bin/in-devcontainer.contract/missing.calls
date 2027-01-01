@@ -1,3 +1,4 @@
+mise -C @CONFIG@ which devcontainer	cli
 docker ps --all --quiet --no-trunc --filter label=devcontainer.local_folder=@ROOT@ --filter label=devcontainer.config_file=@ROOT@/.devcontainer/devcontainer.json	none
 docker ps --all --quiet --no-trunc --filter label=devcontainer.local_folder=@ROOT@ --filter label=devcontainer.config_file=@ROOT@/.devcontainer/devcontainer.json	id
 devcontainer up --workspace-folder @ROOT@ --mount type=bind,source=@ROOT@,target=@ROOT@	up

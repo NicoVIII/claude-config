@@ -57,10 +57,10 @@ Check free disk before building — images run to gigabytes, and exhaustion surf
 df -h /; docker system df
 ```
 
-Then build and verify the versions actually landed. A feature accepting a version option is not evidence it honored it:
+Then build and verify the versions actually landed. `in-devcontainer.sh --cli` runs the devcontainer CLI that `~/.claude` pins, which is not on `PATH`. A feature accepting a version option is not evidence it honored it:
 
 ```sh
-devcontainer build --workspace-folder . --image-name <name>:verify
+~/.claude/bin/in-devcontainer.sh --cli build --workspace-folder . --image-name <name>:verify
 docker run --rm <name>:verify bash -lc 'dotnet --version; just --version; shellcheck --version | awk "/^version:/{print \$2}"'
 ```
 
@@ -69,11 +69,11 @@ Report it as a pinned-vs-actual table. A mismatch is a finding, not a rounding e
 Finally run the repo's real check suite inside the container, which is the only test that matters:
 
 ```sh
-devcontainer up --workspace-folder .
-devcontainer exec --workspace-folder . bash -lc '<the repo check command>'
+~/.claude/bin/in-devcontainer.sh --cli up --workspace-folder .
+~/.claude/bin/in-devcontainer.sh --cli exec --workspace-folder . bash -lc '<the repo check command>'
 ```
 
-Clean up afterwards: remove the images and containers you created, and nothing else. There is no `devcontainer down`; stop it with `docker rm -f <containerId>` using the id `devcontainer up` printed.
+Clean up afterwards: remove the images and containers you created, and nothing else. There is no `devcontainer down`; stop it with `docker rm -f <containerId>` using the id `up` printed.
 
 A feature install can fail on a network timeout without the feature being broken — devcontainers-extra ones use `nanolayer`, which reaches ghcr.io mid-build. A second failure for the same reason is the signal to stop and report.
 

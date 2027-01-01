@@ -187,10 +187,13 @@ checks out the new one.
   `audit-standards`' settings check and the shared `bin/skill-refiner` are F#
   programs — the last makes it a prerequisite of the skill-authoring workflow,
   not just of one skill), and `rg` (ripgrep).
-- For repos with a devcontainer, install Docker and the
-  [devcontainer CLI](https://github.com/devcontainers/cli), for example with
-  `pnpm add -g @devcontainers/cli`. `CLAUDE.md` has Claude Code run on the host
-  and send builds, tests and the like into the container through
+- For repos with a devcontainer, install Docker, [mise](https://mise.jdx.dev)
+  and [Node.js](https://nodejs.org) 22.12 or newer. mise installs the
+  [devcontainer CLI](https://github.com/devcontainers/cli) at a pinned version
+  on first use, and does not have to be activated in your shell; the CLI itself
+  runs on Node.js. To call it yourself, use `bin/in-devcontainer.sh --cli`. Keep mise up to date, since it regularly gets security
+  fixes. `CLAUDE.md` has Claude Code run on the host and send builds, tests and
+  the like into the container through
   [`bin/in-devcontainer.sh`](bin/in-devcontainer/Program.fs). It creates the
   container if there is none, and refuses one older than its configuration
   until you agree to `in-devcontainer.sh --recreate`. The container is not a
@@ -199,8 +202,9 @@ checks out the new one.
   it holds machine preferences (`theme`, `tui`, `effortLevel`) that the
   `/config` menu rewrites. The permission allowlist is the one part worth
   versioning, so it lives in `permissions.json`; `just sync-permissions` copies
-  it in, replacing whatever `.permissions` is there, and needs
-  [`just`](https://just.systems) and `jq`. Re-run it after editing.
+  it in, replacing whatever `.permissions` is there. Without
+  [`just`](https://just.systems) and `jq` on the host, run it from `~/.claude`
+  as `bin/in-devcontainer.sh just sync-permissions`. Re-run it after editing.
 - Use `settings.local.json` for secrets and machine-specific overrides (also gitignored).
 - Run `git config --global push.recurseSubmodules check` on the host, so a push
   of `~/.claude` (or any repo with a submodule) refuses while the pin points at

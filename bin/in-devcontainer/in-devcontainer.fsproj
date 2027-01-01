@@ -12,6 +12,7 @@
        above it, so the dependency direction is checked by the compiler. -->
   <ItemGroup>
     <Compile Include="Shell.fs" />
+    <Compile Include="Cli.fs" />
     <Compile Include="Checkout.fs" />
     <Compile Include="Container.fs" />
     <Compile Include="Fitness.fs" />

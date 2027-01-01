@@ -3,6 +3,7 @@
 module Program
 
 open Shell
+open Cli
 open Checkout
 open Container
 
@@ -11,9 +12,7 @@ open Container
 let private ownFailure = 125
 
 let private usage =
-    "in-devcontainer.sh <command> [args]\n       in-devcontainer.sh --recreate"
-
-let private say message = eprintfn $"in-devcontainer: {message}"
+    "in-devcontainer.sh <command> [args]\n       in-devcontainer.sh --recreate\n       in-devcontainer.sh --cli <devcontainer arguments>"
 
 /// A container has no git identity unless an editor copied one in, so the one
 /// that applies here goes along. Git reads these variables before its config.
@@ -35,9 +34,9 @@ let private gitIdentity () : string list =
 
 /// `devcontainer exec` has no option for the directory, so a shell changes
 /// into it and is then replaced by the command.
-let private exec (config: Config) (container: Container) (directory: string) (command: string list) : int =
+let private exec (Cli cli) (config: Config) (container: Container) (directory: string) (command: string list) : int =
     passThrough
-        "devcontainer"
+        cli
         ([ "exec"
            "--workspace-folder"
            config.Folder
@@ -54,13 +53,14 @@ let private run (command: string list) : int =
     let config = config checkout
     let mainConfig = configInMain checkout config
     Fitness.worktreeProblem checkout config |> Option.iter (Fitness.explain >> fail)
+    let cli = pinned ()
 
     let container =
         match find mainConfig with
         | Some container -> container
         | None ->
             say $"creating the container for {mainConfig.Folder}, which can take minutes"
-            create checkout mainConfig
+            create cli checkout mainConfig
 
             find mainConfig
             |> Option.defaultWith (fun () -> fail "devcontainer up succeeded, but docker lists no container for it")
@@ -69,22 +69,30 @@ let private run (command: string list) : int =
     | Error unfit -> fail (Fitness.explain unfit)
     | Ok directory ->
         if not container.State.Running then
-            start mainConfig container
+            start cli mainConfig container
 
-        exec mainConfig container directory command
+        exec cli mainConfig container directory command
 
 let private replace () : int =
     let checkout = current ()
     let mainConfig = configInMain checkout (config checkout)
+    let cli = pinned ()
     say $"recreating the container for {mainConfig.Folder}, which can take minutes"
-    recreate checkout mainConfig
+    recreate cli checkout mainConfig
     0
+
+/// The pinned CLI itself, for what a shared container does not cover, such as
+/// building an image to look at. It is not on anyone's `PATH`.
+let private cli (args: string list) : int =
+    let (Cli cli) = pinned ()
+    passThrough cli args
 
 [<EntryPoint>]
 let main argv =
     try
         match List.ofArray argv with
         | [ "--recreate" ] -> replace ()
+        | "--cli" :: args -> cli args
         | command :: _ when command.StartsWith '-' -> fail $"unknown option {command}\nusage: {usage}"
         | [] -> fail $"no command given\nusage: {usage}"
         | command -> run command

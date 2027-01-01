@@ -7,6 +7,8 @@ exception InDevcontainerFailure of string
 
 let fail message = raise (InDevcontainerFailure message)
 
+let say message = eprintfn $"in-devcontainer: {message}"
+
 type Finished =
     { Exit: int
       Stdout: string

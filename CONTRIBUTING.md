@@ -50,8 +50,11 @@ this config, not a sandbox.
   checks and where the tools don't belong.
 - **CI runs `just check` on every push to `main` and every pull request, inside
   the devcontainer.** So [`devcontainer.json`](.devcontainer/devcontainer.json)
-  is the one place a tool version is stated. Only Claude Code itself tracks
-  latest there: its feature has no version option.
+  is the one place the version of a tool the checks use is stated. Only Claude
+  Code itself tracks latest there: its feature has no version option.
+- **[`mise.toml`](mise.toml) pins what a helper runs on the host,** so far only
+  the devcontainer CLI. Renovate proposes its updates. To change it by hand, run
+  `mise lock` afterwards and commit `mise.lock` and `.mise/locks/` with it.
 - **`typecheck` and `shell` take their file lists from `git ls-files`,** not
   from a glob, which would walk everything else `~/.claude` holds. Stage a new
   project or script before running `just check`, which otherwise passes
@@ -78,7 +81,7 @@ The seam depends on what the helper reaches:
 | --- | --- | --- |
 | files and git | a throwaway root | `bin/skill-refiner.tests`, whose `Harness.fs` drives the built binary; `bin/claude-md-growth.contract`, whose script takes the config directory as its argument |
 | `gh` | `PATH`, with [`lib/cli-stub.sh`](lib/cli-stub.sh) symlinked as `gh` | the `gather`, `survey`, `failing-log` and `repo-settings` contract suites |
-| `docker`, `devcontainer` | `PATH`, with the same stub | `bin/in-devcontainer.contract`, which uses real git on a throwaway repository |
+| `mise`, `docker`, `devcontainer` | `PATH`, with the same stub; for `devcontainer`, the path the `mise` stub answers with | `bin/in-devcontainer.contract`, which uses real git on a throwaway repository |
 | HTTP | the `HttpMessageHandler`, taken as an argument | `feature-probe.tests` |
 
 - **A contract suite is a `<tool>.contract/` directory beside the helper,** and

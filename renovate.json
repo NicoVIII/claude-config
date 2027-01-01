@@ -1,0 +1,6 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Only mise until #35 moves the other ecosystems over: dependabot.yml still lists them, and both bots would propose the same updates",
+  "extends": ["github>NicoVIII/renovate-config"],
+  "enabledManagers": ["mise"]
+}

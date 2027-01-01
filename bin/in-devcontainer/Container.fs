@@ -5,6 +5,7 @@ open System
 open System.IO
 open System.Text.Json
 open Shell
+open Cli
 open Checkout
 
 type State = { Running: bool }
@@ -56,9 +57,9 @@ let private hostPathMount (checkout: Checkout) =
     let root = mainRoot checkout
     [ "--mount"; $"type=bind,source={root},target={root}" ]
 
-let private up (config: Config) (options: string list) : unit =
+let private up (Cli cli) (config: Config) (options: string list) : unit =
     let finished =
-        capture "devcontainer" ([ "up"; "--workspace-folder"; config.Folder ] @ options)
+        capture cli ([ "up"; "--workspace-folder"; config.Folder ] @ options)
 
     if finished.Exit <> 0 then
         let output = $"{finished.Stderr.Trim()}\n{finished.Stdout.Trim()}"
@@ -66,9 +67,9 @@ let private up (config: Config) (options: string list) : unit =
 
 /// Stops the container again when its start commands fail. Left running, it
 /// would look ready to the next call.
-let start (config: Config) (container: Container) : unit =
+let start (cli: Cli) (config: Config) (container: Container) : unit =
     try
-        up config [ "--expect-existing-container" ]
+        up cli config [ "--expect-existing-container" ]
     with InDevcontainerFailure _ ->
         capture "docker" [ "stop"; container.Id ] |> ignore
         reraise ()
@@ -87,15 +88,15 @@ let private setupMarker (config: Config) : string =
 
 let isSetUp (config: Config) : bool = not (File.Exists(setupMarker config))
 
-let private setUp (config: Config) (options: string list) : unit =
+let private setUp (cli: Cli) (config: Config) (options: string list) : unit =
     let marker = setupMarker config
     Directory.CreateDirectory(Path.GetDirectoryName marker) |> ignore
     File.WriteAllText(marker, "")
-    up config options
+    up cli config options
     File.Delete marker
 
-let create (checkout: Checkout) (config: Config) : unit =
-    setUp config (hostPathMount checkout)
+let create (cli: Cli) (checkout: Checkout) (config: Config) : unit =
+    setUp cli config (hostPathMount checkout)
 
-let recreate (checkout: Checkout) (config: Config) : unit =
-    setUp config ("--remove-existing-container" :: hostPathMount checkout)
+let recreate (cli: Cli) (checkout: Checkout) (config: Config) : unit =
+    setUp cli config ("--remove-existing-container" :: hostPathMount checkout)

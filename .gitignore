@@ -14,9 +14,12 @@
 !/justfile
 !/lefthook.yml
 !/LICENSE
+!/mise.lock
+!/mise.toml
 !/permissions.json
 !/README.md
 !/references
+!/renovate.json
 !/skills
 !/standards
 
@@ -32,6 +35,11 @@
 /bin/**/bin/
 /lib/**/obj/
 /lib/**/bin/
+
+# mise.lock names files below `locks`, and an install fails without them.
+!/.mise
+/.mise/*
+!/.mise/locks
 
 # Same tightening for `!/.claude`. That directory is this repo's *project*
 # scope — the repo root doubles as `~/.claude`, so user-scope settings.json

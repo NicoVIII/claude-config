@@ -1,0 +1,2 @@
+mise -C @CONFIG@ which devcontainer	absent.exit1
+mise -C @CONFIG@ install npm:@devcontainers/cli	offline.exit1
