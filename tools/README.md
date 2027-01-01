@@ -31,7 +31,7 @@ explains why agents work this way.
 - **It refuses a container it cannot trust,** such as one older than its
   configuration or one whose setup did not finish, and says what to do.
 - **`--recreate` deletes whatever exists only inside the container** and closes
-  editors attached to it.
+  editors attached to it. Agents ask first, except for a stopped container.
 - **Exit code 125 means the tool itself failed.** Any other code is the
   command's own.
 - **A worktree uses the main checkout's container.** It has to lie inside the

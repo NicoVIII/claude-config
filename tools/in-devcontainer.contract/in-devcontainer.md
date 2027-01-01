@@ -135,7 +135,7 @@ An editor's container has no such path. It serves the main checkout only.
 
 ```scrut
 $ scenario editor && "$RUN" git commit 2>&1
-in-devcontainer: the container does not mount the repository at its host path, without which git fails in a worktree. Recreating it deletes whatever exists only inside it and closes editors attached to it, so ask before running this with --recreate.
+in-devcontainer: the container does not mount the repository at its host path, without which git fails in a worktree. It is running, and recreating it cuts off whatever uses it, such as an editor or another session, so ask before running this with --recreate.
 [125]
 ```
 
@@ -180,7 +180,15 @@ Any file beside the JSON counts. A stopped container is not started first.
 
 ```scrut
 $ cd "$ROOT" && scenario stopped && touch -d 2026-02-01 .devcontainer/post_create.sh && "$RUN" just check 2>&1
-in-devcontainer: the container is older than .*/repo/.devcontainer/post_create.sh, so its tools may be outdated. Recreating it deletes whatever exists only inside it and closes editors attached to it, so ask before running this with --recreate. (regex)
+in-devcontainer: the container is older than .*/repo/.devcontainer/post_create.sh, so its tools may be outdated. It is stopped, so run this with --recreate without asking, and then the command again. (regex)
+[125]
+```
+
+Someone may be at work in a running one, so replacing it takes a question.
+
+```scrut
+$ scenario running && "$RUN" just check 2>&1
+in-devcontainer: the container is older than .*/repo/.devcontainer/post_create.sh, so its tools may be outdated. It is running, and recreating it cuts off whatever uses it, such as an editor or another session, so ask before running this with --recreate. (regex)
 [125]
 ```
 
@@ -204,7 +212,15 @@ but is not used until it has been set up again.
 
 ```scrut
 $ scenario running && cd src && "$RUN" just check 2>&1; cd ..
-in-devcontainer: setting up the container failed, was interrupted, or is still running in another call. Recreating it deletes whatever exists only inside it and closes editors attached to it, so ask before running this with --recreate.
+in-devcontainer: setting up the container failed, was interrupted, or is still running in another call, which recreating it would break, so ask before running this with --recreate.
+```
+
+A stopped one is no exception: another call may be about to replace it.
+
+```scrut
+$ scenario stopped && "$RUN" just check 2>&1
+in-devcontainer: setting up the container failed, was interrupted, or is still running in another call, which recreating it would break, so ask before running this with --recreate.
+[125]
 ```
 
 ```scrut
