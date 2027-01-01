@@ -1,0 +1,1 @@
+devcontainer up --workspace-folder @ROOT@ --remove-existing-container --mount type=bind,source=@ROOT@,target=@ROOT@	up

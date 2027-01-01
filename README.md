@@ -187,6 +187,14 @@ checks out the new one.
   `audit-standards`' settings check and the shared `bin/skill-refiner` are F#
   programs — the last makes it a prerequisite of the skill-authoring workflow,
   not just of one skill), and `rg` (ripgrep).
+- For repos with a devcontainer, install Docker and the
+  [devcontainer CLI](https://github.com/devcontainers/cli), for example with
+  `pnpm add -g @devcontainers/cli`. `CLAUDE.md` has Claude Code run on the host
+  and send builds, tests and the like into the container through
+  [`bin/in-devcontainer.sh`](bin/in-devcontainer/Program.fs). It creates the
+  container if there is none, and refuses one older than its configuration
+  until you agree to `in-devcontainer.sh --recreate`. The container is not a
+  strict sandbox: it can write to the repository, git hooks included.
 - Add your `settings.json` manually — it is gitignored and not tracked, because
   it holds machine preferences (`theme`, `tui`, `effortLevel`) that the
   `/config` menu rewrites. The permission allowlist is the one part worth

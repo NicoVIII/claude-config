@@ -1,0 +1,5 @@
+docker ps --all --quiet --no-trunc --filter label=devcontainer.local_folder=@ROOT@ --filter label=devcontainer.config_file=@ROOT@/.devcontainer/devcontainer.json	none
+docker ps --all --quiet --no-trunc --filter label=devcontainer.local_folder=@ROOT@ --filter label=devcontainer.config_file=@ROOT@/.devcontainer/devcontainer.json	id
+devcontainer up --workspace-folder @ROOT@ --mount type=bind,source=@ROOT@,target=@ROOT@	up
+docker inspect --type container c1	running.json
+devcontainer exec --workspace-folder @ROOT@ --container-id c1 --remote-env GIT_AUTHOR_NAME=Ada L --remote-env GIT_COMMITTER_NAME=Ada L --remote-env GIT_AUTHOR_EMAIL=ada@example.invalid --remote-env GIT_COMMITTER_EMAIL=ada@example.invalid sh -c cd "$1" && shift && exec "$@" sh /workspaces/repo just check	ran

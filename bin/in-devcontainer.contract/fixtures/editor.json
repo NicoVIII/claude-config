@@ -1,0 +1,21 @@
+[
+  {
+    "Id": "c1",
+    "Created": "2026-01-10T00:00:00.123456789Z",
+    "State": {
+      "Running": true
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Source": "/var/lib/docker/volumes/v/_data",
+        "Destination": "/v"
+      },
+      {
+        "Type": "bind",
+        "Source": "@ROOT@",
+        "Destination": "/workspaces/repo"
+      }
+    ]
+  }
+]
