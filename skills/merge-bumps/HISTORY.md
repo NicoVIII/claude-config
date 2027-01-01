@@ -10,3 +10,4 @@
 2026-12-11 · SimpleOptics · 1244 words · fix big: MERGE=behind is flagged needs-rebase after the major and policy rules, so neither verdict is hidden; a merge refused as out of date moves to the Unstick batch
 2026-12-12 · claude-config · 1276 words · fix small: a docs/standards bump is handed to audit-standards, never merged
 2027-01-01 · claude-config · 1706 words · fix big: renamed from merge-dependabot; takes Renovate PRs, holds a lockfile refresh back until its versions are 7 days old, and treats a widened range as unverified unless the lockfile moved (#34)
+2027-01-01 · claude-config · 1738 words · fix big: superseded-by, which Unstick closes on, needs a PR that covers every bump, and a major no longer replaces a minor or a patch

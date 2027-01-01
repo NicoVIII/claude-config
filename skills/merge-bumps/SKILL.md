@@ -17,7 +17,7 @@ Run `~/.claude/skills/merge-bumps/scripts/survey.sh`. It prints the repo's merge
 - `MERGE`, `FILES`.
 - `REFRESH`: `no` for an ordinary bump. A lockfile refresh takes in versions no bot waited for, so it may only merge once the youngest is 7 days old: `ready(<age>)`, `young(<age>)`, or `unknown(<why>)` where the survey cannot date it. It dates Gleam's `manifest.toml` only. Every Dependabot update of a devcontainer feature is a refresh too, because its lockfile takes in the newest version of every other feature.
 
-Below it: `head:`, the surveyed commit; a `bump:` line per dependency; `arrives:` with the release date of each version a refresh brings in; `range:`, where a bump changed a version range, with what the lockfile did; `superseded-by:` where another open Dependabot PR takes a Dependabot PR's dependency further; and `notes:` links.
+Below it: `head:`, the surveyed commit; a `bump:` line per dependency; `arrives:` with the release date of each version a refresh brings in; `range:`, where a bump changed a version range, with what the lockfile did; `superseded-by:` where another open Dependabot PR makes a Dependabot PR redundant, covering all its bumps from the same versions to the same or further ones, and no major standing in for a smaller step; and `notes:` links.
 
 If it fails, fix the cause — don't fall back to hand-rolled `gh` queries, since the point is that every run classifies on the same facts.
 

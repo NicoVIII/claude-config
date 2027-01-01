@@ -156,6 +156,68 @@ let tests =
                   Expect.equal (Bumps.supersededBy [ 131, [ toward "1.1.0" ] ] [ toward unordered ]) None unordered
           }
 
+          test "a major replaces another major, never a minor or a patch" {
+              // Arrange — Dependabot keeps majors in PRs of their own, so both
+              // are open at once and the smaller one is still wanted
+              let toward (version: string) =
+                  Bumps.parse $"Updates `axios` from 1.1.0 to {version}" ""
+
+              // Act
+              let supersedes theirs ours =
+                  Bumps.supersededBy [ 131, toward theirs ] (toward ours) = Some 131
+
+              // Assert
+              Expect.isFalse (supersedes "2.0.0" "1.2.0") "major over minor"
+              Expect.isFalse (supersedes "2.0.0" "1.1.1") "major over patch"
+              Expect.isTrue (supersedes "3.0.0" "2.0.0") "major over major"
+              Expect.isTrue (supersedes "1.2.0" "1.1.1") "minor over patch"
+          }
+
+          test "sorts 0.x the way Dependabot groups it" {
+              // Arrange — to Dependabot 0.27 -> 0.28 is a minor
+              let toward (version: string) =
+                  Bumps.parse $"Updates `axios` from 0.27.2 to {version}" ""
+
+              // Act & Assert
+              Expect.equal (Bumps.supersededBy [ 131, toward "1.0.0" ] (toward "0.28.0")) None "1.0 is the major"
+              Expect.equal (Bumps.supersededBy [ 131, toward "0.28.0" ] (toward "0.27.3")) (Some 131) "same group"
+          }
+
+          test "never replaces a bump from another version" {
+              // Arrange — two projects of one repository on different versions
+              let ours = Bumps.parse "Updates `axios` from 1.1.0 to 1.2.0" ""
+              let theirs = Bumps.parse "Updates `axios` from 2.0.0 to 2.1.0" ""
+
+              // Act & Assert
+              Expect.equal (Bumps.supersededBy [ 131, theirs ] ours) None "the other project's bump"
+          }
+
+          test "a PR listing a package twice counts at its lowest" {
+              // Arrange
+              let ours = Bumps.parse "Updates `axios` from 1.1.0 to 1.2.0" ""
+
+              let theirs =
+                  Bumps.parse "Updates `axios` from 1.1.0 to 1.3.0\nUpdates `axios` from 1.1.0 to 1.1.1" ""
+
+              // Act & Assert
+              Expect.equal (Bumps.supersededBy [ 131, theirs ] ours) None "behind in one place"
+          }
+
+          test "replaces a grouped PR only when it covers every member" {
+              // Arrange
+              let group =
+                  Bumps.parse "Updates `jest` from 29.6.0 to 29.7.0\nUpdates `axios` from 1.1.0 to 1.2.0" ""
+
+              let axiosAlone = Bumps.parse "Updates `axios` from 1.1.0 to 1.3.0" ""
+
+              let newerGroup =
+                  Bumps.parse "Updates `jest` from 29.6.0 to 29.7.0\nUpdates `axios` from 1.1.0 to 1.3.0" ""
+
+              // Act & Assert
+              Expect.equal (Bumps.supersededBy [ 131, axiosAlone ] group) None "closing it would lose jest"
+              Expect.equal (Bumps.supersededBy [ 131, newerGroup ] group) (Some 131) "nothing is lost"
+          }
+
           test "leaves PRs on unrelated dependencies alone" {
               // Arrange
               let ours = Bumps.parse "Updates `lodash` from 4.17.20 to 4.17.21" ""

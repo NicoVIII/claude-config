@@ -106,22 +106,45 @@ let worst (bumps: Bump list) =
     |> Option.map (fun bump -> bump.level)
     |> Option.defaultValue (Unclear "no bump found in the body or title")
 
-/// Two open bot PRs on one dependency: the lower target is superseded by the
-/// higher. Grouped PRs take part through every member they share, and the
-/// furthest-ahead rival wins when several qualify.
-let supersededBy (others: (int * Bump list) list) (bumps: Bump list) =
-    let ourTarget name =
-        bumps
-        |> List.tryFind (fun bump -> bump.name = name)
-        |> Option.bind (fun bump -> ordinal bump.toVersion)
+/// Whether moving to `target` replaces moving from `from` to `our`. A major
+/// replaces only another major: the smaller step stays wanted however the major
+/// turns out. Judged by the first number, as Dependabot sorts its groups, and
+/// not by Level, to which 0.27 -> 0.28 is a major too.
+let private overtakes (from: int list) (our: int list) (target: int list) =
+    target >= our
+    && (List.head target = List.head our || List.head our <> List.head from)
 
-    others
-    |> List.collect (fun (other, theirs) ->
+/// The version `theirs` takes our dependency to, where that makes our bump
+/// redundant. Only from the same version: another one belongs to another project
+/// in the repository. Every such entry has to do so, and the lowest counts.
+let private replacement (theirs: Bump list) (ours: Bump) =
+    let targets =
         theirs
-        |> List.choose (fun their ->
-            match ourTarget their.name, ordinal their.toVersion with
-            | Some ours, Some target when ours < target -> Some(other, target)
-            | _ -> None))
+        |> List.filter (fun their -> their.name = ours.name && their.fromVersion = ours.fromVersion)
+        |> List.map (fun their -> ordinal their.toVersion)
+
+    match ordinal ours.fromVersion, ordinal ours.toVersion with
+    | Some from, Some our when
+        not (List.isEmpty targets)
+        && targets |> List.forall (Option.exists (overtakes from our))
+        ->
+        Some(our, targets |> List.choose id |> List.min)
+    | _ -> None
+
+/// The open PR that makes this one redundant. A superseded PR gets closed, so
+/// its replacement has to cover every bump in it and be ahead on at least one.
+/// The furthest-ahead rival wins when several qualify.
+let supersededBy (others: (int * Bump list) list) (bumps: Bump list) =
+    others
+    |> List.choose (fun (other, theirs) ->
+        let replaced = bumps |> List.choose (replacement theirs)
+        let coversAll = List.length replaced = List.length bumps
+        let isAhead = replaced |> List.exists (fun (our, target) -> target > our)
+
+        if coversAll && isAhead then
+            Some(other, replaced |> List.map snd)
+        else
+            None)
     |> List.sortByDescending snd
     |> List.tryHead
     |> Option.map fst
