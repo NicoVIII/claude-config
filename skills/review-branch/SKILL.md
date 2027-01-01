@@ -91,7 +91,3 @@ Report in a few lines: which reviewers ran, what was fixed, what is left for me,
 - **Something left for me:** stop and ask before landing, also where landing normally needs no question.
 
 Delete the export directory at the end.
-
----
-
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/tools/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.

@@ -23,7 +23,7 @@ beside a skill is this config's own addition, see
 | [`verify-bump`](verify-bump/SKILL.md) | Land a dependency bump that green CI alone doesn't prove safe. | Opus | 🟢 Usable |
 | [`groom`](groom/SKILL.md) | Clear the dead and duplicated issues out of one repo's backlog. | Opus | 🟢 Usable |
 | [`scope-milestone`](scope-milestone/SKILL.md) | Say what the next milestone promises, and which issues it needs. | Opus | 🟢 Usable |
-| [`review-branch`](review-branch/SKILL.md) | Have a fresh Claude, Kimi and GPT look for bugs in finished work before it lands. | Opus | 🚧 WIP |
+| [`review-branch`](review-branch/SKILL.md) | Have a fresh Claude, Kimi and GPT look for bugs in finished work before it lands. | Opus | 🟢 Usable |
 | [`cut-release`](cut-release/SKILL.md) | Decide whether a release is due and which version, then ship it and check what arrived. | Opus | 🧪 Experimental |
 | [`file-issue`](file-issue/SKILL.md) | File an issue someone could start cold, or refine a rough one to that bar. | Opus | 🟢 Usable |
 | [`audit-standards`](audit-standards/SKILL.md) | File issues where a repo, its code included, falls short of the standards. | Opus | 🟢 Usable |
@@ -44,7 +44,7 @@ beside a skill is this config's own addition, see
 | --- | --- | --- | --- |
 | [`author-skill`](author-skill/SKILL.md) | Capture a session's workflow as a new skill, or refine an existing one. | Opus or Fable | 🟢 Usable |
 | [`skill-retro`](skill-retro/SKILL.md) | Improve a skill right after running it, from observed friction. | Opus | 🟢 Usable |
-| [`skill-compact`](skill-compact/SKILL.md) | Shrink a skill that has accreted more rules than it needs. | Opus | 🧪 Experimental |
+| [`skill-compact`](skill-compact/SKILL.md) | Shrink a skill that has accreted more rules than it needs. | Opus | 🟢 Usable |
 | [`instructions-retro`](instructions-retro/SKILL.md) | Check whether `CLAUDE.md` and friends helped or misled a run without a skill. | Opus | 🟢 Usable |
 
 ### Session helpers
