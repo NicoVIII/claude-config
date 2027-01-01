@@ -29,7 +29,7 @@ Personal — never copy them into project repos or force them on contributors. P
 
 ## Devcontainers
 
-- On the host, in a repo with a devcontainer, run whatever needs the project's toolchain through `~/.claude/bin/in-devcontainer.sh <command>`: builds, tests, linters, package managers, and `git commit` where a hook runs any of them. The host has other versions of those tools or none, and dependencies' code belongs in the container. Editing, searching, other git commands, `gh` and `/review-branch` stay on the host.
+- On the host, in a repo with a devcontainer, run whatever needs the project's toolchain through `~/.claude/tools/in-devcontainer.sh <command>`: builds, tests, linters, package managers, and `git commit` where a hook runs any of them. The host has other versions of those tools or none, and dependencies' code belongs in the container. Editing, searching, other git commands, `gh` and `/review-branch` stay on the host.
 - Exit 125 means the container was not usable, not that the command failed: follow the reason it prints, and don't fall back to the host's tools. Recreating a container deletes whatever exists only inside it, so ask me before `--recreate`.
 - A command that times out or is interrupted keeps running in the container: stop it there before starting it again.
 - A repo's first call creates its container, and `--recreate` a new one: run either in the background, since a timeout would leave the container half set up.

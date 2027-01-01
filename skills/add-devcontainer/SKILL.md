@@ -71,7 +71,7 @@ df -h /; docker system df
 Then build and verify the versions actually landed. `in-devcontainer.sh --cli` runs the devcontainer CLI that `~/.claude` pins, which is not on `PATH`. A feature accepting a version option is not evidence it honored it:
 
 ```sh
-~/.claude/bin/in-devcontainer.sh --cli build --workspace-folder . --image-name <name>:verify
+~/.claude/tools/in-devcontainer.sh --cli build --workspace-folder . --image-name <name>:verify
 docker run --rm <name>:verify bash -lc 'dotnet --version; just --version; shellcheck --version | awk "/^version:/{print \$2}"'
 ```
 
@@ -80,8 +80,8 @@ Report it as a pinned-vs-actual table. A mismatch is a finding, not a rounding e
 Finally run the repo's real check suite inside the container, which is the only test that matters:
 
 ```sh
-~/.claude/bin/in-devcontainer.sh --cli up --workspace-folder .
-~/.claude/bin/in-devcontainer.sh --cli exec --workspace-folder . bash -lc '<the repo check command>'
+~/.claude/tools/in-devcontainer.sh --cli up --workspace-folder .
+~/.claude/tools/in-devcontainer.sh --cli exec --workspace-folder . bash -lc '<the repo check command>'
 ```
 
 Clean up afterwards: remove the images and containers you created, and nothing else. There is no `devcontainer down`; stop it with `docker rm -f <containerId>` using the id `up` printed.
@@ -128,4 +128,4 @@ Either way, delete every setup step that states its own version, any script that
 
 Following the target repo's own conventions, record two things: that versions are pinned in `devcontainer.json`, or through the package manager that installs the tool, and bumped there rather than in the workflow, and the feature priority order, for whoever adds the next tool. If the container shares host credentials or config read-write, say so wherever someone decides whether to open it — that is a convenience, not a sandbox.
 
-This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/bin/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.
+This skill is not yet battle-tested. At the end of the run, say briefly whether any instruction above was ambiguous, wrong, or needed a workaround. If none was and I corrected nothing during the run, log it instead: from the session repo's working directory run `~/.claude/tools/skill-refiner.sh <this skill's name> log run`, then commit the `HISTORY.md` line it names, alone, in the repo that holds the skill. Where that script does not exist, skip the logging.

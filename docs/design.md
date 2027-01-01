@@ -1,7 +1,7 @@
 # Design
 
 Why this config is laid out the way it is. Nothing here is needed to use the
-skills; the [README](../README.md) covers that.
+skills; [skills/README.md](../skills/README.md) covers that.
 
 Two ideas drive the structure. First, **context is billed**: anything that
 auto-loads — `CLAUDE.md`, every skill's frontmatter `description` — costs
@@ -25,18 +25,18 @@ flowchart LR
     subgraph demand ["read or run only when pointed at"]
         REF["references/*.md"]
         STD["standards/*.md"]
-        BIN["bin/, lib/ and per-skill helpers"]
+        TOOLS["tools/, lib/ and per-skill helpers"]
     end
     DESC -->|"trigger phrase matches"| BODY
     BODY -->|"reads by path"| REF
     CM -->|"names the work each is read before"| STD
-    BODY -->|"shells out to"| BIN
+    BODY -->|"shells out to"| TOOLS
 ```
 
 Second, **skills are maintained like code**: every run leaves evidence, the
 evidence drives edits, and growth is measured so accretion has a counter-force.
 `/skill-retro` turns a run's observed friction into edits and logs both how the
-run went and what the edit did to the skill's `HISTORY.md`; `bin/skill-refiner`
+run went and what the edit did to the skill's `HISTORY.md`; `tools/skill-refiner`
 rates maturity from that log and reports growth since the last size anybody
 settled on deliberately; `/skill-compact` is the separate pass that
 shrinks — separate because removing text in the same pass that fixes friction
@@ -48,7 +48,7 @@ flowchart TD
     AUTHOR -->|"log creation: origin baseline"| LOG["HISTORY.md"]
     RUN --> RETRO["/skill-retro<br/>observed friction → skill edits"]
     RETRO -->|"log retro, then log fix"| LOG
-    LOG -->|"skill-refiner maturity"| TABLE["README maturity table"]
+    LOG -->|"skill-refiner maturity"| TABLE["maturity table<br/>in skills/README.md"]
     RETRO -->|"skill-refiner ratio past trigger"| COMPACT["/skill-compact<br/>shrink, record new baseline"]
     COMPACT --> LOG
     RETRO --> RUN
@@ -63,7 +63,7 @@ Code, which starts the devcontainer and works inside it. An agent stays on the
 host, where it reads and edits the checkout, which is mounted into the
 container. Each command that needs the project's tools it sends into the
 container, through
-[`bin/in-devcontainer.sh`](../bin/in-devcontainer/Program.fs).
+[`tools/in-devcontainer.sh`](../tools/in-devcontainer/Program.fs).
 
 ```mermaid
 flowchart LR
@@ -119,7 +119,7 @@ that met no friction log itself — and by nothing else. One line per event:
 — the date, the repo the run happened in, the SKILL.md's size at that moment,
 and what happened: `created`, `run`, `retro clean|minor|major`, `fix small|big`, or
 `compacted`. Three readers depend on that shape, which is why the file is
-written only through `~/.claude/bin/skill-refiner.sh <skill> log …` and never by
+written only through `~/.claude/tools/skill-refiner.sh <skill> log …` and never by
 hand, and why earlier lines are never rewritten:
 
 - `skill-refiner maturity` rates the skill from the runs since the last
@@ -137,9 +137,10 @@ project repo and travels with the skill; without this config a collaborator can
 still read it, but it degrades to a changelog nothing rates. Since nobody there
 has read this document, the first entry logged into a project tree seeds a
 `.claude/skills/README.md` beside it saying the same thing for that audience —
-[`bin/skill-refiner/ProjectSkillsReadme.md`](../bin/skill-refiner/ProjectSkillsReadme.md)
+[`tools/skill-refiner/ProjectSkillsReadme.md`](../tools/skill-refiner/ProjectSkillsReadme.md)
 is the text, planted once and never overwritten. It also carries that tree's
-maturity table, the counterpart of the one in the README and the only place a project
+maturity table, the counterpart of the one in
+[`skills/README.md`](../skills/README.md) and the only place a project
 skill's suggested model is recorded. It arrives with headers and no rows: the
 rating comes from the log, but the summary and the model do not, so
 `skill-refiner maturity` asks for the row rather than inventing one. Seeding

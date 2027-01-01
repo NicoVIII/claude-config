@@ -9,7 +9,7 @@ Reduce what loads into every session in every project, without losing a preferen
 
 `~/.claude/CLAUDE.md` only. Removal only — never add a rule in this pass; note what you spot and let a later session add it. `/skill-compact` keeps its passes separate for this reason, and CLAUDE.md has the same failure mode: additions made alongside a removal cancel it.
 
-The pass must never end with **more words in CLAUDE.md than it started**. A rule moved into a standard, a project's AGENTS.md or a SKILL.md counts as removed — those load in fewer sessions. A move that opens a new standard also adds that standard's line to CLAUDE.md, and the line counts against the pass. When no candidate carries evidence, say so and commit nothing: a cut made only to have one is the failure this pass guards against. `~/.claude/bin/claude-md-growth.sh` reads a pass from the commit it left, so after one that committed nothing it still reports the file over its trigger — say that too.
+The pass must never end with **more words in CLAUDE.md than it started**. A rule moved into a standard, a project's AGENTS.md or a SKILL.md counts as removed — those load in fewer sessions. A move that opens a new standard also adds that standard's line to CLAUDE.md, and the line counts against the pass. When no candidate carries evidence, say so and commit nothing: a cut made only to have one is the failure this pass guards against. `~/.claude/tools/claude-md-growth.sh` reads a pass from the commit it left, so after one that committed nothing it still reports the file over its trigger — say that too.
 
 Compaction passes have no run log of their own. Git is the log:
 
@@ -57,7 +57,7 @@ Ranked by how well the evidence holds:
 3. **A rule scoped to one kind of work, one repo, or one workflow.** Move it; see above.
 4. **A special case that never recurred.** `blame` names the commit and its message gives the reason; nothing resembling it in the log since. Weak on its own — a special case can be rare *and* load-bearing, so pair it with 1.
 
-Don't cut a rule because the model running this pass would follow it unprompted. `/skill-compact` can use that test — a skill has one suggested model in the README table. CLAUDE.md has none: it loads for every model, including Haiku and Sonnet subagents spawned inside a session that started on Opus, and the harness prompt around it varies by model, surface, and Claude Code version — none of it versioned here, none of it observable for the sessions you are cutting on behalf of. What you would do unprompted is evidence about you, not about the file.
+Don't cut a rule because the model running this pass would follow it unprompted. `/skill-compact` can use that test — a skill has one suggested model in the maturity table. CLAUDE.md has none: it loads for every model, including Haiku and Sonnet subagents spawned inside a session that started on Opus, and the harness prompt around it varies by model, surface, and Claude Code version — none of it versioned here, none of it observable for the sessions you are cutting on behalf of. What you would do unprompted is evidence about you, not about the file.
 
 ## Decide
 

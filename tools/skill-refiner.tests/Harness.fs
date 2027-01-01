@@ -66,11 +66,14 @@ let private create () =
     for file in deployment do
         File.Copy(Path.Combine(AppContext.BaseDirectory, file), Path.Combine(bin, file))
 
-    // A README is half of what marks the root. The table starts empty, so
-    // `claimedRating` reports "unlisted" until a test chooses to list a skill.
+    // A README is half of what marks the root.
+    File.WriteAllText(Path.Combine(dir, "README.md"), "# Test root\n")
+
+    // The table starts empty, so `claimedRating` reports "unlisted" until a
+    // test chooses to list a skill.
     File.WriteAllText(
-        Path.Combine(dir, "README.md"),
-        "# Test root\n\n| Skill | Summary | Suggested model | Maturity |\n| --- | --- | --- | --- |\n"
+        Path.Combine(dir, "skills", "README.md"),
+        "| Skill | Summary | Suggested model | Maturity |\n| --- | --- | --- | --- |\n"
     )
 
     let sessionRepo = Path.Combine(dir, sessionRepoName)
@@ -139,15 +142,15 @@ let loggedSized (name: string) (entries: (int * string) list) (root: Root) =
 /// compares its log-derived rating against.
 let listed (name: string) (maturity: string) (root: Root) =
     File.AppendAllText(
-        Path.Combine(root.Dir, "README.md"),
-        $"| [`{name}`](skills/{name}/SKILL.md) | summary | Sonnet | {maturity} |\n"
+        Path.Combine(root.Dir, "skills", "README.md"),
+        $"| [`{name}`]({name}/SKILL.md) | summary | Sonnet | {maturity} |\n"
     )
 
 /// The same row with the bare name as link text, as a hand-written table spells it.
 let listedWithoutBackticks (name: string) (maturity: string) (root: Root) =
     File.AppendAllText(
-        Path.Combine(root.Dir, "README.md"),
-        $"| [{name}](skills/{name}/SKILL.md) | summary | Sonnet | {maturity} |\n"
+        Path.Combine(root.Dir, "skills", "README.md"),
+        $"| [{name}]({name}/SKILL.md) | summary | Sonnet | {maturity} |\n"
     )
 
 /// The session repo's own tree, `.claude/skills` — where a name resolves before
@@ -165,9 +168,7 @@ let projectLogged (name: string) (events: string list) (root: Root) =
     historyIn (projectSkillDir root name) (events |> List.map (fun event -> "repo-a", 100, event))
 
 /// The project's maturity table, in the README seeding plants beside its
-/// skills. Absent this, a project skill is rated by its log alone. The links
-/// are relative to that file, so they carry no `skills/` segment — which is
-/// why the row is matched on link text rather than on a path.
+/// skills. Absent this, a project skill is rated by its log alone.
 let projectListed (name: string) (maturity: string) (root: Root) =
     let readme = Path.Combine(root.SessionRepo, ".claude", "skills", "README.md")
 
@@ -176,8 +177,12 @@ let projectListed (name: string) (maturity: string) (root: Root) =
 
     File.AppendAllText(readme, $"| [`{name}`]({name}/SKILL.md) | summary | Sonnet | {maturity} |\n")
 
-/// The same path inside the config tree, which the repo's own README covers
-/// and where a file of this name would read as the maturity table.
+/// A config tree that has lost its table. An existing README is never
+/// overwritten, so with one in place a test could not tell that seeding was
+/// skipped for the tree's own sake.
+let withoutConfigTable (root: Root) =
+    File.Delete(Path.Combine(root.Dir, "skills", "README.md"))
+
 let configSkillsReadme (root: Root) =
     let path = Path.Combine(root.Dir, "skills", "README.md")
 
@@ -226,12 +231,12 @@ let configWorktree (root: Root) =
     git [ "worktree"; "add"; "--quiet"; "-b"; "branch"; worktree ]
     worktree
 
-/// Adds a row to the README at the top of a worktree, which `listed` cannot
-/// reach since it writes the root's.
+/// Adds a row to the skills README of a worktree, which `listed` cannot reach
+/// since it writes the root's.
 let listedIn (worktree: string) (name: string) (maturity: string) =
     File.AppendAllText(
-        Path.Combine(worktree, "README.md"),
-        $"| [`{name}`](skills/{name}/SKILL.md) | summary | Sonnet | {maturity} |\n"
+        Path.Combine(worktree, "skills", "README.md"),
+        $"| [`{name}`]({name}/SKILL.md) | summary | Sonnet | {maturity} |\n"
     )
 
 /// Invokes the CLI from another directory than the session repo — a worktree.

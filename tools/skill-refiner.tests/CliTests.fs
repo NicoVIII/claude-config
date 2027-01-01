@@ -948,9 +948,10 @@ let private treeTests =
                       "naming the column nothing else in the loop records")
           }
 
-          test "seeds nothing for a skill of this config's own tree, which the repo README covers" {
+          test "seeds nothing for a skill of this config's own tree, even where its table is missing" {
               withRoot (fun root ->
                   // Arrange
+                  root |> withoutConfigTable
                   root |> skill "demo" (words 7)
 
                   // Act
@@ -962,13 +963,14 @@ let private treeTests =
 
                   Expect.isNone
                       (root |> configSkillsReadme)
-                      "and no README appeared inside the config tree's skills/, where it would read as a table")
+                      "and no explainer meant for a project appeared in the config tree")
           }
 
           test "logs a config worktree's skill, named by its directory, there and seeds nothing" {
               withRoot (fun root ->
                   // Arrange — a worktree of the config, beside the live root
                   // the binary ships in
+                  root |> withoutConfigTable
                   root |> skill "demo" (words 7)
                   root |> skill "other" (words 7)
                   let worktree = root |> configWorktree
@@ -1004,9 +1006,9 @@ let private treeTests =
                   Expect.isNone (root |> historyFile "demo") "not the live one, outside the commit being prepared")
           }
 
-          test "rates a config worktree's skill against the worktree's root README" {
+          test "rates a config worktree's skill against the worktree's own table" {
               withRoot (fun root ->
-                  // Arrange — the row exists only in the worktree's README, so
+                  // Arrange — the row exists only in the worktree's table, so
                   // finding it proves which file was read
                   root |> skill "demo" (words 100)
                   root |> logged "demo" [ "retro clean" ]
