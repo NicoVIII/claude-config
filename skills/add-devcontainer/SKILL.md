@@ -8,6 +8,8 @@ Give a repo a devcontainer that *is* its toolchain definition: every tool versio
 
 Scope: one repository. This skill sets up the container and points CI at it. It does not set up the bots that update those versions (`add-dependency-updates` does, and is worth running after this one), publish prebuilt images to a registry, or tune CI caching — stop and report if the user wants those.
 
+Before starting, check the repo against the two cases in `repo-setup.md` § Toolchain (`docs/standards/` in this repo, else `~/.claude/standards/`) that pin their tools with mise instead. If it is one, say so and stop.
+
 ## Pin to what the machine already runs
 
 Read what the repo asks for before choosing anything: its README setup section, its CI workflow, and any `AGENTS.md`. That list plus the repo's build tooling is the tool inventory. Strike the tools a package manager of the repo already installs (`.config/dotnet-tools.json`, `package.json`): they stay pinned there and get no feature. The package manager itself stays on the list.
