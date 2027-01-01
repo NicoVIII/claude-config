@@ -4,10 +4,19 @@ Shared skills and configuration for Claude Code, versioned as `~/.claude`.
 Primarily versioning my own setup, but meant to be usable by others —
 fork it and make it yours.
 
-## Skills
+## What is in here
 
-[skills/README.md](skills/README.md) lists the skills, the model to run each
-with, and the order they are meant to run in.
+| Part | What it does | Where |
+| --- | --- | --- |
+| **Instructions** | Tell the agent how I want work done, in every session. `CLAUDE.md` always loads and names the standard to read before each kind of work. | [`CLAUDE.md`](CLAUDE.md), [`standards/`](https://github.com/NicoVIII/standards) |
+| **Skills** | Workflows you start, such as `/prioritize` or `/file-issue`. Some bring helpers of their own. | [`skills/`](skills/README.md) |
+| **Tools** | Command-line programs that instructions and skills call, and that you can run too. | [`tools/`](tools/README.md) |
+
+They are built to work together: `CLAUDE.md` has agents use one of the tools and
+start one of the skills by itself, and several skills read the standards.
+
+New here? [Set it up](#setup), replace `CLAUDE.md` with your own preferences, then
+see [how the skills work together](skills/README.md#workflows).
 
 ## Setup
 
@@ -51,13 +60,10 @@ checks out the new one.
   and [Node.js](https://nodejs.org) 22.12 or newer. mise installs the
   [devcontainer CLI](https://github.com/devcontainers/cli) at a pinned version
   on first use, and does not have to be activated in your shell; the CLI itself
-  runs on Node.js. To call it yourself, use `tools/in-devcontainer.sh --cli`. Keep mise up to date, since it regularly gets security
-  fixes. `CLAUDE.md` has Claude Code run on the host and send builds, tests and
-  the like into the container through
-  [`tools/in-devcontainer.sh`](tools/in-devcontainer/Program.fs). It creates the
-  container if there is none, and refuses one older than its configuration
-  until you agree to `in-devcontainer.sh --recreate`. The container is not a
-  strict sandbox: it can write to the repository, git hooks included.
+  runs on Node.js. Keep mise up to date, since it regularly gets security fixes.
+  `CLAUDE.md` has Claude Code run on the host and send builds, tests and the like
+  into the container through
+  [`in-devcontainer.sh`](tools/README.md#in-devcontainersh).
 - Add your `settings.json` manually — it is gitignored and not tracked, because
   it holds machine preferences (`theme`, `tui`, `effortLevel`) that the
   `/config` menu rewrites. The permission allowlist is the one part worth
@@ -75,22 +81,14 @@ checks out the new one.
 - To change the config itself — its helpers, checks or tests — read
   [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Contents
+## Other folders
 
-- `CLAUDE.md` — global personal preferences, loaded into every Claude Code session; applies automatically after cloning
-- `.claude/CLAUDE.md` — guardrails for working on this repo; loads in sessions started here and in no other project
-- `references/` — conventions the skills need wherever they run; nothing auto-loads them, so the skills that need one point at it by path
-- `standards/` — how I do a kind of work wherever it comes up, one file per condition; `CLAUDE.md` names when each is read. A submodule: the files live in [NicoVIII/standards](https://github.com/NicoVIII/standards), whose README says how they are written and how a project takes them in without this config
-- `skills/` — slash-command skills for Claude Code, see the table above; each
-  follows the [Agent Skills](https://agentskills.io/specification) layout, so a
-  skill folder — `SKILL.md` plus its `scripts/` — is portable to any agent that
-  reads the standard, except where an F# helper reaches out to `tools/` or `lib/`;
-  the `HISTORY.md` beside it is this config's own addition, see
-  [The history log](docs/design.md#the-history-log)
-- `tools/` — runnable helpers shared by several skills, rather than owned by one,
-  and so belonging to no skill folder
+- `references/` — conventions the skills need wherever they run; nothing
+  auto-loads them, so the skills that need one point at it by path
 - `lib/` — what only the helpers themselves use, so nobody runs it directly
 - `docs/` — design rationale for people; no skill or agent reads it
+- `.claude/` — instructions and permissions for working on this repo; they load
+  in sessions started here and in no other project
 
 ## Design
 

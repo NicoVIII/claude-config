@@ -5,6 +5,12 @@ together. Start one by typing `/<name>`; most also start when a request matches
 their description. What they need installed is under
 [After cloning](../README.md#after-cloning).
 
+Each folder follows the [Agent Skills](https://agentskills.io/specification)
+layout, so a skill works in any agent that reads the standard, unless it has a
+helper in `scripts/`: those need this repository's `lib/`. The `HISTORY.md`
+beside a skill is this config's own addition, see
+[The history log](../docs/design.md#the-history-log).
+
 ## Skills
 
 ### Repo upkeep

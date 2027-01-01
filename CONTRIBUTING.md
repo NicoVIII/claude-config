@@ -111,10 +111,11 @@ The seam depends on what the helper reaches:
 
 Read [`references/helpers.md`](references/helpers.md) first: when a skill
 should ship one, why it is an F# project, where it lives, how a skill names it.
-Then three registrations no check reminds you of:
+Then four registrations no check reminds you of:
 
 - **A new suite is added to `just test` or `just contract` by hand.** Both
   name their suites one by one.
+- **A tool in `tools/` gets a section in [`tools/README.md`](tools/README.md).**
 - **An F# project deeper than `tools/*`, `lib/*` or `skills/*/scripts/*` needs its
   level listed in [`.github/dependabot.yml`](.github/dependabot.yml),** or no
   NuGet bump reaches it.
