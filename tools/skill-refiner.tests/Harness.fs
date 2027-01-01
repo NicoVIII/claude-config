@@ -130,10 +130,6 @@ let history (name: string) (entries: (string * int * string) list) (root: Root) 
 let logged (name: string) (events: string list) (root: Root) =
     root |> history name (events |> List.map (fun event -> "repo-a", 100, event))
 
-/// The 🛡️ Battle-tested case, where which repo a run happened in is the point.
-let loggedIn (name: string) (entries: (string * string) list) (root: Root) =
-    root |> history name (entries |> List.map (fun (repo, event) -> repo, 100, event))
-
 /// The ratio case, where the recorded sizes are the point.
 let loggedSized (name: string) (entries: (int * string) list) (root: Root) =
     root |> history name (entries |> List.map (fun (words, event) -> "repo-a", words, event))

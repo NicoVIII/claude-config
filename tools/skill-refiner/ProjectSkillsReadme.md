@@ -9,19 +9,18 @@ nothing beyond an agent that reads skills.
 | --- | --- | --- | --- |
 
 **Suggested model** is the model to run the skill with. **Maturity** is
-🚧 WIP → 🧪 Experimental → 🟢 Usable → 🛡️ Battle-tested, rated from the skill's
-`HISTORY.md` rather than claimed.
+🚧 WIP → 🧪 Experimental → 🟢 Usable, rated from the skill's `HISTORY.md` rather
+than claimed.
 
 That log is not part of the skill format. It records the skill's upkeep, one
 line per event:
 
-    2026-08-03 · this-repo · 1233 words · fix big: <what the edit changed>
+    2026-08-03 · this-repo · 1233 words · fix: <what the edit changed>
 
 — the date, the repo the run happened in, the SKILL.md's word count at that
-moment, and what happened (`created`, `run`, `retro clean|minor|major`,
-`fix small|big`, `compacted`). Read together, the lines say which runs went
-badly, what each edit changed, and how far the text has grown since anyone last
-shortened it — so a skill can be improved from evidence rather than memory.
+moment, and what happened (`created`, `run`, `retro ok|major`, `fix`,
+`compacted`). Read together, the lines say which runs went badly, what each
+edit changed, and how far the text has grown since anyone last shortened it — so a skill can be improved from evidence rather than memory.
 They are appended by tooling and parsed by it: a line edited by hand breaks the
 word-count series the rating reads.
 

@@ -113,18 +113,18 @@ skills above — and by a run's own executor, when the feedback footer has a run
 that met no friction log itself — and by nothing else. One line per event:
 
 ```
-2026-08-03 · claude-config · 1233 words · fix big: failure branch now …
+2026-08-03 · claude-config · 1233 words · fix: failure branch now …
 ```
 
 — the date, the repo the run happened in, the SKILL.md's size at that moment,
-and what happened: `created`, `run`, `retro clean|minor|major`, `fix small|big`, or
-`compacted`. Three readers depend on that shape, which is why the file is
+and what happened: `created`, `run`, `retro ok|major`, `fix`, or `compacted`.
+Entries from before 2027 grade finer, `retro clean|minor` and `fix small|big`,
+and read as `retro ok` and `fix`. Three readers depend on that shape, which is why the file is
 written only through `~/.claude/tools/skill-refiner.sh <skill> log …` and never by
 hand, and why earlier lines are never rewritten:
 
 - `skill-refiner maturity` rates the skill from the runs since the last
-  major retro — and, for 🛡️ Battle-tested, since the last big fix too, and from
-  how many repos those runs came from, which is what the repo field is for.
+  major retro.
 - `skill-refiner ratio` measures growth against the last deliberate size
   (`created` or `compacted`), so the word counts have to be a gap-free series.
 - the next `/skill-retro` searches the clauses for a mechanism that already

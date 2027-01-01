@@ -23,9 +23,8 @@ states the footer it calls for instead of a row to edit.
 ```scrut
 $ "$REFINER" grown maturity
 grown: log supports 🟢 Usable — no README table where its skills live
-  5 runs; 3 since the last major retro (2 reviewed since the last big fix, across 2 repos)
+  5 runs; 3 since the last major retro
   at this rating the SKILL.md carries no feedback footer
-  🛡️ Battle-tested needs ~5 reviewed runs since the last major retro or big fix, across 2+ repos
 ```
 
 ## The ratio report
@@ -33,22 +32,23 @@ grown: log supports 🟢 Usable — no README table where its skills live
 The headline measures against the last compaction and fires at exactly 1.50x,
 the trace gives every recorded size its delta and clause, the floor line
 measures against the lowest deliberate size, and a list marker inside a code
-fence is not a rule.
+fence is not a rule. The fixture's log holds the finer grades entries carried
+before 2027, which read as the ones that replaced them.
 
 ```scrut
 $ "$REFINER" grown ratio
 grown: 24 words, 1.50x its baseline of 16 (last compaction) — over the 1.5x trigger — run /skill-compact before this grows further
   growth trace:
     2026-01-01 · created · 20 words
-    2026-01-02 · retro minor · 22 words (+2) — guessed the format
-    2026-01-03 · fix small · 26 words (+4) — pinned the format
+    2026-01-02 · retro ok · 22 words (+2) — guessed the format
+    2026-01-03 · fix · 26 words (+4) — pinned the format
     2026-01-04 · compacted · 10 words (-16) — merged two rules
     2026-01-05 · retro major · 12 words (+2) — aborted on a missing step
-    2026-01-06 · fix big · 18 words (+6) — added the missing step
+    2026-01-06 · fix · 18 words (+6) — added the missing step
     2026-01-07 · compacted · 16 words (-2) — cut the rationale
     2026-01-08 · run · 16 words (+0)
-    2026-01-09 · retro clean · 20 words (+4)
-    2026-01-10 · retro minor · 24 words (+4) — one stale reference
+    2026-01-09 · retro ok · 20 words (+4)
+    2026-01-10 · retro ok · 24 words (+4) — one stale reference
   2.40x its lowest baseline of 10 (2026-01-04) — the floor has risen 6 words over 1 cycle since
   3 rules at 8 words each
 ```
@@ -60,12 +60,12 @@ a skill named by its directory is reported under the path as given.
 $ "$REFINER" .claude/skills/steady ratio
 .claude/skills/steady: 10 words, 1.00x its baseline of 10 (earliest logged entry) — under the 1.5x trigger
   growth trace:
-    2026-02-01 · retro clean · 10 words
-    2026-02-02 · retro minor · 10 words (+0) — wording unclear once
-    2026-02-03 · retro clean · 10 words (+0)
-    2026-02-04 · fix small · 10 words (+0) — reworded
-    2026-02-05 · retro clean · 10 words (+0)
-    2026-02-06 · retro clean · 10 words (+0)
+    2026-02-01 · retro ok · 10 words
+    2026-02-02 · retro ok · 10 words (+0) — wording unclear once
+    2026-02-03 · retro ok · 10 words (+0)
+    2026-02-04 · fix · 10 words (+0) — reworded
+    2026-02-05 · retro ok · 10 words (+0)
+    2026-02-06 · retro ok · 10 words (+0)
   2 rules at 5 words each
 ```
 
@@ -94,7 +94,7 @@ A seeded table has no rows, and a skill with nothing logged gets one at 🚧 WIP
 ```scrut
 $ "$REFINER" young maturity
 young: log holds no runs — README says unlisted, and 🚧 WIP is where a skill with nothing logged belongs
-  0 runs; 0 since the last major retro (0 reviewed since the last big fix)
+  0 runs; 0 since the last major retro
   add a README row at 🚧 WIP, with the skill's summary and a suggested model judged from what its most demanding mode needs (pick-model's tiers), not the unlisted-skill default; at this rating the SKILL.md carries the feedback footer, verbatim from references/skill-footer.md
   🧪 Experimental needs one run logged
 ```
@@ -106,18 +106,18 @@ logged to .*/demo-repo/\.claude/skills/young/HISTORY\.md: (regex)
 ```
 
 ```scrut
-$ "$REFINER" young log retro minor 'guessed where the footer goes'
+$ "$REFINER" young log retro ok 'guessed where the footer goes'
 logged to .*/demo-repo/\.claude/skills/young/HISTORY\.md: (regex)
-  \d{4}-\d\d-\d\d · demo-repo · 6 words · retro minor: guessed where the footer goes (regex)
+  \d{4}-\d\d-\d\d · demo-repo · 6 words · retro ok: guessed where the footer goes (regex)
 ```
 
 A fix is logged after the edit, so it measures the new size and reports the
 accretion without the trace.
 
 ```scrut
-$ echo '- Ask first.' >> .claude/skills/young/SKILL.md && "$REFINER" young log fix small 'said where the footer goes'
+$ echo '- Ask first.' >> .claude/skills/young/SKILL.md && "$REFINER" young log fix 'said where the footer goes'
 logged to .*/demo-repo/\.claude/skills/young/HISTORY\.md: (regex)
-  \d{4}-\d\d-\d\d · demo-repo · 9 words · fix small: said where the footer goes (regex)
+  \d{4}-\d\d-\d\d · demo-repo · 9 words · fix: said where the footer goes (regex)
 young: 9 words, 1.50x its baseline of 6 (creation) — over the 1.5x trigger — run /skill-compact before this grows further
   1 rule of 9 words
 ```
@@ -137,8 +137,8 @@ $ cat .claude/skills/young/HISTORY.md
 
 \d{4}-\d\d-\d\d · demo-repo · 6 words · created (regex)
 \d{4}-\d\d-\d\d · demo-repo · 6 words · run (regex)
-\d{4}-\d\d-\d\d · demo-repo · 6 words · retro minor: guessed where the footer goes (regex)
-\d{4}-\d\d-\d\d · demo-repo · 9 words · fix small: said where the footer goes (regex)
+\d{4}-\d\d-\d\d · demo-repo · 6 words · retro ok: guessed where the footer goes (regex)
+\d{4}-\d\d-\d\d · demo-repo · 9 words · fix: said where the footer goes (regex)
 \d{4}-\d\d-\d\d · demo-repo · 9 words · compacted: merged the two footer rules (regex)
 ```
 
@@ -157,17 +157,16 @@ The log wins over the row, and crossing 🟢 Usable moves the footer with it.
 ```scrut
 $ echo '| [`grown`](grown/SKILL.md) | summary | Sonnet | 🧪 Experimental |' >> .claude/skills/README.md && "$REFINER" grown maturity
 grown: log supports 🟢 Usable — README says 🧪 Experimental
-  5 runs; 3 since the last major retro (2 reviewed since the last big fix, across 2 repos)
+  5 runs; 3 since the last major retro
   update the README row to 🟢 Usable, and remove the feedback footer from its SKILL.md
-  🛡️ Battle-tested needs ~5 reviewed runs since the last major retro or big fix, across 2+ repos
 ```
 
 A row the log agrees with names no edit, and the top rung no next bar.
 
 ```scrut
-$ echo '| [`steady`](steady/SKILL.md) | summary | Sonnet | 🛡️ Battle-tested |' >> .claude/skills/README.md && "$REFINER" steady maturity
-steady: log supports 🛡️ Battle-tested — README says 🛡️ Battle-tested
-  5 runs; 5 since the last major retro (5 reviewed since the last big fix, across 2 repos)
+$ echo '| [`steady`](steady/SKILL.md) | summary | Sonnet | 🟢 Usable |' >> .claude/skills/README.md && "$REFINER" steady maturity
+steady: log supports 🟢 Usable — README says 🟢 Usable
+  5 runs; 5 since the last major retro
 ```
 
 ## Usage errors
@@ -201,21 +200,21 @@ skill-refiner: no skill named 'no-such-skill-here'
 
 ```scrut
 $ "$REFINER" grown log 2>&1
-usage: skill-refiner <skill> log <creation | run | retro … | fix … | compacted <clause>>
+usage: skill-refiner <skill> log <creation | run | retro … | fix <clause> | compacted <clause>>
 [1]
 ```
 
 ```scrut
 $ "$REFINER" grown log retro 2>&1
-usage: skill-refiner <skill> log retro <clean | minor <clause> | major <clause>>
-  e.g. skill-refiner file-issue log retro minor 'footer placement guessed'
+usage: skill-refiner <skill> log retro <ok [clause] | major <clause>>
+  e.g. skill-refiner file-issue log retro ok 'footer placement guessed'
 [1]
 ```
 
 ```scrut
-$ "$REFINER" grown log fix small 2>&1
-usage: skill-refiner <skill> log fix <small|big> <clause>
-  e.g. skill-refiner file-issue log fix small 'footer placement pinned down'
+$ "$REFINER" grown log fix 2>&1
+usage: skill-refiner <skill> log fix <clause>
+  e.g. skill-refiner file-issue log fix 'footer placement pinned down'
 [1]
 ```
 

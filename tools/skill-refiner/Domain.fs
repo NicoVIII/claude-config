@@ -22,26 +22,19 @@ let fail message = raise (SkillRefinerFailure message)
 
 let usage message = raise (UsageError message)
 
-/// How the run itself went, by the damage it did: `Minor` for issues that did
-/// not much hinder a good result, `Major` for big ones up to an abort. It grades
-/// the run and nothing else — whether the edits it led to invalidate the runs
-/// before them is `Fix`'s question.
+/// How the run itself went, by the damage it did: `Major` for a wrong outcome or
+/// an abort, `Ok` for everything less. It grades the run and nothing else. What
+/// an edit did about it is `Fix`'s to say.
 ///
-/// `Clean` carries no clause by construction: a run with nothing to report can
-/// only fill one with filler, and filler is noise in the corpus a later retro
-/// searches for recurrences.
+/// `Ok` carries a clause only where the review found something. A run with
+/// nothing to report could only fill one with filler, and filler is noise in the
+/// corpus a later retro searches for recurrences.
+///
+/// Qualified because a bare `Ok` is the standard library's `Result`.
+[<RequireQualifiedAccess>]
 type RetroVerdict =
-    | Clean
-    | Minor of clause: string
+    | Ok of clause: string option
     | Major of clause: string
-
-/// Whether the edit leaves the runs before it standing as evidence. `Big` means
-/// it does not — a mechanism replaced, a step added or removed, a contract
-/// changed; `Small` means the procedure is intact and only its wording moved.
-/// Judged when the edit is made, which is when it is known.
-type FixSize =
-    | Small
-    | Big
 
 /// What a run and its aftermath record. A retro pass that edits the skill writes
 /// two of these — the retro for how the run went, the fix for what the edit did
@@ -54,7 +47,7 @@ type ChangeEvent =
     /// wrong, and nothing more — no grade, and no clause, because a clause is
     /// what a review finds.
     | Run
-    | Fix of size: FixSize * clause: string
+    | Fix of clause: string
     /// Not a run: `/skill-compact`'s new baseline for the growth ratio. The
     /// clause says what the pass cut, which is the growth trace's only account
     /// of why a size fell.
@@ -95,24 +88,19 @@ let private dateFormat = "yyyy-MM-dd"
 
 let private renderRetro verdict =
     match verdict with
-    | Clean -> "retro clean"
-    | Minor clause -> $"retro minor: {clause}"
-    | Major clause -> $"retro major: {clause}"
-
-let private renderFix size clause =
-    match size with
-    | Small -> $"fix small: {clause}"
-    | Big -> $"fix big: {clause}"
+    | RetroVerdict.Ok None -> "retro ok"
+    | RetroVerdict.Ok(Some clause) -> $"retro ok: {clause}"
+    | RetroVerdict.Major clause -> $"retro major: {clause}"
 
 let renderChangeEvent event =
     match event with
     | Retro verdict -> renderRetro verdict
     | Run -> "run"
-    | Fix(size, clause) -> renderFix size clause
+    | Fix clause -> $"fix: {clause}"
     | Compacted clause -> $"compacted: {clause}"
 
-/// Mirrors the command that writes it — `log retro minor '<clause>'` lands as
-/// `retro minor: <clause>` — so a line in the log names the command that made
+/// Mirrors the command that writes it — `log retro major '<clause>'` lands as
+/// `retro major: <clause>` — so a line in the log names the command that made
 /// it, and one delimiter convention covers the whole vocabulary.
 let renderEvent event =
     match event with
@@ -129,17 +117,24 @@ let private clauseAfter (prefix: string) (text: string) =
     else
         None
 
-/// The one definition of the vocabulary, mirroring `renderChangeEvent` case for
-/// case. The writer validates through here too, so it cannot accept a form the
-/// readers do not recognise.
+let private okWith clause = Retro(RetroVerdict.Ok(Some clause))
+
+/// The one definition of the vocabulary: every form `renderChangeEvent` writes,
+/// and the finer grades it no longer does. Logs are append-only, so entries from
+/// before 2027 still say `retro clean`, `retro minor`, `fix small` and `fix big`,
+/// and have to keep reading.
 let parseChangeEvent (text: string) : ChangeEvent option =
     match text with
-    | "retro clean" -> Some(Retro Clean)
+    | "retro ok"
+    | "retro clean" -> Some(Retro(RetroVerdict.Ok None))
     | "run" -> Some Run
-    | _ when text.StartsWith "retro minor: " -> clauseAfter "retro minor: " text |> Option.map (Minor >> Retro)
-    | _ when text.StartsWith "retro major: " -> clauseAfter "retro major: " text |> Option.map (Major >> Retro)
-    | _ when text.StartsWith "fix small: " -> clauseAfter "fix small: " text |> Option.map (fun c -> Fix(Small, c))
-    | _ when text.StartsWith "fix big: " -> clauseAfter "fix big: " text |> Option.map (fun c -> Fix(Big, c))
+    | _ when text.StartsWith "retro ok: " -> clauseAfter "retro ok: " text |> Option.map okWith
+    | _ when text.StartsWith "retro minor: " -> clauseAfter "retro minor: " text |> Option.map okWith
+    | _ when text.StartsWith "retro major: " ->
+        clauseAfter "retro major: " text |> Option.map (RetroVerdict.Major >> Retro)
+    | _ when text.StartsWith "fix: " -> clauseAfter "fix: " text |> Option.map Fix
+    | _ when text.StartsWith "fix small: " -> clauseAfter "fix small: " text |> Option.map Fix
+    | _ when text.StartsWith "fix big: " -> clauseAfter "fix big: " text |> Option.map Fix
     | _ when text.StartsWith "compacted: " -> clauseAfter "compacted: " text |> Option.map Compacted
     | _ -> None
 

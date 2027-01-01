@@ -3,7 +3,7 @@ name: author-skill
 description: Create a new skill — global in ~/.claude/skills, or in the current repo's .claude/skills — from the current session's context, or edit an existing one against my skill standards, from inside any project. Use when I say write, create, or make a skill, edit, update, or extend a skill, turn this workflow into a skill, or want to capture what we just did as a skill. Not for reviewing a skill right after it ran — that is skill-retro.
 ---
 
-Create a new skill in `~/.claude/skills/<name>/SKILL.md` — or in the current repo's `.claude/skills/<name>/SKILL.md` when the workflow only makes sense there — capturing it while its context is live in this session; or edit an existing skill on request, holding it to the same standards. For edits, skip the creation-only steps (directory, `log creation`, maturity row starts at WIP), log the edit as `log fix small|big '<clause>'` graded as `skill-retro` grades a fix, and update the README maturity-table row only if the skill's one-line summary no longer fits; post-run friction review stays with `skill-retro`.
+Create a new skill in `~/.claude/skills/<name>/SKILL.md` — or in the current repo's `.claude/skills/<name>/SKILL.md` when the workflow only makes sense there — capturing it while its context is live in this session; or edit an existing skill on request, holding it to the same standards. For edits, skip the creation-only steps (directory, `log creation`, maturity row starts at WIP), log the edit as `log fix '<clause>'`, and update the README maturity-table row only if the skill's one-line summary no longer fits; post-run friction review stays with `skill-retro`.
 
 ## Before writing
 
