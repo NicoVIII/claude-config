@@ -1,7 +1,7 @@
 # Skill feedback footer
 
 The canonical wording, so no skill has to copy it from another one. Every skill
-below 🟢 Usable in the README maturity table ends with exactly this — the rule,
+below 🟢 Usable in the maturity table of `skills/README.md` ends with exactly this — the rule,
 the paragraph, and nothing after it. It asks for friction, and has a run that
 met none log itself, so a run costs a review only when there is something to
 review:

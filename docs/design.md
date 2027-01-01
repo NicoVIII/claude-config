@@ -1,7 +1,7 @@
 # Design
 
 Why this config is laid out the way it is. Nothing here is needed to use the
-skills; the [README](../README.md) covers that.
+skills; [skills/README.md](../skills/README.md) covers that.
 
 Two ideas drive the structure. First, **context is billed**: anything that
 auto-loads — `CLAUDE.md`, every skill's frontmatter `description` — costs
@@ -48,7 +48,7 @@ flowchart TD
     AUTHOR -->|"log creation: origin baseline"| LOG["HISTORY.md"]
     RUN --> RETRO["/skill-retro<br/>observed friction → skill edits"]
     RETRO -->|"log retro, then log fix"| LOG
-    LOG -->|"skill-refiner maturity"| TABLE["README maturity table"]
+    LOG -->|"skill-refiner maturity"| TABLE["maturity table<br/>in skills/README.md"]
     RETRO -->|"skill-refiner ratio past trigger"| COMPACT["/skill-compact<br/>shrink, record new baseline"]
     COMPACT --> LOG
     RETRO --> RUN
@@ -139,7 +139,8 @@ has read this document, the first entry logged into a project tree seeds a
 `.claude/skills/README.md` beside it saying the same thing for that audience —
 [`tools/skill-refiner/ProjectSkillsReadme.md`](../tools/skill-refiner/ProjectSkillsReadme.md)
 is the text, planted once and never overwritten. It also carries that tree's
-maturity table, the counterpart of the one in the README and the only place a project
+maturity table, the counterpart of the one in
+[`skills/README.md`](../skills/README.md) and the only place a project
 skill's suggested model is recorded. It arrives with headers and no rows: the
 rating comes from the log, but the summary and the model do not, so
 `skill-refiner maturity` asks for the row rather than inventing one. Seeding

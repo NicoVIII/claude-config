@@ -182,14 +182,12 @@ let appendChange (skill: string) (entry: Entry<ChangeEvent>) =
     File.AppendAllText(path, line + "\n")
     announce path line
 
-/// Where a tree keeps its maturity table: beside `skills/` in this config,
-/// whose README is the repo's front page, and *inside* it in a project — the
-/// same file the log's explainer is seeded into, so seeding creates the table
-/// and a project ends up with one document about its skills rather than two.
+/// Where a tree keeps its maturity table: in the README beside its skills. In a
+/// project that is the same file the log's explainer is seeded into, so seeding
+/// creates the table and the project ends up with one document about its skills
+/// rather than two.
 let private tableFile (skill: string) =
-    match foreignSkillsDir skill with
-    | Some holder -> Path.Combine(holder, "README.md")
-    | None -> Path.Combine(skillDir skill, "..", "..", "README.md") |> Path.GetFullPath
+    Path.Combine(skillDir skill, "..", "README.md") |> Path.GetFullPath
 
 /// The README's rating, for comparison only. It is a claim, not evidence: where
 /// the two disagree, the log wins. A tree whose table has no row for the skill

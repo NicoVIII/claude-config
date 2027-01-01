@@ -135,4 +135,5 @@ Then three registrations no check reminds you of:
   holds for everyone.
 - **A skill is written and edited by
   [`references/skill-conventions.md`](references/skill-conventions.md),**
-  through the skills the README lists under Skill lifecycle.
+  through the skills [`skills/README.md`](skills/README.md) lists under
+  Skill lifecycle.

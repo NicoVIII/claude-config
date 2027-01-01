@@ -57,7 +57,7 @@ Ranked by how well the evidence holds:
 3. **A rule scoped to one kind of work, one repo, or one workflow.** Move it; see above.
 4. **A special case that never recurred.** `blame` names the commit and its message gives the reason; nothing resembling it in the log since. Weak on its own — a special case can be rare *and* load-bearing, so pair it with 1.
 
-Don't cut a rule because the model running this pass would follow it unprompted. `/skill-compact` can use that test — a skill has one suggested model in the README table. CLAUDE.md has none: it loads for every model, including Haiku and Sonnet subagents spawned inside a session that started on Opus, and the harness prompt around it varies by model, surface, and Claude Code version — none of it versioned here, none of it observable for the sessions you are cutting on behalf of. What you would do unprompted is evidence about you, not about the file.
+Don't cut a rule because the model running this pass would follow it unprompted. `/skill-compact` can use that test — a skill has one suggested model in the maturity table. CLAUDE.md has none: it loads for every model, including Haiku and Sonnet subagents spawned inside a session that started on Opus, and the harness prompt around it varies by model, surface, and Claude Code version — none of it versioned here, none of it observable for the sessions you are cutting on behalf of. What you would do unprompted is evidence about you, not about the file.
 
 ## Decide
 

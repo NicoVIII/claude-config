@@ -47,7 +47,7 @@ Which come first, and which wait:
 - An edit that *adds* a rule waits for a second sighting on its first: name the mechanism in the retro's clause and log no fix against it, then patch it when a later run hits the same thing. Name the mechanism, not the symptom: a later retro can only match a recurrence against wording it recognises.
 - Fix on first sighting anyway when I corrected it mid-run, when the fix removes text, or when the text is certainly wrong — it contradicts itself, points at something that no longer exists, or would steer a run that follows it correctly to a worse answer.
 
-Write edits for the skill's suggested model in the maturity table where its skills live — `~/.claude/README.md`, or a project's `.claude/skills/README.md`; a skill no table lists is written for the model `~/.claude/references/skill-conventions.md` names — not the possibly stronger model running the retro: don't compress what the target model would need spelled out.
+Write edits for the skill's suggested model in the maturity table where its skills live — `~/.claude/skills/README.md`, or a project's `.claude/skills/README.md`; a skill no table lists is written for the model `~/.claude/references/skill-conventions.md` names — not the possibly stronger model running the retro: don't compress what the target model would need spelled out.
 
 ## Apply
 
