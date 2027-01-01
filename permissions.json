@@ -3,10 +3,10 @@
     "allow": [
       "Bash(~/.claude/bin/claude-md-growth.sh)",
       "Bash(~/.claude/bin/skill-refiner.sh *)",
-      "Bash(~/.claude/skills/add-dependabot/scripts/dependabot-schema.sh *)",
+      "Bash(~/.claude/skills/add-dependency-updates/scripts/dependabot-schema.sh *)",
       "Bash(~/.claude/skills/audit-standards/scripts/repo-settings.sh)",
       "Bash(~/.claude/skills/audit-standards/scripts/repo-settings.sh --all)",
-      "Bash(~/.claude/skills/merge-dependabot/scripts/survey.sh)",
+      "Bash(~/.claude/skills/merge-bumps/scripts/survey.sh)",
       "Bash(~/.claude/skills/prioritize/scripts/failing-log.sh *)",
       "Bash(~/.claude/skills/prioritize/scripts/gather.sh)",
       "Bash(bun pm view *)",

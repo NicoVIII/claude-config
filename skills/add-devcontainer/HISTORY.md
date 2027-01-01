@@ -10,3 +10,4 @@
 2026-12-12 · SimpleOptics · 1470 words · fix big: native CI shape is no longer untested: versions read by a script that drops whole-line comments, shared through a composite action, as SimpleOptics does; from the audit-standards retro of 2026-12-12
 2026-12-26 · claude-config · 1520 words · fix small: workflow template references actions by commit SHA, looked up when writing, as repo-setup asks (no retro: review of the claude-config audit)
 2026-12-26 · claude-config · 1488 words · fix big: native CI reads versions with the read-versions action instead of a script written per repo, as repo-setup asks and gleam-libs does (no retro: review of the claude-config audit)
+2027-01-01 · claude-config · 1608 words · fix big: puts a renovate comment above each pinned tool version (#34)

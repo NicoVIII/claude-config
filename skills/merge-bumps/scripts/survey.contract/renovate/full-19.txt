@@ -1,0 +1,15 @@
+diff --git a/a/manifest.toml b/a/manifest.toml
+--- a/a/manifest.toml
++++ b/a/manifest.toml
+@@ -9,1 +9,1 @@ packages = [
+-  { name = "glance", version = "6.1.0", build_tools = ["gleam"], requirements = ["gleam_stdlib", "glexer"], otp_app = "glance", source = "hex", outer_checksum = "90" },
++  { name = "glance", version = "7.0.1", build_tools = ["gleam"], requirements = ["gleam_stdlib", "glexer"], otp_app = "glance", source = "hex", outer_checksum = "5C" },
+@@ -29,1 +29,1 @@
+-glance = { version = ">= 6.0.0 and < 7.0.0" }
++glance = { version = ">= 6.0.0 and < 8.0.0" }
+diff --git a/b/manifest.toml b/b/manifest.toml
+--- a/b/manifest.toml
++++ b/b/manifest.toml
+@@ -29,1 +29,1 @@
+-glance = { version = ">= 6.0.0 and < 7.0.0" }
++glance = { version = ">= 6.0.0 and < 8.0.0" }

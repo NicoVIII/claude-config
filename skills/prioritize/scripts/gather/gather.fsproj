@@ -15,7 +15,7 @@
          and Process/Async cover the rest. -->
   </PropertyGroup>
 
-  <!-- lib/gh holds the abort-loudly invariant this and merge-dependabot's
+  <!-- lib/gh holds the abort-loudly invariant this and merge-bumps's
        survey both depend on; it moved out of here when the second reader
        appeared. -->
   <ItemGroup>

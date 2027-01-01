@@ -12,7 +12,7 @@ fork it and make it yours.
 | --- | --- | --- | --- |
 | [`prioritize`](skills/prioritize/SKILL.md) | Decide what to work on next across your GitHub repos. | Sonnet | 🟢 Usable |
 | [`kickoff`](skills/kickoff/SKILL.md) | Pick the one thing to start with in the repo you just entered. | Opus | 🟢 Usable |
-| [`merge-dependabot`](skills/merge-dependabot/SKILL.md) | Clear the Dependabot PRs that are actually safe to merge. | Sonnet | 🟢 Usable |
+| [`merge-bumps`](skills/merge-bumps/SKILL.md) | Clear the Renovate and Dependabot PRs that are actually safe to merge. | Sonnet | 🟢 Usable |
 | [`verify-bump`](skills/verify-bump/SKILL.md) | Land a dependency bump that green CI alone doesn't prove safe. | Opus | 🟢 Usable |
 | [`groom`](skills/groom/SKILL.md) | Clear the dead and duplicated issues out of one repo's backlog. | Opus | 🟢 Usable |
 | [`scope-milestone`](skills/scope-milestone/SKILL.md) | Say what the next milestone promises, and which issues it needs. | Opus | 🟢 Usable |
@@ -26,10 +26,10 @@ fork it and make it yours.
 | Skill | Summary | Suggested model | Maturity |
 | --- | --- | --- | --- |
 | [`add-devcontainer`](skills/add-devcontainer/SKILL.md) | Pin a repo's toolchain in a devcontainer and make CI take its versions from it. | Opus | 🧪 Experimental |
-| [`add-dependabot`](skills/add-dependabot/SKILL.md) | Set up a repo's Dependabot config so bumps arrive in mergeable batches. | Sonnet | 🧪 Experimental |
+| [`add-dependency-updates`](skills/add-dependency-updates/SKILL.md) | Set up Renovate and Dependabot in a repo so bumps arrive in mergeable batches. | Sonnet | 🧪 Experimental |
 | [`upgrade-toolchain`](skills/upgrade-toolchain/SKILL.md) | Move a pinned toolchain version across every place a repo pins it. | Sonnet | 🧪 Experimental |
 
-`add-devcontainer` and `add-dependabot` run only when typed as `/add-devcontainer` and `/add-dependabot`: asking for a devcontainer in prose does not start them.
+`add-devcontainer` and `add-dependency-updates` run only when typed as `/add-devcontainer` and `/add-dependency-updates`: asking for a devcontainer in prose does not start them.
 
 ### Skill lifecycle
 
@@ -62,13 +62,13 @@ Some skills are meant to run in sequence. These are starting points, not fixed
 pipelines — each skill also stands alone.
 
 **Setting a repo up** (once) — run `/add-devcontainer`, then
-`/add-dependabot`.
+`/add-dependency-updates`.
 
 **Working on repos** (every session)
 
 ```mermaid
 flowchart LR
-  P["/prioritize"] --> MD["/merge-dependabot"] -- flagged --> VB["/verify-bump"]
+  P["/prioritize"] --> MD["/merge-bumps"] -- flagged --> VB["/verify-bump"]
   P --> G["/groom"] --> SM["/scope-milestone"] --> K
   P --> K["/kickoff"] --> I["implement<br/>(no skill)"]
   I -. new issues .-> FI["/file-issue"]
@@ -78,7 +78,7 @@ flowchart LR
 ```
 
 - Start with `/prioritize`, then `cd` into the repo it points at:
-  - dependency bumps → `/merge-dependabot`; for a flagged bump you still want
+  - dependency bumps → `/merge-bumps`; for a flagged bump you still want
     to land, `/verify-bump <n>`
   - an issue list you can no longer hold in your head → `/groom`
   - no milestone, or one whose promise has drifted → `/scope-milestone`, which
@@ -109,8 +109,9 @@ flowchart LR
 - Issues noticed mid-work stay proposals until the run ends; once the change is
   landed, re-enter at `/kickoff` for the next one, or `/prioritize` when you are
   done in that repo.
-- Dependabot doesn't move the versions `/add-devcontainer` pinned; when a
-  toolchain is out of date, run `/upgrade-toolchain`.
+- Renovate moves the tool versions `/add-devcontainer` pinned. For one it
+  doesn't cover, or a move you don't want to wait for, run
+  `/upgrade-toolchain`.
 
 **Skills**
 
@@ -181,9 +182,9 @@ checks out the new one.
 ## After cloning
 
 - Install what the skills shell out to: [`gh`](https://cli.github.com/),
-  authenticated (`prioritize`, `merge-dependabot` and `verify-bump` are built on
+  authenticated (`prioritize`, `merge-bumps` and `verify-bump` are built on
   it), the [.NET SDK](https://dotnet.microsoft.com/download) 10 or newer
-  (`prioritize`'s gather step, `merge-dependabot`'s survey step,
+  (`prioritize`'s gather step, `merge-bumps`'s survey step,
   `audit-standards`' settings check and the shared `bin/skill-refiner` are F#
   programs — the last makes it a prerequisite of the skill-authoring workflow,
   not just of one skill), and `rg` (ripgrep).

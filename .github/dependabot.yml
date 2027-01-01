@@ -1,7 +1,7 @@
 version: 2
 
 # Two groups per ecosystem — minor/patch in one PR, major in another — rather
-# than one catch-all group. `merge-dependabot` classifies a grouped PR at its
+# than one catch-all group. `merge-bumps` classifies a grouped PR at its
 # worst member, so a single major bump would drag every safe minor in the batch
 # into the flagged-and-unmerged pile with it. Splitting keeps the routine half
 # mergeable while majors wait for `verify-bump`. Worst case is two PRs per

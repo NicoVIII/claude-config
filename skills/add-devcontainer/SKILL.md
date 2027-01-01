@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Give a repo a devcontainer that *is* its toolchain definition: every tool version stated in exactly one place, and CI taking its versions from there, so no second statement of a version exists to drift from it. That place is `devcontainer.json`, except for a tool that one of the repo's package managers installs: it is pinned through that manager.
 
-Scope: one repository. This skill sets up the container and points CI at it. It does not wire up Dependabot (`add-dependabot` does, and is worth running after this one), publish prebuilt images to a registry, or tune CI caching — stop and report if the user wants those.
+Scope: one repository. This skill sets up the container and points CI at it. It does not set up the bots that update those versions (`add-dependency-updates` does, and is worth running after this one), publish prebuilt images to a registry, or tune CI caching — stop and report if the user wants those.
 
 ## Pin to what the machine already runs
 
@@ -35,6 +35,17 @@ When a needed tool can only be pinned by dropping to a lower-priority source, su
 ## Write the config
 
 `devcontainer.json` with `image` plus `features` — no Dockerfile, unless a tool reached rung 5 above; that is a design change, so confirm it first. Group the features by provenance with a comment per group, so the next reader can see the priority order was applied rather than guess. State in a comment that the versions of these tools live here and nowhere else.
+
+Put a `renovate` comment directly above each tool version. Without one Renovate never updates it, and nothing reports that:
+
+```jsonc
+"ghcr.io/nicoviii/devcontainer-features/just:0": {
+  // renovate: datasource=github-releases depName=casey/just
+  "version": "1.59.0"
+}
+```
+
+Nothing may stand between the comment and the version's line, so a feature written as `{ "version": "…" }` on one line has to be split. The base image and the official `node`, `go`, `python` and `ruby` features need no comment. `datasource` and `depName` name where the tool is released; check that the pinned version exists there, with or without a `v` in front (`gh api repos/casey/just/releases/tags/1.59.0 --jq .tag_name`).
 
 `postCreateCommand` needs two things:
 

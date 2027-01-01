@@ -1,0 +1,32 @@
+gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,statusCheckRollup	dependabot.json
+gh pr list --author app/renovate --state open --limit 200 --json number,title,headRefOid,statusCheckRollup	renovate.json
+gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed	methods.json
+gh pr view 11 --json body	body-11.json
+gh pr view 11 --json mergeStateStatus	clean.json
+gh pr diff 11 --name-only	diff-11.txt
+gh pr view 12 --json body	body-12.json
+gh pr view 12 --json mergeStateStatus	clean.json
+gh pr diff 12 --name-only	diff-12.txt
+gh pr view 13 --json body	body-13.json
+gh pr view 13 --json mergeStateStatus	clean.json
+gh pr diff 13 --name-only	diff-13.txt
+gh pr view 14 --json body	body-14.json
+gh pr view 14 --json mergeStateStatus	clean.json
+gh pr diff 14 --name-only	diff-14.txt
+gh pr view 15 --json body	body-15.json
+gh pr view 15 --json mergeStateStatus	clean.json
+gh pr diff 15 --name-only	diff-15.txt
+gh pr view 16 --json body	body-16.json
+gh pr view 16 --json mergeStateStatus	clean.json
+gh pr diff 16 --name-only	diff-16.txt
+gh pr view 17 --json body	body-17.json
+gh pr view 17 --json mergeStateStatus	clean.json
+gh pr diff 17 --name-only	diff-17.txt
+gh pr view 18 --json body	body-18.json
+gh pr view 18 --json mergeStateStatus	clean.json
+gh pr diff 18 --name-only	diff-18.txt
+gh pr diff 12	full-12.txt
+gh pr view 19 --json body	body-19.json
+gh pr view 19 --json mergeStateStatus	clean.json
+gh pr diff 19 --name-only	diff-19.txt
+gh pr diff 19	full-19.txt

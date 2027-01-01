@@ -5,7 +5,7 @@ description: Upgrade a hand-pinned toolchain version — compiler, language SDK,
 
 Move one tool's pinned version across every site that pins it, verified.
 
-Scope: one repo, one tool. Not library/package bumps — `merge-dependabot` sweeps those, `verify-bump` lands the risky ones — except a library whose target release requires the new toolchain version (a platform or SDK that states a minimum compiler): it moves with the toolchain and gets the same pin search and changelog check. Not initial devcontainer setup — that's `add-devcontainer`. Never pushes.
+Scope: one repo, one tool. Not library/package bumps — `merge-bumps` sweeps those, `verify-bump` lands the risky ones — except a library whose target release requires the new toolchain version (a platform or SDK that states a minimum compiler): it moves with the toolchain and gets the same pin search and changelog check. Not initial devcontainer setup — that's `add-devcontainer`. Never pushes.
 
 ## Find every pin
 

@@ -1,0 +1,124 @@
+[
+ {
+  "number": 11,
+  "title": "Update dependency casey/just to v1.60.0",
+  "headRefOid": "11111111",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   },
+   {
+    "__typename": "StatusContext",
+    "context": "renovate/stability-days",
+    "state": "SUCCESS",
+    "targetUrl": "https://docs.renovatebot.com/key-concepts/minimum-release-age/"
+   }
+  ]
+ },
+ {
+  "number": 12,
+  "title": "Update dependency glance to v7",
+  "headRefOid": "12121212",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   },
+   {
+    "__typename": "StatusContext",
+    "context": "renovate/stability-days",
+    "state": "SUCCESS",
+    "targetUrl": "https://docs.renovatebot.com/key-concepts/minimum-release-age/"
+   }
+  ]
+ },
+ {
+  "number": 13,
+  "title": "Update dependency lustre to v6",
+  "headRefOid": "13131313",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "title": "Update dependency vite to v8",
+  "headRefOid": "14141414",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   }
+  ]
+ },
+ {
+  "number": 15,
+  "title": "Lock file maintenance",
+  "headRefOid": "15151515",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   }
+  ]
+ },
+ {
+  "number": 16,
+  "title": "Update dependency casey/just to v1.61.0",
+  "headRefOid": "16161616",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   },
+   {
+    "__typename": "StatusContext",
+    "context": "renovate/stability-days",
+    "state": "PENDING",
+    "targetUrl": "https://docs.renovatebot.com/key-concepts/minimum-release-age/"
+   }
+  ]
+ },
+ {
+  "number": 17,
+  "title": "Update docs/standards digest to c411af6",
+  "headRefOid": "17171717",
+  "statusCheckRollup": [
+   {
+    "__typename": "StatusContext",
+    "context": "renovate/stability-days",
+    "state": "SUCCESS",
+    "targetUrl": "https://docs.renovatebot.com/key-concepts/minimum-release-age/"
+   }
+  ]
+ },
+ {
+  "number": 19,
+  "title": "Update dependency glance to v7",
+  "headRefOid": "19191919",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "name": "check",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://example.test/runs/1"
+   }
+  ]
+ }
+]

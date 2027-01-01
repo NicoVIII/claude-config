@@ -50,9 +50,9 @@ test: (require "dotnet")
     set -euo pipefail
     unset $(git rev-parse --local-env-vars)
     dotnet run --project bin/skill-refiner.tests
-    dotnet run --project skills/merge-dependabot/scripts/survey.tests
+    dotnet run --project skills/merge-bumps/scripts/survey.tests
     dotnet run --project skills/add-devcontainer/scripts/feature-probe.tests
-    dotnet run --project skills/add-dependabot/scripts/dependabot-schema.tests
+    dotnet run --project skills/add-dependency-updates/scripts/dependabot-schema.tests
     dotnet run --project skills/prioritize/scripts/gather.tests
 
 # Lint and format-check every shell script in the repo.
@@ -91,7 +91,7 @@ contract: (require "scrut")
     scrut test bin/in-devcontainer.contract
     scrut test skills/prioritize/scripts/gather.contract
     scrut test skills/prioritize/scripts/failing-log.contract
-    scrut test skills/merge-dependabot/scripts/survey.contract
+    scrut test skills/merge-bumps/scripts/survey.contract
     scrut test skills/audit-standards/scripts/repo-settings.contract
 
 # The single entry point lefthook and CI both call, so neither can drift from

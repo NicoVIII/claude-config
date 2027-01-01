@@ -86,7 +86,7 @@ by blast radius — for a risk, what would be lost — then age.
 
 Below all of them, a pile of 3 or more open bot dependency bumps is one
 candidate: land them with the bump skill this session lists for the repo, a
-project skill over `/merge-dependabot`. One or two open bumps are no candidate
+project skill over `/merge-bumps`. One or two open bumps are no candidate
 at any tier.
 
 ## Tier 3 — declared focus

@@ -76,12 +76,17 @@ let decode<'T> (args: string list) : 'T =
 let decodeTolerating<'T> (tolerated: string) (args: string list) : 'T option =
     run (Some tolerated) args |> Option.map (parse<'T> args)
 
+/// Stdout untouched, for `gh pr diff`: a diff line's leading space says it is
+/// context, so trimming could turn one into an added or removed line.
+let text (args: string list) : string = run None args |> Option.get
+
 /// For the commands with no `--json` form (`gh pr diff --name-only`), whose
 /// stdout the caller reads line by line.
 let lines (args: string list) : string list =
-    run None args
-    |> Option.get
-    |> fun stdout -> stdout.Split '\n' |> Array.toList |> List.map (fun line -> line.Trim()) |> List.filter (fun line -> line <> "")
+    (text args).Split '\n'
+    |> Array.toList
+    |> List.map (fun line -> line.Trim())
+    |> List.filter (fun line -> line <> "")
 
 /// For a command whose exit status reports on what it found rather than on
 /// whether it ran: `gh pr checks` exits non-zero merely because a check is red

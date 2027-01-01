@@ -20,8 +20,7 @@ type Outcome =
 /// `SUCCESS` where `gh run list` says `success`.
 ///
 /// PENDING and EXPECTED are the unfinished states of a commit status, whose
-/// `state` gather passes in here; survey refuses such an entry by requiring
-/// `name`.
+/// `state` both callers pass in here.
 let classify (conclusion: string option) =
     match conclusion with
     | None
