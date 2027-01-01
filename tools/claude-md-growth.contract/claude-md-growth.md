@@ -72,9 +72,24 @@ $ seq 280 > CLAUDE.md && "$GROWTH" "$PWD"
 CLAUDE.md: 280 words, \+150 since [0-9a-f]+ left it at 130 — over the \+150 trigger — run /claude-md-compact (regex)
 ```
 
+## A pass that is not committed yet
+
+The pre-commit hook runs before the cut is history, so it is named as the pass
+it is about to be, however far above the last one it still stands.
+
+```scrut
+$ git commit --quiet -am grow && seq 261 > CLAUDE.md && "$GROWTH" "$PWD"
+CLAUDE.md: 261 words, \+131 since [0-9a-f]+ left it at 130 — under the \+150 trigger (regex)
+```
+
+```scrut
+$ seq 260 > CLAUDE.md && "$GROWTH" "$PWD"
+CLAUDE.md: 260 words, cut from 280 and not committed yet — the commit makes this the new baseline
+```
+
 ## The newest pass is the baseline
 
 ```scrut
-$ git commit --quiet -am grow && seq 200 > CLAUDE.md && git commit --quiet -am cut && "$GROWTH" "$PWD"
+$ seq 200 > CLAUDE.md && git commit --quiet -am cut && "$GROWTH" "$PWD"
 CLAUDE.md: 200 words, \+0 since [0-9a-f]+ left it at 200 — under the \+150 trigger (regex)
 ```

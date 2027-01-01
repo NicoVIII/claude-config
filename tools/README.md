@@ -9,7 +9,7 @@ first run, and again after its source changes.
 | --- | --- | --- |
 | [`in-devcontainer.sh`](#in-devcontainersh) | run a command in a repository's devcontainer, from the host | `CLAUDE.md`, and the skills that build or verify a devcontainer |
 | [`skill-refiner.sh`](#skill-refinersh) | log what happened to a skill, rate its maturity, measure its growth | the skills under Skill lifecycle, and a skill's feedback footer |
-| [`claude-md-growth.sh`](#claude-md-growthsh) | see whether `CLAUDE.md` is due for a compaction | `/instructions-retro`, `/claude-md-compact` |
+| [`claude-md-growth.sh`](#claude-md-growthsh) | see whether `CLAUDE.md` is due for a compaction | the pre-commit hook, `/claude-md-compact` |
 
 A helper that only one skill uses sits in that skill's `scripts/` folder. One of
 those is worth running yourself: [`repo-settings.sh`](#repo-settingssh).
@@ -62,7 +62,8 @@ reads it.
 ## claude-md-growth.sh
 
 Prints how many words `CLAUDE.md` has gained since it was last compacted, and
-whether that is enough to run `/claude-md-compact`. It changes nothing.
+whether that is enough to run `/claude-md-compact`. It changes nothing. The
+pre-commit hook runs it on every commit that changes `CLAUDE.md`.
 
 ```sh
 ~/.claude/tools/claude-md-growth.sh          # ~/.claude

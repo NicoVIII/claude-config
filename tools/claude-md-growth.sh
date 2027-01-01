@@ -76,6 +76,14 @@ if [[ -z ${pass} ]]; then
 	exit 0
 fi
 
+# `pass` is committed history only, so a cut still waiting for its commit would
+# be measured against the pass before it, and told to run again.
+committed=$(words_at "${commits%%$'\n'*}")
+if ((committed - current >= pass_cut)); then
+	echo "CLAUDE.md: ${current} words, cut from ${committed} and not committed yet — the commit makes this the new baseline"
+	exit 0
+fi
+
 growth=$((current - baseline))
 report=$(printf 'CLAUDE.md: %d words, %+d since %s left it at %d' "${current}" "${growth}" "${pass}" "${baseline}")
 if ((growth >= trigger)); then

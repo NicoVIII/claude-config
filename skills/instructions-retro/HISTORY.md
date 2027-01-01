@@ -14,3 +14,4 @@
 2026-11-28 · Administration · 1101 words · fix big: Up move checks skipped/Ignored counts first and proposes standards-as-Agent-Skills (+ hook for harmful skips) over an import (no retro: design discussion after the #81 retros)
 2026-12-27 · claude-config · 1110 words · fix big: a repo's own AGENTS.md is offered for review where it has no CLAUDE.md to import it (no retro: prompt audit)
 2027-01-01 · claude-config · 1125 words · fix: a sighting names its repo by the origin remote, as skill-refiner does, not by the checkout folder (no retro: review of the skill loop)
+2027-01-01 · claude-config · 1130 words · fix: the CLAUDE.md growth report comes from the pre-commit hook instead of a step here (no retro: review of the skill loop)

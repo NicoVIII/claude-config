@@ -151,7 +151,8 @@ when a skill run's friction traces to one of these files, so a weakness seen
 once by each still counts as seen twice.
 
 Run `/claude-md-compact` when `~/.claude/tools/claude-md-growth.sh` reports
-`CLAUDE.md` over its trigger; `/instructions-retro` runs that check whenever it
-edits the file. The trigger is growth since the last pass, not size, because
-cutting alone does not hold the size down. Moving a rule that holds only for
-one kind of work into a standard does, and the pass proposes those moves too.
+`CLAUDE.md` over its trigger; the pre-commit hook runs that check on every
+commit that changes the file, and never blocks the commit. The trigger is
+growth since the last pass, not size, because cutting alone does not hold the
+size down. Moving a rule that holds only for one kind of work into a standard
+does, and the pass proposes those moves too.
