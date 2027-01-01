@@ -8,3 +8,4 @@
 2026-12-28 · claude-config · 1195 words · fix small: review.openModels covers Copilot too
 2027-01-01 · BoardGame-Manager · 1195 words · run
 2027-01-01 · devcontainer-features · 1195 words · run
+2027-01-01 · claude-config · 1195 words · run
