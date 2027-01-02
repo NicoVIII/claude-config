@@ -45,3 +45,15 @@ In entries up to 2026-12-27, `.claude` is the repo now logged as `claude-config`
 - 2026-12-27 · advent-of-code · standards/github.md · fixed · "reads as currently true" applied to the session's own partial work; finished half cut from the issue's title and body
 - 2026-12-27 · advent-of-code · standards/testing.md · skipped · workflow change checked by hand (actionlint, SHA comparison) without reading it; no harm seen
 - 2026-12-27 · advent-of-code · AGENTS.md · helped · line on filling an empty docs/standards/ gave the fix when reading the standards failed
+- 2027-01-02 · understaffed · CLAUDE.md · fixed · landing-mode query answers 403 on a private repo without Pro (2nd sighting, after .claude 2026-12-25); it now says that no such rule can exist there
+- 2027-01-02 · understaffed · standards/architecture.md · fixed · "illegal states" rule listed flag, optional field and string, read as its whole scope; a phase worked out from two lists slipped through until the user objected
+- 2027-01-02 · understaffed · CLAUDE.md · fixed · "a finished step to review" made the user ask what reviewing expects of them; word removed
+- 2027-01-02 · understaffed · standards/architecture.md · fixed · no rule against a central function that names everything using it; rule on shared features added mid-session
+- 2027-01-02 · understaffed · standards/github.md · declined · closed issue that handed its question on was still named elsewhere as the place for results
+- 2027-01-02 · understaffed · references/standards-edits.md · deferred · standard edited from a project session without reading it: nothing loaded there mentions it, so unaudited commits went unreported
+- 2027-01-02 · understaffed · AGENTS.md · deferred · says mise exec but not the dev features; bare cargo clippy compiled Bevy a second time
+- 2027-01-02 · understaffed · CLAUDE.md · deferred · docs pass before each commit ignored: README still said nobody can pay when serving was handed over; rule already covers it
+- 2027-01-02 · understaffed · standards/github.md · skipped · issues edited, commented on and closed without reading it; no harm seen
+- 2027-01-02 · understaffed · AGENTS.md · helped · check question per step had the user look at the code, and explicit customer phases came out of it
+- 2027-01-02 · understaffed · CLAUDE.md · helped · question-answered-with-question rule held off implementing twice (use_aimed, shadows)
+- 2027-01-02 · understaffed · standards/AGENTS.md · helped · "never name private repositories" kept the project out of a public commit message
