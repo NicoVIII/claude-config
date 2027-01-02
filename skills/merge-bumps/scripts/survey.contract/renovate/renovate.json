@@ -3,6 +3,7 @@
   "number": 11,
   "title": "Update dependency casey/just to v1.60.0",
   "headRefOid": "11111111",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",
@@ -22,6 +23,7 @@
   "number": 12,
   "title": "Update dependency glance to v7",
   "headRefOid": "12121212",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",
@@ -41,6 +43,7 @@
   "number": 13,
   "title": "Update dependency lustre to v6",
   "headRefOid": "13131313",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",
@@ -54,6 +57,7 @@
   "number": 14,
   "title": "Update dependency vite to v8",
   "headRefOid": "14141414",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",
@@ -67,6 +71,7 @@
   "number": 15,
   "title": "Lock file maintenance",
   "headRefOid": "15151515",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",
@@ -80,6 +85,7 @@
   "number": 16,
   "title": "Update dependency casey/just to v1.61.0",
   "headRefOid": "16161616",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",
@@ -99,6 +105,7 @@
   "number": 17,
   "title": "Update docs/standards digest to c411af6",
   "headRefOid": "17171717",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "StatusContext",
@@ -112,6 +119,7 @@
   "number": 19,
   "title": "Update dependency glance to v7",
   "headRefOid": "19191919",
+  "baseRefName": "main",
   "statusCheckRollup": [
    {
     "__typename": "CheckRun",

@@ -1,6 +1,8 @@
-[{"number":1,"headRefOid":"1111111","title":"Bump lodash from 4.17.20 to 4.17.21","statusCheckRollup":[{"name":"check","conclusion":"SUCCESS","detailsUrl":"https://example.test/runs/1"},{"name":"codeql","conclusion":"NEUTRAL","detailsUrl":null}]},
- {"number":2,"headRefOid":"2222222","title":"Bump the actions group with 2 updates","statusCheckRollup":[{"name":"check","conclusion":"FAILURE","detailsUrl":"https://example.test/runs/2"},{"name":"lint","conclusion":"SKIPPED","detailsUrl":null}]},
- {"number":3,"headRefOid":"3333333","title":"Bump Expecto from 10.2.1 to 10.2.3","statusCheckRollup":[{"name":"check","conclusion":null,"detailsUrl":null}]},
- {"number":4,"headRefOid":"4444444","title":"Bump lodash from 4.17.20 to 4.17.23","statusCheckRollup":[]},
- {"number":5,"headRefOid":"5555555","title":"Bump serde from 1.0.200 to 1.0.201","statusCheckRollup":[{"name":"check","conclusion":"SKIPPED","detailsUrl":null},{"name":"codeql","conclusion":"NEUTRAL","detailsUrl":null}]},
- {"number":6,"headRefOid":"6666666","title":"Bump minimatch from 11.0.13 to 11.0.31","statusCheckRollup":[{"name":"check","conclusion":"SUCCESS","detailsUrl":"https://example.test/runs/6"}]}]
+[{"number":1,"headRefOid":"1111111","baseRefName":"main","title":"Bump lodash from 4.17.20 to 4.17.21","statusCheckRollup":[{"name":"check","conclusion":"SUCCESS","detailsUrl":"https://example.test/runs/1"},{"name":"codeql","conclusion":"NEUTRAL","detailsUrl":null}]},
+ {"number":2,"headRefOid":"2222222","baseRefName":"main","title":"Bump the actions group with 2 updates","statusCheckRollup":[{"name":"check","conclusion":"FAILURE","detailsUrl":"https://example.test/runs/2"},{"name":"lint","conclusion":"SKIPPED","detailsUrl":null}]},
+ {"number":3,"headRefOid":"3333333","baseRefName":"main","title":"Bump Expecto from 10.2.1 to 10.2.3","statusCheckRollup":[{"name":"check","conclusion":null,"detailsUrl":null}]},
+ {"number":4,"headRefOid":"4444444","baseRefName":"main","title":"Bump lodash from 4.17.20 to 4.17.23","statusCheckRollup":[]},
+ {"number":5,"headRefOid":"5555555","baseRefName":"main","title":"Bump serde from 1.0.200 to 1.0.201","statusCheckRollup":[{"name":"check","conclusion":"SKIPPED","detailsUrl":null},{"name":"codeql","conclusion":"NEUTRAL","detailsUrl":null}]},
+ {"number":6,"headRefOid":"6666666","baseRefName":"main","title":"Bump minimatch from 11.0.13 to 11.0.31","statusCheckRollup":[{"name":"check","conclusion":"SUCCESS","detailsUrl":"https://example.test/runs/6"}]},
+ {"number":7,"headRefOid":"7777777","baseRefName":"main","title":"Bump YamlDotNet from 16.3.0 to 17.0.0","statusCheckRollup":[]},
+ {"number":8,"headRefOid":"8888888","baseRefName":"main","title":"Bump YamlDotNet from 16.3.0 to 17.0.0","statusCheckRollup":[]}]

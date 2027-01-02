@@ -1,5 +1,5 @@
-gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,statusCheckRollup	pulls.json
-gh pr list --author app/renovate --state open --limit 200 --json number,title,headRefOid,statusCheckRollup	no-pulls.json
+gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,baseRefName,statusCheckRollup	pulls.json
+gh pr list --author app/renovate --state open --limit 200 --json number,title,headRefOid,baseRefName,statusCheckRollup	no-pulls.json
 gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed	methods.json
 gh pr view 1 --json body	body-1.json
 gh pr view 1 --json mergeStateStatus	unknown.json
@@ -22,3 +22,11 @@ gh pr view 6 --json body	body-6.json
 gh pr view 6 --json mergeStateStatus	clean.json
 gh pr diff 6 --name-only	diff-6.txt
 gh pr diff 6	full-6.txt
+gh pr view 7 --json body	body-7.json
+gh pr view 7 --json mergeStateStatus	dirty.json
+gh pr diff 7 --name-only	diff-7.txt
+gh pr view 8 --json body	body-7.json
+gh pr view 8 --json mergeStateStatus	clean.json
+gh pr diff 8 --name-only	diff-8.txt
+gh api repos/{owner}/{repo}/contents/bin/a/a.fsproj?ref=main	gone.exit1
+gh api repos/{owner}/{repo}/contents/tools/a/a.fsproj?ref=main	content.json

@@ -1,0 +1,2 @@
+lib/b.fsproj
+tools/a/a.fsproj

@@ -129,17 +129,20 @@ type Pr =
       bot: Bot
       /// The commit surveyed. A merge pinned to it refuses a diff nobody dated.
       head: string
+      baseBranch: string
       title: string
       level: Level
       bumps: Bump list
       merge: MergeState
       ci: Ci
       files: Files
+      /// The path of every file in the diff.
+      changed: string list
       /// The bumps a lock-only Dependabot PR names but its diff does not hold.
       missing: Bump list
       refresh: Refresh option
       /// The bumps that changed a range, by dependency name.
       ranges: (string * RangeLock) list
-      /// Another open Dependabot PR taking the same dependency further.
+      /// Another open Dependabot PR that makes this one redundant.
       supersededBy: int option
       notes: string list }

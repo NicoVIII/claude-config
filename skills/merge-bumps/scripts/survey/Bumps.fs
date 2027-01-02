@@ -164,20 +164,61 @@ let private replacement (theirs: Bump list) (ours: Bump) =
         Some(our, targets |> List.choose id |> List.min)
     | _ -> None
 
+/// An open PR, as far as it decides whether another one is redundant.
+type Contender =
+    { number: int
+      files: string list
+      bumps: Bump list }
+
+/// Compared as written, since a pre-release ranks level with its release.
+let private holds (bumps: Bump list) (wanted: Bump) =
+    let same =
+        bumps
+        |> List.filter (fun bump -> bump.name = wanted.name && bump.fromVersion = wanted.fromVersion)
+
+    not (List.isEmpty same)
+    && same |> List.forall (fun bump -> bump.toVersion = wanted.toVersion)
+
+/// What a project keeps when the directory it lies in is renamed.
+let private place (path: string) =
+    path.Split '/' |> Array.rev |> Array.truncate 2
+
+/// Whether `other` edits all that `ours` does, to the same versions. Dependabot
+/// opens one PR per directory for the same bump, and closing one of those would
+/// lose it. A file may be gone from the base branch only where `other` edits it
+/// at its new path.
+let private repeats (isGone: string -> bool) (other: Contender) (ours: Contender) =
+    let edits (file: string) =
+        List.contains file other.files
+        || (other.files |> List.exists (fun theirs -> place theirs = place file)
+            && isGone file)
+
+    ours.bumps |> List.forall (holds other.bumps) && ours.files |> List.forall edits
+
 /// The open PR that makes this one redundant. A superseded PR gets closed, so
-/// its replacement has to cover every bump in it and be ahead on at least one.
-/// The furthest-ahead rival wins when several qualify.
-let supersededBy (others: (int * Bump list) list) (bumps: Bump list) =
+/// its replacement has to cover every bump in it, and either be ahead on at
+/// least one or repeat it. Of two that repeat each other the newer one stays, so
+/// that never both are closed. The furthest-ahead rival wins when several
+/// qualify, and the newest of those.
+let supersededBy (isGone: string -> bool) (others: Contender list) (ours: Contender) =
     others
-    |> List.choose (fun (other, theirs) ->
-        let replaced = bumps |> List.choose (replacement theirs)
-        let coversAll = List.length replaced = List.length bumps
+    |> List.choose (fun other ->
+        let replaced = ours.bumps |> List.choose (replacement other.bumps)
+
+        let coversAll =
+            not (List.isEmpty ours.bumps)
+            && List.length replaced = List.length ours.bumps
+
         let isAhead = replaced |> List.exists (fun (our, target) -> target > our)
 
-        if coversAll && isAhead then
-            Some(other, replaced |> List.map snd)
+        let standsIn () =
+            repeats isGone other ours
+            && (other.number > ours.number || not (repeats isGone ours other))
+
+        if coversAll && (isAhead || standsIn ()) then
+            Some(replaced |> List.map snd, other.number)
         else
             None)
-    |> List.sortByDescending snd
+    |> List.sortDescending
     |> List.tryHead
-    |> Option.map fst
+    |> Option.map snd

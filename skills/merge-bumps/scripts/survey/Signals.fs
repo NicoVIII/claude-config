@@ -1,6 +1,7 @@
 /// The queries that turn the current repo's open bot PRs into facts.
 module Signals
 
+open System
 open System.IO
 open System.Text.RegularExpressions
 open Domain
@@ -38,7 +39,7 @@ let private openPullsOf (bot: Bot) =
           "--limit"
           string Gh.limit
           "--json"
-          "number,title,headRefOid,statusCheckRollup" ]
+          "number,title,headRefOid,baseRefName,statusCheckRollup" ]
     |> Gh.guardTruncation $"{author bot} PRs"
     |> List.map (fun pull -> bot, pull)
 
@@ -85,7 +86,7 @@ let private isLockfile (name: string) = Set.contains name lockfiles
 let private changedFiles (number: int) =
     match Gh.lines [ "pr"; "diff"; string number; "--name-only" ] with
     | [] -> Gh.fail $"PR #{number} has an empty diff"
-    | changed -> changed |> List.map Path.GetFileName
+    | changed -> changed
 
 let private files (changed: string list) =
     if List.forall isLockfile changed then LockOnly changed else Manifest
@@ -203,7 +204,8 @@ let survey (released: string -> string -> Release) (bot: Bot, pull: Wire.Pull) =
     let body =
         (Gh.decode<Wire.Body> [ "pr"; "view"; string pull.number; "--json"; "body" ]).body
 
-    let changed = changedFiles pull.number
+    let paths = changedFiles pull.number
+    let changed = paths |> List.map Path.GetFileName
     let diff = lazy (Gh.text [ "pr"; "diff"; string pull.number ])
     let gleam = gleamChanges diff changed
     let bumps, refresh = content released bot body pull.title changed gleam
@@ -212,12 +214,14 @@ let survey (released: string -> string -> Release) (bot: Bot, pull: Wire.Pull) =
     { number = pull.number
       bot = bot
       head = pull.headRefOid
+      baseBranch = pull.baseRefName
       title = pull.title
       level = Bumps.worst bumps
       bumps = bumps
       merge = mergeState 1 pull.number
       ci = Checks.verdict pull.statusCheckRollup
       files = files
+      changed = paths
       missing = missing diff bot files refresh bumps
       refresh = refresh
       ranges =
@@ -227,23 +231,45 @@ let survey (released: string -> string -> Release) (bot: Bot, pull: Wire.Pull) =
       supersededBy = None
       notes = notes body bumps }
 
+/// gh prints a path with special characters quoted and escaped, as git does. The
+/// API would not find that one, so it counts as still there.
+let private isGone (branch: string) (path: string) =
+    let escaped = path.Split '/' |> Array.map Uri.EscapeDataString |> String.concat "/"
+
+    not (path.StartsWith '"')
+    && Gh.decodeTolerating<Wire.Content>
+        "HTTP 404"
+        [ "api"
+          $"repos/{{owner}}/{{repo}}/contents/{escaped}?ref={Uri.EscapeDataString branch}" ]
+       |> Option.isNone
+
 /// Among Dependabot's bumps only. Renovate moves its own branch on to a newer
 /// version, so two of its PRs on one package are a minor and a major kept apart,
 /// and it never proposes a version again once its PR was closed. A refresh holds
-/// many packages: being ahead on one replaces nothing.
+/// many packages: being ahead on one replaces nothing. Neither does a PR
+/// known to lack a bump it names, which only a lock-only one is checked for, nor
+/// one for another base branch.
 let resolveSupersedes (prs: Pr list) =
     let competes (pr: Pr) =
         pr.bot = Dependabot && pr.refresh.IsNone
 
-    let rivals =
-        prs |> List.filter competes |> List.map (fun pr -> pr.number, pr.bumps)
+    let contender (pr: Pr) : Bumps.Contender =
+        { number = pr.number
+          files = pr.changed
+          bumps = pr.bumps }
+
+    let replacements =
+        prs |> List.filter (fun pr -> competes pr && pr.missing.IsEmpty)
 
     prs
     |> List.map (fun pr ->
         if competes pr then
-            let others = rivals |> List.filter (fun (number, _) -> number <> pr.number)
+            let rivals =
+                replacements
+                |> List.filter (fun other -> other.number <> pr.number && other.baseBranch = pr.baseBranch)
+                |> List.map contender
 
             { pr with
-                supersededBy = Bumps.supersededBy others pr.bumps }
+                supersededBy = Bumps.supersededBy (isGone pr.baseBranch) rivals (contender pr) }
         else
             pr)

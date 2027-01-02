@@ -17,8 +17,10 @@ red, CI is green only on a SUCCESS (#1) and none where no check ran (#4) or
 every check declined (#5), a Dependabot diff touching only lockfiles names each bump it does
 not hold (#3) and none where it holds them all (#6), a body with no
 dependency line falls back to the title, the body's release links come first
-and the dependency's home only without them, and a PR taking the same
-dependency further supersedes the other.
+and the dependency's home only without them, a PR taking the same
+dependency further supersedes the other, and at the same version one does that
+edits every file of the other, at its new path where the base branch has moved it
+(#7 by #8).
 
 ```scrut
 $ CLI_STUB="$TESTDIR/survey" "$TESTDIR/../survey.sh"
@@ -60,6 +62,17 @@ PR #6  BOT=dependabot  LEVEL=patch  CI=green  MERGE=clean  FILES=lock-only(pnpm-
   head: 6666666
   title: Bump minimatch from 11.0.13 to 11.0.31
   bump: minimatch 11.0.13 -> 11.0.31 (patch)
+
+PR #7  BOT=dependabot  LEVEL=major  CI=none  MERGE=dirty  FILES=manifest  REFRESH=no
+  head: 7777777
+  title: Bump YamlDotNet from 16.3.0 to 17.0.0
+  bump: YamlDotNet 16.3.0 -> 17.0.0 (major)
+  superseded-by: #8
+
+PR #8  BOT=dependabot  LEVEL=major  CI=none  MERGE=clean  FILES=manifest  REFRESH=no
+  head: 8888888
+  title: Bump YamlDotNet from 16.3.0 to 17.0.0
+  bump: YamlDotNet 16.3.0 -> 17.0.0 (major)
 ```
 
 ## Renovate's pull requests
@@ -168,5 +181,5 @@ $ CLI_STUB="$TESTDIR/unknown-check" "$TESTDIR/../survey.sh" 2>stderr
 
 ```scrut
 $ cat stderr
-survey: gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,statusCheckRollup returned JSON this script cannot read (a check has neither 'conclusion' nor 'state'); the fields it asks for have probably changed
+survey: gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,baseRefName,statusCheckRollup returned JSON this script cannot read (a check has neither 'conclusion' nor 'state'); the fields it asks for have probably changed
 ```

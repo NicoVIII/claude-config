@@ -1,0 +1,2 @@
+bin/a/a.fsproj
+lib/b.fsproj

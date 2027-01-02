@@ -51,6 +51,7 @@ type Pull =
     { number: int
       title: string
       headRefOid: string
+      baseRefName: string
       statusCheckRollup: Check list option }
 
 /// Separate from Body because mergeability has to be asked for repeatedly and
@@ -58,6 +59,9 @@ type Pull =
 type Mergeability = { mergeStateStatus: string }
 
 type Body = { body: string }
+
+/// Asked only to learn whether a path exists.
+type Content = { sha: string }
 
 type MergeMethods =
     { squashMergeAllowed: bool

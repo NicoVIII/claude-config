@@ -1,2 +1,2 @@
-gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,statusCheckRollup	pulls.json
-gh pr list --author app/renovate --state open --limit 200 --json number,title,headRefOid,statusCheckRollup	no-pulls.json
+gh pr list --author app/dependabot --state open --limit 200 --json number,title,headRefOid,baseRefName,statusCheckRollup	pulls.json
+gh pr list --author app/renovate --state open --limit 200 --json number,title,headRefOid,baseRefName,statusCheckRollup	no-pulls.json

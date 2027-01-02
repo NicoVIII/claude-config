@@ -28,7 +28,7 @@ A bump of the `docs/standards` submodule is never classified or merged here: rep
 
 Per PR, in order — first match wins. Only a `✓ safe` PR is ever merged:
 
-1. A `missing:` line → stale: the diff no longer holds a bump the body advertises. Report it as one — `superseded-by` usually names its replacement. A lock-only diff without that line is an ordinary bump.
+1. A `missing:` line → stale: the diff no longer holds a bump the body advertises. Report it as one — `superseded-by` usually names its replacement. A lock-only diff without that line is not stale.
 2. `CI=red` → `✗ red CI`. Name the failing check and a one-line excerpt (`gh run view <run-id> --log-failed`; expired logs 410, which Unstick answers).
 3. `CI=pending` → `⏳ pending` — skip this run, no verdict yet.
 4. `REFRESH=young` → `⏳ too young` — name the youngest arrival and the day it turns 7 days old. `REFRESH=unknown` → `⚠ age unknown` — `/verify-bump <n>` dates it by hand.
@@ -70,7 +70,7 @@ Keep it dense — one verdict block per PR, no padding. Example:
 
 After reporting, collect the mechanical unstick actions and offer them as one batch (a second confirmation, separate from the merge batch):
 
-- Ask for a rebase of each PR flagged needs-rebase, and of red-CI PRs whose logs have expired or whose last run used a stale toolchain. Dependabot: post `@dependabot rebase` via `gh pr comment`. Renovate: tick the checkbox in the PR's body, which it reads instead of comments *(Untested — confirm on the first run that Renovate reacts to a body edited this way)*:
+- Ask for a rebase of each PR flagged needs-rebase, and of red-CI PRs whose logs have expired or whose last run used a stale toolchain, unless the survey marks it `superseded-by`. Dependabot: post `@dependabot rebase` via `gh pr comment`. Renovate: tick the checkbox in the PR's body, which it reads instead of comments *(Untested — confirm on the first run that Renovate reacts to a body edited this way)*:
   ```sh
   body=$(gh pr view <n> --json body -q .body)
   ticked=${body/"- [ ] <!-- rebase-check -->"/"- [x] <!-- rebase-check -->"}
