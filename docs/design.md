@@ -9,7 +9,8 @@ tokens in every session, so each fact lives at the least-loaded level that
 still reaches its reader. Trigger phrases go in the description, procedure in
 the SKILL.md body, shared conventions in `references/` files read by path,
 preferences that hold only for one kind of work in `standards/` files that
-`CLAUDE.md` names by that work, and fixed pipelines into compiled helpers,
+`CLAUDE.md` names by that work, rules for repositories that aren't mine in a
+reference it names, and fixed pipelines into compiled helpers,
 because prose that makes a model reproduce a pipeline reloads every run and
 regresses where a program doesn't.
 
@@ -30,6 +31,7 @@ flowchart LR
     DESC -->|"trigger phrase matches"| BODY
     BODY -->|"reads by path"| REF
     CM -->|"names the work each is read before"| STD
+    CM -->|"names for repositories that aren't mine"| REF
     BODY -->|"shells out to"| TOOLS
 ```
 

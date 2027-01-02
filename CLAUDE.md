@@ -13,6 +13,13 @@ Personal — never copy them into project repos or force them on contributors. P
 - Anything written on my behalf where others read it — issues, PR/review comments, discussions — ends with a short agent marker, e.g. "🤖 Written by code assistant". Commits are covered by Co-Authored-By; code never gets a marker.
 - Replies to outside contributors are mine to write: never post or draft one. After evaluating their PR or issue, end with bullet points I can build my answer from: what is good, what is wrong with evidence, what I could ask for or decide. Facts, not phrasing. Bots are not contributors.
 
+## Repositories that aren't mine
+
+A repository isn't mine when another account owns it or the one it was forked from. My own fork of it changes nothing.
+
+- Read `~/.claude/references/foreign-repos.md` before the first change there. It replaces Commits, Issues, Standards, Documentation and the working mode.
+- Never go above the AI level the repository accepts, even when I ask for it: stop, and name the level and where it is stated. Until the level is known, change nothing.
+
 ## Commits
 
 - Commit proactively after each independently meaningful change — don't wait to be asked. The full check suite must pass before every commit.

@@ -83,8 +83,9 @@ checks out the new one.
 
 ## Other folders
 
-- `references/` — conventions the skills need wherever they run; nothing
-  auto-loads them, so the skills that need one point at it by path
+- `references/` — conventions the skills need wherever they run, and the rules
+  for working in repositories that aren't mine; nothing auto-loads them, so the
+  skills, or `CLAUDE.md` for those rules, point at one by path
 - `lib/` — what only the helpers themselves use, so nobody runs it directly
 - `docs/` — design rationale for people; no skill or agent reads it
 - `.claude/` — instructions and permissions for working on this repo; they load
