@@ -58,6 +58,9 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" \
 - **Standards bump** — an open bot PR whose title names `docs/standards` is
   never merged: it signals that `/audit-standards` is due. Not a tier-1
   candidate; note its number for tier 4 and the report.
+- **Due lines** — `git grep -nE 'Due: 20[0-9]{2}-[0-9]{2}-[0-9]{2}'` finds
+  things worth doing from a date on that do no harm if late. Never a candidate
+  above tier 5; note the ones whose date has passed for the report.
 
 Severity order when several hit: red default-branch CI, then security alerts,
 then dated failures, then stalled PRs. Recommend the worst and stop.
@@ -129,7 +132,7 @@ the first run they decide.)*
 
 ## Tier 5 — nothing to do
 
-Say so plainly. If the backlog is sizeable but produced no candidate you would
+A `Due:` line whose date has passed is the pick here. Without one, say so plainly. If the backlog is sizeable but produced no candidate you would
 defend, suggest `/groom`
 and stop. Never invent work to have a recommendation.
 
@@ -147,4 +150,5 @@ is your judgment; the issue need not state it.
 One line first: **start with X because Y (tier N)**. Then at most two
 runners-up, one line each. Where a standards bump is open and is neither the
 pick nor a runner-up, one closing line names it: `/audit-standards` is due
-(PR #n). Then stop: do not begin the work — wait for my pick.
+(PR #n). Each `Due:` line whose date has passed gets a closing line too: the
+file and what to do. Then stop: do not begin the work — wait for my pick.

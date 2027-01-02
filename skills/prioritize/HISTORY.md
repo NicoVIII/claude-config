@@ -11,3 +11,4 @@
 2026-12-12 · claude-config · 656 words · fix big: gather adds a FOUNDATION block spreading open foundation issues across repos by scope label (standards#15); Present states it in one line, not a weight
 2026-12-27 · claude-config · 656 words · retro minor: Renovate dependency dashboards surfaced as UNANSWERED issues, which Rank reads as people waiting; also unpatched: the quiet-day repo pick by PUSHED has no tie-break when several repos share the newest date
 2026-12-27 · claude-config · 656 words · fix small: gather keeps bot-opened issues out of ATTENTION, so a dependency dashboard is only counted
+2027-01-02 · claude-config · 667 words · fix: searches pushed default branches for Due: lines and names the passed ones in one line, never ranked

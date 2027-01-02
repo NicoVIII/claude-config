@@ -25,13 +25,13 @@ A repository isn't mine when another account owns it or the one it was forked fr
 - Commit proactively after each independently meaningful change — don't wait to be asked. The full check suite must pass before every commit.
 - When a follow-up refines the change just committed, amend that commit instead of stacking a new one — but only commits made this session, and only if `git branch -r --contains HEAD` is empty or names only the branch of an open PR of mine. That branch may also take fixup commits squashed in by rebase; push its rewrites with `--force-with-lease`. A distinct capability or unrelated concern gets its own commit even in the same files; ambiguous mid-iteration cases default to amend. Adding paragraphs to a just-committed artifact is iteration, not a new concern.
 - Develop on a local branch, one per issue or unit of work, named `<issue-number>-<slug>` (`<slug>` when there's no issue). Land it yourself once the work is verified and, where it is supervised, I have given the go-ahead, in one of two modes. The mode is whether the default branch's active rules include `pull_request` (`gh api repos/{owner}/{repo}/rules/branches/<default>`): don't infer it from history. A 403 asking for GitHub Pro means the repository can't have such a rule. Anything else that blocks landing, tell me rather than working around it.
-  - **Local merge** (no such rule): `git merge --no-ff` into the default branch with a message naming the issue, then delete the branch. From a worktree session, which cannot run git on the main checkout, `ExitWorktree` with `keep` first and merge there. When the main checkout is on another branch, don't switch it: add a temporary worktree on the default branch, merge and delete the branch from there, then remove the worktree.
+  - **Local merge** (no such rule): `git merge --no-ff` into the default branch with a message naming the issue, `git push origin <default>`, then delete the branch. From a worktree session, which cannot run git on the main checkout, `ExitWorktree` with `keep` first and merge there. When the main checkout is on another branch, don't switch it: add a temporary worktree on the default branch, merge and delete the branch from there, then remove the worktree.
   - **Pull request**: push the branch, open a PR whose body closes the issue and says what was verified, and merge it once its required checks pass, by the method below. Then delete the local branch.
 - In local-merge mode, if the default branch moved since the branch started, rebase onto it and rerun the check suite before merging. Then a branch with exactly one commit fast-forwards with plain `git merge`, and its subject carries the issue reference.
 - Handoff and end-of-session WIP commit on the branch with a `WIP:` subject — the one exception to the check-suite rule. They must never reach the default branch: squash or amend them away first.
 - Before landing a branch, asking me whether to land it, or handing me a finished step, run `/review-branch` on it. Skip it only when the whole diff is docs, comments, formatting, a dependency bump or generated code; when in doubt, run it. Say in one line what it found or why it was skipped.
 - Commit messages follow the standard imported here: @standards/commit-messages.md
-- Never push unless a skill's step or pull-request landing calls for it, and don't ask about pushing otherwise.
+- Landing includes the push: what waits for my go-ahead is in the working mode. Push nothing else unless a skill's step or a pull request calls for it, and don't ask about pushing otherwise.
 - Landing a PR: squash when it has one commit or only throwaway messages (bot text, fixups); otherwise use a merge commit whose message names the issue, so the commits survive and stay grouped. Don't infer the method from how past PRs landed.
 - A fresh git worktree lacks gitignored build inputs (dependencies, generated code): provision it the way the repo's setup does before building, or missing modules read as breakage.
 
@@ -46,7 +46,7 @@ A repository isn't mine when another account owns it or the one it was forked fr
 ## Issues
 
 - Finishing work that a tracked issue describes includes closing it — comment referencing the commit(s) and what was verified, don't leave it for me to notice and close. A partial fix says explicitly what's left and stays open.
-- Close when the work is merged into the default branch locally, not when it's pushed. In pull-request mode the PR body is that comment, and its merge closes the issue. Write issue comments as if the commits were already on the remote: I push shortly after, so a "still local" note is stale as soon as I do. Never ask whether to close.
+- Close when the work has landed, push included. In pull-request mode the PR body is that comment, and its merge closes the issue. Never ask whether to close.
 
 ## Standards
 
