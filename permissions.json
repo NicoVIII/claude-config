@@ -22,8 +22,10 @@
       "Bash(gh run list *)",
       "Bash(gh run view *)",
       "Bash(gh search *)",
+      "Read(~/.claude/references/**)",
       "Read(~/.claude/skills/**)",
       "Read(~/.claude/standards/**)",
+      "Read(//mnt/host-claude/references/**)",
       "Read(//mnt/host-claude/skills/**)",
       "Read(//mnt/host-claude/standards/**)"
     ]
