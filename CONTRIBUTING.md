@@ -90,8 +90,8 @@ The seam depends on what the helper reaches:
   no `--jq` filter: a fixture holds what `gh` would have printed after it.
 - **Nothing gh-facing is covered in-process.** `lib/gh`'s `run` hardcodes
   `Process.Start "gh"` with no seam to fake, so `survey.tests` and
-  `gather.tests` reach only their pure modules (`Bumps` and `Checks`; `Ci`,
-  `Alerts` and `Foundation`): logic worth testing moves into one rather than
+  `gather.tests` reach only their pure modules (`Bumps` and `Checks`; `Ci`
+  and `Alerts`): logic worth testing moves into one rather than
   staying inside `Signals`.
 - **A helper that only needs HTTP fakes the handler and does not shell out to
   `curl` to reach the stub.** The fake answers only the requests a test lists,

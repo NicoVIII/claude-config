@@ -15,9 +15,8 @@ a failure, an empty-string conclusion reads as in-progress, a commit status
 counts by its `state` like a check by its conclusion, alerts from every page are
 counted by severity, high and critical ones raise a row naming their packages
 and the open PR that bumps one — by its title, or for a grouped bump by
-Dependabot's "Updates" line in its body — open `foundation` issues are spread
-by scope label, a scope label on another type not counted, and a disabled
-feature is a value rather than an error.
+Dependabot's "Updates" line in its body — and a disabled feature is a value
+rather than an error.
 
 ```scrut
 $ CLI_STUB="$TESTDIR/digest" "$TESTDIR/../gather.sh"
@@ -33,14 +32,6 @@ pr     me-user/alpha#13   contributor     human                 2026-10-15  A hu
 pr     me-user/alpha#12   app/dependabot  FAILING-CI            2026-10-21  Bump red
 pr     me-user/alpha#16   app/renovate    FAILING-CI            2026-10-24  Bump with a red status
 alert  me-user/alpha      critical        FIXING-PR #11         2026-08-17  nanoid, vite, red
-
-FOUNDATION (open foundation issues by scope label)
-tooling          0
-documentation    0
-code-quality     0
-testing          0
-security         1  me-user/alpha 1
-unscoped         1  me-user/alpha 1
 ```
 
 ## A field gh no longer sends aborts the run

@@ -36,7 +36,7 @@ First match wins:
 6. **`trim`** — true and startable, but carries what *What an issue says* leaves out: facts a reader finds at the path the body names, the title or scope said again, research or rejected options in the body. One line naming what would go; groom does not rewrite it.
 7. **`keep`** — real, distinct, legible. No action.
 
-The type label is a second axis, checked on every issue whatever its verdict, `keep` included: missing or wrong by the standard, propose the one it should carry. A `foundation` issue's scope label is checked the same way, in the same line. Where two types fit, name the runner-up and why it lost. Label and `trim` lines are one-line checks and don't count toward the cap below. *(Untested on a large unlabelled backlog: whether one group of 40 label lines is still reviewable.)*
+The type label is a second axis, checked on every issue whatever its verdict, `keep` included: missing or wrong by the standard, propose the one it should carry. Where two types fit, name the runner-up and why it lost. Label and `trim` lines are one-line checks and don't count toward the cap below. *(Untested on a large unlabelled backlog: whether one group of 40 label lines is still reviewable.)*
 
 Cap a run at ~15 verdicts other than `keep` and `trim`, then report the rest as unreviewed and stop.
 
@@ -72,7 +72,7 @@ On approval:
 - `body fix` → make the issue read as currently true, the way the standard says. A drifted **fact** (dead path, closed blocker, moved count, renamed symbol) goes into the body with `gh issue edit <n> --body-file`, plus `--title` when the title carries it. A **judgement or a question for me** (which of two overlaps survives, whether this is still wanted) is a `gh issue comment <n>`. Rewrite only the prose you are correcting.
 - A dependency stated only in prose ("blocked by #n", "needs #n first") → record it as the relation, `gh issue edit <n> --add-blocked-by <m>`, and cut the sentence.
 - `trim` → once the other approved groups are applied, run `/file-issue` refine on each approved trim, one issue at a time: writing a body to the standard is that skill's job, and its questions stay per issue.
-- `label` → `gh issue edit <n> --add-label <label>`, plus `--remove-label` for a wrong one. A type or scope label the repo lacks is created first with `gh label create`, described by the standard's wording.
+- `label` → `gh issue edit <n> --add-label <label>`, plus `--remove-label` for a wrong one. A type label the repo lacks is created first with `gh label create`, described by the standard's wording.
 
 Everything written to GitHub as prose ends with `🤖 Written by code assistant` on its own line. Closes, labels, and title and body edits carry their own authorship and need no marker.
 

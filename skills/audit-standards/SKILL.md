@@ -7,7 +7,7 @@ Audit one repository, the one you are in, against the standards, and turn the ga
 
 ## Scope
 
-- **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* and *Foundation scopes* sections of `github.md`, judged on the repo's labels and open issues.
+- **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on the repo's labels and open issues.
 - **Code:** `code-style.md`, `architecture.md`, `testing.md` and `server-backend.md`, by the rules that changed since the pin plus one baseline issue per repo. [`code-pass.md`](code-pass.md) says how.
 - **Not audited:** `commit-messages.md`, `working-mode.md`, `library.md`, and the remaining sections of `documentation.md` and `github.md`. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line.
@@ -66,6 +66,8 @@ Go standard by standard and rule by rule. Settle the condition first: a rule who
 - **declared**
 - **n/a**
 - **can't tell**: name what would settle it. Never guess a gap.
+
+**Leftover foundation scopes** *(temporary: delete this paragraph once no repo pins a version whose `github.md` has a *Foundation scopes* section)*: where the pinned version has that section and `$target` doesn't, the labels `tooling`, `documentation`, `code-quality`, `testing` and `security` are leftovers if their description starts with `Scope:`, even where `AGENTS.md` names them. Propose deleting them as one trivial concern, applied only once the pin has moved; the `AGENTS.md` line about them goes in the pin commit. A `documentation` label with another description stays, and so does any scope label with another name.
 
 Then do the code pass: read [`code-pass.md`](code-pass.md) and follow it.
 

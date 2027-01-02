@@ -56,7 +56,7 @@ let private issues (me: string) (repo: string) =
     let rows =
         Gh.decodeTolerating<Wire.Issue list>
             "has disabled issues"
-            [ "issue"; "list"; "-R"; repo; "--limit"; string Gh.limit; "--json"; "number,author,labels" ]
+            [ "issue"; "list"; "-R"; repo; "--limit"; string Gh.limit; "--json"; "number,author" ]
         |> Option.defaultValue []
         |> Gh.guardTruncation $"{repo} issues"
 
@@ -80,11 +80,7 @@ let private issues (me: string) (repo: string) =
               date = day thread.createdAt
               title = clip titleWidth thread.title })
 
-    let foundation =
-        rows
-        |> List.choose (fun issue -> issue.labels |> List.map (fun label -> label.name) |> Foundation.classify)
-
-    List.length rows, attention, foundation
+    List.length rows, attention
 
 /// How far back the default branch's runs are read. Wide enough that a
 /// workflow which ran this month is still in it behind a week of unrelated
@@ -128,7 +124,7 @@ let private alerts (repo: string) =
 let gatherRepo (me: string) (repo: Wire.Repo) =
     let fullName = $"{repo.owner.login}/{repo.name}"
     let pullRows, pullAttention = pulls fullName
-    let issueCount, issueAttention, foundation = issues me fullName
+    let issueCount, issueAttention = issues me fullName
     let alertRows = alerts fullName
 
     let alertAttention =
@@ -144,8 +140,7 @@ let gatherRepo (me: string) (repo: Wire.Repo) =
           ci = ci fullName repo.defaultBranchRef
           alerts = alertRows |> Option.map Alerts.counts |> Option.defaultValue Disabled
           pushed = day repo.pushedAt }
-      attention = pullAttention @ issueAttention @ alertAttention
-      foundation = foundation }
+      attention = pullAttention @ issueAttention @ alertAttention }
 
 /// `gh repo list` only enumerates repos I own, so a review request in someone
 /// else's or an org's repo never reaches gatherRepo. Weight 1 by definition.
