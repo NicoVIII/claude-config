@@ -55,6 +55,9 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" \
   are not PRs waiting on you and never a tier-1 candidate, whatever their
   checks say: a security alert they fix is already one above. Their pile
   ranks in tier 2.
+- **Standards bump** — an open bot PR whose title names `docs/standards` is
+  never merged: it signals that `/audit-standards` is due. Not a tier-1
+  candidate; note its number for tier 4 and the report.
 
 Severity order when several hit: red default-branch CI, then security alerts,
 then dated failures, then stalled PRs. Recommend the worst and stop.
@@ -87,7 +90,7 @@ by blast radius — for a risk, what would be lost — then age.
 Below all of them, a pile of 3 or more open bot dependency bumps is one
 candidate: land them with the bump skill this session lists for the repo, a
 project skill over `/merge-bumps`. One or two open bumps are no candidate
-at any tier.
+at any tier. The standards bump never counts towards the pile.
 
 ## Tier 3 — declared focus
 
@@ -111,14 +114,14 @@ bodies, not just their titles.
 Everything left, including the defects that failed the tier-2 gate. Rank:
 cost of delay — items stating they worsen while waiting (a dated failure past
 tier 1's window, drift that new work copies) or that their value accrues only
-from the day they ship (history, metrics, backups: nothing to backfill) — then
-defect over idea, then the one that unblocks more
-issues, then older first. "Cleaner" or "more consistent" alone is no
+from the day they ship (history, metrics, backups: nothing to backfill), and an
+open standards bump (tier 1), as the candidate "run `/audit-standards`" — then
+defect over idea, then the one that unblocks more issues, then older first. "Cleaner" or "more consistent" alone is no
 cost of delay. A blocker ranks at least as high as the best issue it blocks (one
 in another repo ranks by the same rules, read with `gh issue view <n> --repo
 <owner/repo>`), but its blocker count only breaks ties before age: unblocking
-says how much an issue enables, not whether that matters. Shortlist at most five by title and age, read
-each with
+says how much an issue enables, not whether that matters. A standards bump is ranked without reading it. Shortlist at
+most five of the others by title and age, read each with
 `gh issue view <n> --json body,comments --jq '.body, .comments[].body'`
 (a comment may show it half done), then rank those. Recommend the top.
 *(Untested — whether accrual and drift crowd out tier-4 defects; confirm on
@@ -142,4 +145,6 @@ is your judgment; the issue need not state it.
 ## Report
 
 One line first: **start with X because Y (tier N)**. Then at most two
-runners-up, one line each. Then stop: do not begin the work — wait for my pick.
+runners-up, one line each. Where a standards bump is open and is neither the
+pick nor a runner-up, one closing line names it: `/audit-standards` is due
+(PR #n). Then stop: do not begin the work — wait for my pick.
