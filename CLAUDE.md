@@ -60,6 +60,7 @@ What holds only under a condition lives in `~/.claude/standards/`, one file per 
 - `library.md` — publishing a package others depend on: upgrading its toolchain, changing its target platforms or dependency versions, or cutting a release.
 - `server-backend.md` — designing, changing, or reviewing a server backend: its contexts, use cases, API contract, database schema, or migrations.
 - `github.md` — filing, refining, labelling, or closing an issue, grooming a backlog, or scoping a milestone.
+- `dependencies.md` — suggesting, choosing, adding or replacing a library, tool, CI action or hosted service, also when one only comes up in a discussion.
 - `documentation.md` — deciding where knowledge gets written down, or writing or reviewing a README, CONTRIBUTING.md, AGENTS.md, changelog entry, decision record, or developer doc.
 
 Where the repo falls short of a standard and its instructions don't declare that as deliberate, what the change adds follows the standard as far as it can on its own. Where that would take structure the repo lacks, or moving existing code, follow the repo and name the gap in the answer. Don't widen the task to close it.

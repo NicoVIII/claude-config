@@ -9,7 +9,7 @@ Audit one repository, the one you are in, against the standards, and turn the ga
 
 - **Audited:** `repo-setup.md`, `language-choice.md`, the *Entry points*, *README badges* and *Decision records* sections of `documentation.md`, and the *Labels* section of `github.md`, judged on the repo's labels and open issues.
 - **Code:** `code-style.md`, `architecture.md`, `testing.md` and `server-backend.md`, by the rules that changed since the pin plus one baseline issue per repo. [`code-pass.md`](code-pass.md) says how.
-- **Not audited:** `commit-messages.md`, `working-mode.md`, `library.md`, and the remaining sections of `documentation.md` and `github.md`. A gap you happen to see there goes on a closing list of proposals, not into an issue.
+- **Not audited:** `commit-messages.md`, `dependencies.md`, `working-mode.md`, `library.md`, and the remaining sections of `documentation.md` and `github.md`. A gap you happen to see there goes on a closing list of proposals, not into an issue.
 - **Never a finding:** a rule under a *Not settled* heading, or a rule about how each change is made, such as when a bump may land or that a change adds its changelog line.
 - **A rule under an *experiment* heading is audited like any other.** The issue for its gap says the rule is on trial and links the issue named in the heading.
 
