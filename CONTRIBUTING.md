@@ -129,6 +129,9 @@ Then four registrations no check reminds you of:
 
 ## How a change lands
 
+- **Pull requests are accepted at the AI levels 0, R and W, but not X.** The
+  [AI policy](https://github.com/NicoVIII/.github/blob/main/AI_POLICY.md) says
+  what that means and how the maintainer works with AI.
 - **The commit message carries the why,** by
   [`standards/commit-messages.md`](standards/commit-messages.md).
 - **Docs move in the same commit.** Which file a fact belongs in is laid out
